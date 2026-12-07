@@ -118,10 +118,10 @@ def generer(racine: Path, vanilla: Path):
                      "right": {"type": "minecraft:mul", "left": float(ONDULATION),
                                "right": {"type": "minecraft:add",
                                          "left": {"type": "minecraft:noise", "noise": "minecraft:continentalness",
-                                                  "xz_scale": 0.006, "y_scale": 0.0},
+                                                  "xz_scale": 0.35, "y_scale": 0.0},
                                          "right": {"type": "minecraft:mul", "left": 0.5, "right": {
                                              "type": "minecraft:noise", "noise": "minecraft:erosion",
-                                             "xz_scale": 0.02, "y_scale": 0.0}}}}},
+                                             "xz_scale": 0.8, "y_scale": 0.0}}}}},
             "right": float(bordure)}}
     ecrire(wg / "density_function/eldoria/continents.json", {"type": "minecraft:cache", "input": {
         "type": "minecraft:max",
