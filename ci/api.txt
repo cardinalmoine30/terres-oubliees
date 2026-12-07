@@ -33,3 +33,7 @@ net.minecraft.world.entity.ai.goal.Goal
 net.minecraft.server.level.ServerLevel
 net.minecraft.world.entity.item.ItemEntity
 net.minecraft.world.level.block.entity.HopperBlockEntity
+net.minecraft.world.level.levelgen.DensityFunction
+net.minecraft.world.level.levelgen.DensityFunction$SimpleFunction
+net.minecraft.world.level.levelgen.DensityFunction$FunctionContext
+net.minecraft.util.KeyDispatchDataCodec

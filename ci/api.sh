@@ -26,3 +26,13 @@ done | sort -u > ci-out/classes_donnees.txt
 MC=$(echo "$CP" | tr ':' '\n' | grep -E 'minecraft' | head -50 | tr '\n' ':')
 javap -c -p -cp "$CP" net.minecraft.world.item.Items 2>/dev/null | grep -B40 'Item\$Properties.spear' | grep -E 'ldc|fconst|getstatic|spear|bipush|sipush|SPEAR' > ci-out/lances.txt || true
 javap -c -p -cp "$CP" net.minecraft.world.item.Items 2>/dev/null | grep -B6 -A3 'sword:' | head -60 > ci-out/epees.txt || true
+# Données de génération du monde de Minecraft (base de l'île d'Eldoria)
+mkdir -p ci-out/vanilla
+for f in $(echo "$CP" | tr ':' '\n' | grep -E 'minecraft|neoforge|client|server' ); do
+  if unzip -l "$f" 2>/dev/null | grep -q 'data/minecraft/worldgen/noise_settings/overworld.json'; then
+    unzip -q -o "$f" 'data/minecraft/worldgen/*' 'data/minecraft/tags/worldgen/*' -d ci-out/vanilla 2>/dev/null
+    echo "$f" > ci-out/vanilla/source.txt
+    break
+  fi
+done
+(cd ci-out/vanilla && find . -type f | wc -l > nombre.txt)
