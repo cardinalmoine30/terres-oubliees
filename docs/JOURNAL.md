@@ -192,3 +192,6 @@ Numérotation remise à 0.1.1 à la demande du joueur pour la première version 
 **Tests** : serveur de test dans un monde Eldoria, tous les tests verts (blocs, objets, fonderie, équipement,
 bûcheron, géographie, fer gelé naturel au nord, carte écrite).
 
+
+- Publication des versions : la CI crée la release `v<version>` toute seule quand `docs/versions/<version>.md` existe
+  (titre = première ligne, notes = le reste). Galerie d'aperçus dans `docs/images/` et dans le README.

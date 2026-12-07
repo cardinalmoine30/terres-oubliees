@@ -102,3 +102,18 @@ jobs:
             --target "${GITHUB_SHA}" \
             --title "Les Terres Oubliées — version de développement" \
             --notes "Compilé automatiquement depuis ${GITHUB_REF_NAME} (${GITHUB_SHA::7}). Nécessite Minecraft Java 26.3 avec NeoForge 26.3."
+
+      - name: Publication de la version (si docs/versions/<version>.md existe)
+        if: steps.build.outcome == 'success' && steps.serveur.outcome == 'success' && github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          MV=$(grep '^mod_version=' gradle.properties | cut -d= -f2)
+          NOTES="docs/versions/${MV}.md"
+          if [ ! -f "$NOTES" ]; then echo "Pas de notes pour ${MV} : aucune version publiée."; exit 0; fi
+          if gh release view "v${MV}" >/dev/null 2>&1; then echo "v${MV} existe déjà."; exit 0; fi
+          JAR=$(find build/libs -name "terresoubliees-*.jar" ! -name "*-sources.jar" | head -1)
+          TITRE=$(head -1 "$NOTES" | sed 's/^#* *//; s/ — / /')
+          tail -n +2 "$NOTES" > notes-version.md
+          gh release create "v${MV}" "$JAR" TerresOubliees.mrpack --latest \
+            --target "${GITHUB_SHA}" --title "$TITRE" --notes-file notes-version.md
