@@ -70,3 +70,12 @@ for f in $(echo "$CP" | tr ':' '\n'); do
 done
 javap -c -p -cp "$CP" net.neoforged.neoforge.event.AddPackFindersEvent > ci-out/addpackfinders.txt 2>&1 || true
 javap -p -cp "$CP" net.minecraft.client.Minecraft 2>/dev/null | grep -iE 'options|resourcePackRepository|getResourcePackRepository|reloadResourcePacks|getInstance' > ci-out/minecraft_client.txt || true
+# Table de butin d'une dalle de Minecraft (format des conditions en 26.3) et noms des types de conditions
+for f in $(echo "$CP" | tr ':' '\n'); do
+  if unzip -l "$f" 2>/dev/null | grep -q 'data/minecraft/loot_table/blocks/oak_slab.json'; then
+    unzip -p "$f" data/minecraft/loot_table/blocks/oak_slab.json > ci-out/butin_oak_slab.json
+    unzip -p "$f" data/minecraft/loot_table/blocks/oak_stairs.json > ci-out/butin_oak_stairs.json
+    break
+  fi
+done
+javap -c -p -cp "$CP" net.minecraft.world.level.storage.loot.predicates.LootItemConditions 2>/dev/null | grep -oE 'String [a-z_/]+' | sort -u > ci-out/conditions_butin.txt || true
