@@ -48,3 +48,16 @@ while read -r c; do
   echo "=== $cls" >> ci-out/champs_climat.txt
   javap -c -p -cp "$CP" "$cls" 2>/dev/null | grep -oE 'String [a-z_:/]+' | sort -u >> ci-out/champs_climat.txt
 done < ci-out/classes_climat.txt
+# Noms des textures de blocs et d'objets de Minecraft (pour le pack de textures rustique)
+for f in $(echo "$CP" | tr ':' '\n' | grep -E 'minecraft|client' ); do
+  if unzip -l "$f" 2>/dev/null | grep -q 'assets/minecraft/textures/block/stone.png'; then
+    unzip -l "$f" 'assets/minecraft/textures/block/*' 'assets/minecraft/textures/item/*' 'assets/minecraft/textures/colormap/*' 2>/dev/null \
+      | awk '{print $4}' | grep png > ci-out/textures_vanilla.txt
+    unzip -p "$f" assets/minecraft/models/block/grass_block.json > ci-out/modele_grass_block.json 2>/dev/null
+    unzip -p "$f" assets/minecraft/models/block/leaves.json > ci-out/modele_leaves.json 2>/dev/null
+    unzip -p "$f" assets/minecraft/models/block/oak_leaves.json > ci-out/modele_oak_leaves.json 2>/dev/null
+    unzip -p "$f" pack.mcmeta > ci-out/pack_vanilla.mcmeta 2>/dev/null
+    echo "$f" > ci-out/source_client.txt
+    break
+  fi
+done

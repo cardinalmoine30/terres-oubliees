@@ -37,3 +37,12 @@ net.minecraft.world.level.levelgen.DensityFunction
 net.minecraft.world.level.levelgen.DensityFunction$SimpleFunction
 net.minecraft.world.level.levelgen.DensityFunction$FunctionContext
 net.minecraft.util.KeyDispatchDataCodec
+net.neoforged.neoforge.event.AddPackFindersEvent
+net.minecraft.server.packs.repository.Pack
+net.minecraft.server.packs.repository.Pack$Position
+net.minecraft.server.packs.repository.PackSource
+net.minecraft.server.packs.PackSelectionConfig
+net.minecraft.server.packs.PackType
+net.minecraft.world.level.block.StairBlock
+net.minecraft.world.level.block.SlabBlock
+net.minecraft.world.level.block.RotatedPillarBlock
