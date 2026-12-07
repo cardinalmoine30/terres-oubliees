@@ -73,7 +73,7 @@ fill 105 103 105 107 105 107 minecraft:oak_leaves[persistent=true]
 fill 106 100 106 106 104 106 minecraft:oak_log
 summon terresoubliees:habitant 100.5 100 102.5 {Nom:"Testeur",Metier:"bucheron",Village:[I;100,100,100]}
 attendre 2
-execute if entity @e[type=terresoubliees:habitant,name=Testeur] run say Habitant OK
+execute if entity @e[type=terresoubliees:habitant,nbt={Nom:"Testeur",Metier:"bucheron"}] run say Habitant OK
 summon terresoubliees:habitant 97.5 100 97.5
 attendre 70
 execute if items block 101 100 100 container.* minecraft:oak_log run say Bucheron OK
