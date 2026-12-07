@@ -46,3 +46,6 @@ net.minecraft.server.packs.PackType
 net.minecraft.world.level.block.StairBlock
 net.minecraft.world.level.block.SlabBlock
 net.minecraft.world.level.block.RotatedPillarBlock
+net.minecraft.server.packs.repository.PackRepository
+net.minecraft.client.Options
+net.neoforged.neoforge.client.event.ScreenEvent$Init$Post

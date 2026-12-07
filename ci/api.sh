@@ -61,3 +61,12 @@ for f in $(echo "$CP" | tr ':' '\n' | grep -E 'minecraft|client' ); do
     break
   fi
 done
+# Version des formats de pack (pack.mcmeta du pack rustique) et fonctionnement du pack intégré
+for f in $(echo "$CP" | tr ':' '\n'); do
+  if unzip -l "$f" 2>/dev/null | grep -qE ' version\.json$'; then
+    echo "== $f" >> ci-out/version_json.txt
+    unzip -p "$f" version.json >> ci-out/version_json.txt 2>/dev/null
+  fi
+done
+javap -c -p -cp "$CP" net.neoforged.neoforge.event.AddPackFindersEvent > ci-out/addpackfinders.txt 2>&1 || true
+javap -p -cp "$CP" net.minecraft.client.Minecraft 2>/dev/null | grep -iE 'options|resourcePackRepository|getResourcePackRepository|reloadResourcePacks|getInstance' > ci-out/minecraft_client.txt || true
