@@ -9,18 +9,16 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.AxeItem;
-import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.ToolMaterial;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
  * Outils du mod : pour chaque matériau, une pioche, une hache, une pelle et une houe.
- * <p>Les haches, pelles et houes utilisent les classes de Minecraft ({@link AxeItem}, {@link ShovelItem},
- * {@link HoeItem}) pour garder l'écorçage des bûches, les chemins et le labour. L'enchantement à la table
- * dépend des tags {@code minecraft:pickaxes}, {@code axes}… remplis par {@code outils/generer_ressources.py}.
+ * <p>Depuis la 26.x, Minecraft n'a plus de classes AxeItem / ShovelItem / HoeItem : un outil est un objet simple
+ * configuré par {@code Item.Properties.pickaxe/axe/shovel/hoe}, exactement comme les outils de Minecraft.
+ * L'écorçage, les chemins et le labour passent par les capacités d'outil de NeoForge (ItemAbilities) et
+ * l'enchantement par les tags {@code minecraft:pickaxes}, {@code axes}… remplis par {@code outils/generer_ressources.py}.
  *
  * <p>Repères de Minecraft : fer = 250 utilisations, vitesse 6, +2 dégâts, enchantabilité 14 ;
  * diamant = 1561, 8, +3, 10.
@@ -60,9 +58,9 @@ public final class Outils {
             String n = m.metal().nom();
             ToolMaterial t = m.materiau();
             OBJETS.add(ModObjets.OBJETS.registerItem("pioche_" + n, Item::new, p -> p.pickaxe(t, 1.0F, -2.8F)));
-            OBJETS.add(ModObjets.OBJETS.registerItem("hache_" + n, p -> new AxeItem(t, 6.0F, -3.1F, p), p -> p));
-            OBJETS.add(ModObjets.OBJETS.registerItem("pelle_" + n, p -> new ShovelItem(t, 1.5F, -3.0F, p), p -> p));
-            OBJETS.add(ModObjets.OBJETS.registerItem("houe_" + n, p -> new HoeItem(t, -1.5F, -1.0F, p), p -> p));
+            OBJETS.add(ModObjets.OBJETS.registerItem("hache_" + n, Item::new, p -> p.axe(t, 6.0F, -3.1F)));
+            OBJETS.add(ModObjets.OBJETS.registerItem("pelle_" + n, Item::new, p -> p.shovel(t, 1.5F, -3.0F)));
+            OBJETS.add(ModObjets.OBJETS.registerItem("houe_" + n, Item::new, p -> p.hoe(t, -1.5F, -1.0F)));
         }
     }
 
