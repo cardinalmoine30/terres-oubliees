@@ -20,7 +20,7 @@ NS = f"{MODID}:eldoria/"
 # Taille de l'île (immense : environ 10 000 blocs d'un bout à l'autre)
 RAYON = 5000          # rayon moyen
 BORDURE = 600         # largeur de la transition terre → mer
-ONDULATION = 900      # amplitude des caps et des golfes
+ONDULATION = 2600     # amplitude des caps et des golfes
 RAYON_ILOTS = 6750    # anneau des îlots secondaires
 CLIMAT = 4500         # du centre au nord (le plus froid) ou au sud (le plus chaud)
 
@@ -29,17 +29,17 @@ CLIMAT = 4500         # du centre au nord (le plus froid) ou au sud (le plus cha
 TERRE = [-0.11, 1.0]
 BIOMES_ELDORIA = {
     "hautes_terres": {"base": "plains", "nom": ("Hautes Terres", "Highlands"),
-                      "climat": [{"temperature": [-0.45, 0.2], "humidity": [-1.0, 0.1]},
-                                 {"temperature": [0.2, 0.45], "humidity": [-1.0, 1.0]}],
+                      "climat": [{"temperature": [-0.55, 0.25], "humidity": [-1.0, -0.15]},
+                                 {"temperature": [0.25, 0.55], "humidity": [-1.0, 1.0]}],
                       "ciel": "#7fa8ee", "eau": "#3f76e4", "minerais": ["minerai_etain", "minerai_argent"]},
     "sylve_des_anciens": {"base": "dark_forest", "nom": ("Sylve des Anciens", "Ancient Sylvan Forest"),
-                          "climat": [{"temperature": [-0.45, 0.2], "humidity": [0.1, 1.0]}],
+                          "climat": [{"temperature": [-0.55, 0.25], "humidity": [-0.15, 1.0]}],
                           "ciel": "#6f9ad8", "eau": "#2f5f6a", "minerais": ["minerai_etain", "minerai_argent"]},
     "marches_du_givre": {"base": "snowy_taiga", "nom": ("Marches du Givre", "Frost Marches"),
-                         "climat": [{"temperature": [-1.0, -0.45], "humidity": [-1.0, 1.0]}],
+                         "climat": [{"temperature": [-1.0, -0.55], "humidity": [-1.0, 1.0]}],
                          "ciel": "#a9c4ee", "eau": "#3d57d6", "minerais": ["minerai_argent", "minerai_fer_gele", "minerai_givre"]},
     "terres_calcinees": {"base": "badlands", "nom": ("Terres Calcinées", "Scorched Lands"),
-                         "climat": [{"temperature": [0.45, 1.0], "humidity": [-1.0, 1.0]}],
+                         "climat": [{"temperature": [0.55, 1.0], "humidity": [-1.0, 1.0]}],
                          "ciel": "#b07a5e", "eau": "#5a4030",
                          "minerais": ["minerai_argent", "minerai_fer_volcanique", "minerai_soufre"]},
 }
@@ -116,8 +116,12 @@ def generer(racine: Path, vanilla: Path):
                      "left": {"type": "minecraft:sub", "left": float(rayon),
                               "right": {"type": "minecraft:distance_to_point", "point": [0, 0, 0], "metric": "euclidean"}},
                      "right": {"type": "minecraft:mul", "left": float(ONDULATION),
-                               "right": {"type": "minecraft:noise", "noise": "minecraft:continentalness",
-                                         "xz_scale": 0.012, "y_scale": 0.0}}},
+                               "right": {"type": "minecraft:add",
+                                         "left": {"type": "minecraft:noise", "noise": "minecraft:continentalness",
+                                                  "xz_scale": 0.006, "y_scale": 0.0},
+                                         "right": {"type": "minecraft:mul", "left": 0.5, "right": {
+                                             "type": "minecraft:noise", "noise": "minecraft:erosion",
+                                             "xz_scale": 0.02, "y_scale": 0.0}}}}}},
             "right": float(bordure)}}
     ecrire(wg / "density_function/eldoria/continents.json", {"type": "minecraft:cache", "input": {
         "type": "minecraft:max",
@@ -128,10 +132,10 @@ def generer(racine: Path, vanilla: Path):
         "right": {"type": "minecraft:min", "left": forme(RAYON_ILOTS, 400),
                   "right": {"type": "minecraft:sub", "left": continents_vanilla, "right": 0.75}}}})
     ecrire(wg / "density_function/eldoria/temperature.json", {"type": "minecraft:add",
-        "left": {"type": "minecraft:mul", "left": 0.9, "right": {
+        "left": {"type": "minecraft:mul", "left": 0.7, "right": {
             "type": "minecraft:gradient", "axis": "z", "from_coordinate": -CLIMAT, "from_value": -1.0,
             "to_coordinate": CLIMAT, "to_value": 1.0}},
-        "right": {"type": "minecraft:mul", "left": 0.3, "right": lire(fichiers["minecraft:overworld/temperature"])}})
+        "right": {"type": "minecraft:mul", "left": 0.55, "right": lire(fichiers["minecraft:overworld/temperature"])}})
 
     # 2. Réglages du relief : ceux de Minecraft, avec le routeur et le point d'apparition redirigés
     reglages = rediriger(lire(vanilla / "noise_settings/overworld.json"), modifiees)
@@ -214,19 +218,19 @@ def generer(racine: Path, vanilla: Path):
         for c in b["climat"]:
             entree(f"{MODID}:{id_}", c["temperature"], c["humidity"], depth=c["depth"])
     # rivières : bande étroite de bizarrerie autour de 0, à l'intérieur des terres
-    entree("minecraft:frozen_river", (-1.0, -0.45), weirdness=(-0.05, 0.05), continentalness=(-0.11, 0.55), erosion=(0.0, 1.0))
-    entree("minecraft:river", (-0.45, 1.0), weirdness=(-0.05, 0.05), continentalness=(-0.11, 0.55), erosion=(0.0, 1.0))
+    entree("minecraft:frozen_river", (-1.0, -0.55), weirdness=(-0.03, 0.03), continentalness=(-0.11, 0.3), erosion=(0.3, 1.0))
+    entree("minecraft:river", (-0.55, 1.0), weirdness=(-0.03, 0.03), continentalness=(-0.11, 0.3), erosion=(0.3, 1.0))
     # plages
-    entree("minecraft:snowy_beach", (-1.0, -0.45), continentalness=(-0.19, -0.11))
-    entree("minecraft:beach", (-0.45, 0.45), continentalness=(-0.19, -0.11))
-    entree("minecraft:stony_shore", (0.45, 1.0), continentalness=(-0.19, -0.11))
+    entree("minecraft:snowy_beach", (-1.0, -0.55), continentalness=(-0.19, -0.11))
+    entree("minecraft:beach", (-0.55, 0.55), continentalness=(-0.19, -0.11))
+    entree("minecraft:stony_shore", (0.55, 1.0), continentalness=(-0.19, -0.11))
     # mers
-    entree("minecraft:frozen_ocean", (-1.0, -0.45), continentalness=(-0.455, -0.19))
-    entree("minecraft:ocean", (-0.45, 0.45), continentalness=(-0.455, -0.19))
-    entree("minecraft:warm_ocean", (0.45, 1.0), continentalness=(-0.455, -0.19))
-    entree("minecraft:deep_frozen_ocean", (-1.0, -0.45), continentalness=(-1.2, -0.455))
-    entree("minecraft:deep_ocean", (-0.45, 0.45), continentalness=(-1.2, -0.455))
-    entree("minecraft:deep_lukewarm_ocean", (0.45, 1.0), continentalness=(-1.2, -0.455))
+    entree("minecraft:frozen_ocean", (-1.0, -0.55), continentalness=(-0.455, -0.19))
+    entree("minecraft:ocean", (-0.55, 0.55), continentalness=(-0.455, -0.19))
+    entree("minecraft:warm_ocean", (0.55, 1.0), continentalness=(-0.455, -0.19))
+    entree("minecraft:deep_frozen_ocean", (-1.0, -0.55), continentalness=(-1.2, -0.455))
+    entree("minecraft:deep_ocean", (-0.55, 0.55), continentalness=(-1.2, -0.455))
+    entree("minecraft:deep_lukewarm_ocean", (0.55, 1.0), continentalness=(-1.2, -0.455))
 
     # 6. Type de monde Eldoria (Nether et End identiques à Minecraft)
     preset = lire(vanilla / "world_preset/normal.json")

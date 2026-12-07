@@ -252,8 +252,8 @@ def mycelium_luminescent(graine=7):
 
 def roche_calcinee(graine=8):
     b = BlocPixel()
-    roche(b, CALCINE, graine, cellules=11, fissures=False)
-    _, bord = voronoi_periodique(N, 11, graine)
+    roche(b, CALCINE, graine, cellules=6, fissures=False)
+    _, bord = voronoi_periodique(N, 4, graine)
     faille = bord < 1.4
     b.poser(faille, BRAISE, 0.55 + 0.4 * (1.4 - bord) / 1.4, -2, lumineux=True)
     lueur = (bord >= 1.4) & (bord < 3.0)
