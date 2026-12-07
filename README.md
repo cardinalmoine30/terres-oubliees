@@ -9,28 +9,32 @@ Mod Minecraft médiéval-fantastique : explorez une île immense, fondez un vill
 | Minecraft | Java Edition **26.3** |
 | Chargeur | **NeoForge** 26.3.0.115 |
 | Dépendance | GeckoLib (déjà incluse dans le .jar) |
-| Version | 0.1.1 — version de test (pixel art HD) |
+| Version | 0.1.2 — version de test (style rustique 128×128) |
 
 ![Carte d'Eldoria](docs/images/carte_eldoria.png)
 
 ## Jouer
 
 1. Installer Minecraft Java 26.3 avec NeoForge 26.3.
-2. Télécharger `terresoubliees-0.1.1.jar` dans la release **v0.1.1** (onglet *Releases*).
+2. Télécharger `terresoubliees-0.1.2.jar` dans la dernière release (onglet *Releases*).
    La release **dev** contient toujours la toute dernière compilation.
 3. Le placer dans le dossier `mods` du jeu, puis créer un monde de type **« Eldoria (Terres Oubliées) »**.
 
 Le fichier `TerresOubliees.mrpack` de la même release s'importe directement dans Modrinth App ou Prism Launcher.
 
+Au premier lancement, le pack intégré **« Terres Oubliées — Rustique »** s'active tout seul : il habille aussi les
+blocs de Minecraft (pierre, bois, herbe, feuillages…) dans le style du mod. On peut le retirer dans
+Options → Packs de ressources.
+
 ## Aperçu
 
-| Objets (128×128) | Blocs (128×128) |
-|---|---|
-| ![Objets](docs/images/objets.png) | ![Blocs](docs/images/blocs.png) |
+![Chaumière à pans de bois](docs/images/campement.png)
 
-![Premier campement](docs/images/campement.png)
+![Blocs du mod](docs/images/blocs.png)
 
-![Régions d'Eldoria](docs/images/regions.png)
+![Pack Rustique : blocs de Minecraft](docs/images/pack_rustique.png)
+
+![Objets](docs/images/objets.png)
 
 ## Avancement
 
@@ -54,6 +58,9 @@ Le fichier `TerresOubliees.mrpack` de la même release s'importe directement dan
 - **Métaux** : étain, argent (minerais), bronze et acier (alliages).
 - **Fonderie** : bronze plus rentable qu'à la main, acier uniquement ici.
 - **Outils** en bronze et en acier ; **armes** (épée courte, épée longue, masse, lance) et **armures** en bronze et en acier.
+- **Construction médiévale** : moellons (et moussus), torchis, trois colombages (pans de bois), bardeaux ;
+  escaliers et dalles de moellons et de bardeaux.
+- **Pack « Rustique »** intégré : 94 blocs de Minecraft repeints en 128×128.
 - **Village (prototype)** : pierre de fondation, recrutement contre 3 pains, habitant bûcheron qui coupe les arbres
   et remplit le coffre du village.
 

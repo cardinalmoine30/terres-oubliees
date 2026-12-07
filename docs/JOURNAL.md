@@ -195,3 +195,22 @@ bûcheron, géographie, fer gelé naturel au nord, carte écrite).
 
 - Publication des versions : la CI crée la release `v<version>` toute seule quand `docs/versions/<version>.md` existe
   (titre = première ligne, notes = le reste). Galerie d'aperçus dans `docs/images/` et dans le README.
+
+---
+
+## 0.1.2 (version de test) — style rustique
+
+Le joueur ne voulait plus du pixel art : direction artistique refaite d'après ses références (village médiéval
+chaleureux, mur de moellons réaliste). Choix validés : tout le jeu (pack intégré), objets réalistes, 128×128,
+shaders plus tard (Iris n'existe pas encore pour NeoForge 26.3).
+
+**Travail effectué**
+- Moteur `outils/rustique/` : matières peintes par relief et éclairage (maçonneries, roches, bois, herbe, mousse,
+  minerais, métaux, cristaux), toutes raccordables ; variantes moussues alignées sur les mêmes pierres.
+- 47 textures de blocs du mod repeintes, 39 objets et les textures portées en style réaliste.
+- Pack intégré « Rustique » : 94 textures de Minecraft (pierres, sols, herbe, bois de 6 essences, feuillages,
+  minerais, neige, glace, basalte, porte…), activé une fois au premier lancement.
+- Nouveaux blocs de construction : moellons, moellons moussus, torchis, colombage (cadre, croix, diagonale),
+  bardeaux ; escaliers et dalles (moellons, moellons moussus, bardeaux), recettes et tailleur de pierre.
+
+**Tests** : blocs de construction posés, escalier orienté, dalle double qui rend deux dalles, butin des escaliers.

@@ -136,9 +136,9 @@ setblock 33 100 30 terresoubliees:colombage
 setblock 34 100 30 terresoubliees:colombage_croix
 setblock 35 100 30 terresoubliees:colombage_diagonale
 setblock 36 100 30 terresoubliees:bardeaux
-setblock 37 100 30 terresoubliees:bardeaux_escalier[facing=north,half=top,shape=outer_left]
+setblock 37 100 30 terresoubliees:bardeaux_escalier[facing=north,half=top,shape=straight]
 setblock 38 100 30 terresoubliees:moellons_dalle[type=top]
-execute if block 30 100 30 terresoubliees:moellons if block 31 100 30 terresoubliees:moellons_moussus if block 32 100 30 terresoubliees:torchis if block 33 100 30 terresoubliees:colombage if block 34 100 30 terresoubliees:colombage_croix if block 35 100 30 terresoubliees:colombage_diagonale if block 36 100 30 terresoubliees:bardeaux if block 37 100 30 terresoubliees:bardeaux_escalier[facing=north,half=top,shape=outer_left] if block 38 100 30 terresoubliees:moellons_dalle[type=top] run say Construction OK
+execute if block 30 100 30 terresoubliees:moellons if block 31 100 30 terresoubliees:moellons_moussus if block 32 100 30 terresoubliees:torchis if block 33 100 30 terresoubliees:colombage if block 34 100 30 terresoubliees:colombage_croix if block 35 100 30 terresoubliees:colombage_diagonale if block 36 100 30 terresoubliees:bardeaux if block 37 100 30 terresoubliees:bardeaux_escalier[facing=north,half=top,shape=straight] if block 38 100 30 terresoubliees:moellons_dalle[type=top] run say Construction OK
 setblock 30 100 32 terresoubliees:bardeaux_dalle[type=double]
 setblock 31 100 32 minecraft:chest
 loot insert 31 100 32 mine 30 100 32 minecraft:diamond_axe

@@ -838,7 +838,7 @@ BOIS.update({"jungle": ["#9a6a48", "#a8774f", "#8a5d3e", "#b38257"],
 
 def ecorce_essence(essence, graine=None):
     tons, plaques, metr, _, _ = ESSENCES[essence]
-    g = graine or (abs(hash(essence)) % 1000)
+    g = graine or (sum(map(ord, essence)) * 7 + 1)
     return ecorce_v(g, tons, plaques, metr)
 
 

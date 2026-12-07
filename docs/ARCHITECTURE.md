@@ -52,25 +52,38 @@ Pour ajouter un métal : une ligne dans `outils/generer_ressources.py` **et** da
 Les textures sont dessinées par le script (aucune texture de Mojang n'est copiée) ; tu peux les remplacer par les tiennes
 dans `src/main/resources/assets/terresoubliees/textures/` (pense alors à retirer le métal du script pour ne pas les écraser).
 
-## Textures HD en pixel art
+## Style « rustique » (textures 128×128)
 
-Toutes les textures du mod sont en **pixel art haute définition** : objets et blocs en **128×128**, habitant et armures
-portées en ×4 (256×256 et 256×128). Elles sont produites par `outils/hd/` :
+Toutes les textures sont **peintes par programme** dans un style médiéval réaliste (pierre et mortier, bois patiné,
+mousse, torchis, métal martelé), en **128×128** pour les blocs et les objets. Rien n'est copié de Mojang.
+Tout est dans `outils/rustique/` :
 
-- `moteur.py` : chaque objet est une pile de pièces (forme, relief en biseau / bombé / facette, matière) éclairées
-  (lumière en haut à gauche, reflets, reflet d'environnement des métaux, ombres de contact), puis une passe
-  **pixel art** donne à chaque pixel une couleur exacte de la palette de sa matière et un contour d'un pixel ;
-- `objets.py` : dessins des objets et palettes à décalage de teinte (ombres froides, lumières chaudes) ;
-- `blocs.py` : blocs raccordables (roche, minerais, plaques rivetées, cristaux facettés, briques, fonderie…) ;
-- `portes.py` : armures portées et habitant (disposition « box UV » de Minecraft, ×4).
+- `base.py` : bruits raccordables (FFT, avec `fmin` pour éviter les grandes taches répétées), Voronoï raccordable,
+  éclairage par carte de hauteur (lumière en haut à gauche, occlusion, ombres portées) ;
+- `maconnerie.py` : appareils de pierres en assises (moellons, pierre taillée, briques) et pavés arrondis ;
+- `matieres.py` : recettes de matières (roches, sols, herbe en brins, bois au fil, écorces, feuillages, minerais,
+  torchis, colombages, bardeaux…) ;
+- `mod_blocs.py` : blocs du mod (minerais, métaux forgés, cristaux, blocs des biomes, fonderie, pierre de fondation,
+  blocs de construction) ;
+- `pack_vanilla.py` : **pack intégré « Rustique »** pour les blocs de Minecraft (`src/main/resources/resourcepacks/rustique`) ;
+  les textures teintées par le jeu (herbe, feuillages) restent en niveaux de gris, calibrées à la luminosité de Minecraft ;
+- `objets_reels.py` : objets, armures portées et habitant (formes de `outils/hd/`, matières réalistes, rendu lissé).
+
+Le pack est déclaré par `ui/client/PackRustique.java` (`AddPackFindersEvent`) et activé **une seule fois** au premier
+lancement (fichier repère `config/terresoubliees-pack-rustique.txt`) : le joueur peut ensuite le retirer dans
+Options → Packs de ressources. Format du pack : 97 (Minecraft 26.3).
 
 ```
-python3 outils/generer_ressources.py .                         # modèles, recettes, textures de base
+python3 outils/generer_ressources.py .                         # modèles, recettes, butins, langues
 python3 outils/generer_monde.py . <données de Minecraft>      # monde d'Eldoria
-python3 outils/hd/generer_hd.py .                             # remplace toutes les textures par les versions HD
+python3 outils/rustique/generer_rustique.py .                 # toutes les textures + le pack intégré
 ```
 
-`generer_hd.py` s'arrête en erreur si une texture du mod n'a pas de version HD.
+`generer_rustique.py` s'arrête en erreur si un bloc ou un objet n'a pas de texture, ou si une texture du pack ne
+correspond à aucun nom de Minecraft 26.3 (`outils/rustique/noms_vanilla.txt`). Le rendu est déterministe.
+
+**Formats 26.3 utiles** : butin des dalles doubles avec `"condition": {"type": "minecraft:match_block", "blocks": …,
+"state": {"type": "double"}}` ; `/setblock` recalcule la forme des escaliers selon les voisins.
 
 ## Monde d'Eldoria (phase 2)
 
