@@ -9,7 +9,7 @@ Mod Minecraft médiéval-fantastique : explorez une île immense, fondez un vill
 | Minecraft | Java Edition **26.3** |
 | Chargeur | **NeoForge** 26.3.0.115 |
 | Dépendance | GeckoLib (déjà incluse dans le .jar) |
-| Version | 0.2.0 — phase 1 terminée |
+| Version | 0.2.1 — phase 2, lot 1 |
 
 ## Jouer à la version de développement
 
@@ -25,7 +25,7 @@ Le fichier `TerresOubliees.mrpack` de la même release s'importe directement dan
 |---|---|---|
 | 0 | Préparation technique | ✅ |
 | 1 | Fondations : ressources, outils, fonderie, équipement, prototype de village | ✅ |
-| 2 | L'île et les 5 premiers biomes | ⬜ |
+| 2 | L'île et les 5 premiers biomes | 🟡 lot 1/3 (type de monde Eldoria, climat, 5 biomes) |
 | 3 | Villages, habitants, production | ⬜ |
 | 4 | Compétences et recherches | ⬜ |
 | 5 | Combat, créatures, donjons | ⬜ |
@@ -34,6 +34,9 @@ Le fichier `TerresOubliees.mrpack` de la même release s'importe directement dan
 | 8 | Optimisation et finition | ⬜ |
 
 ## Contenu actuel
+
+- **Monde Eldoria** : type de monde à choisir à la création (« Plus d'options du monde » → Type de monde) ;
+  île immense, givre au nord, terres calcinées au sud.
 
 - **Métaux** : étain, argent (minerais), bronze et acier (alliages).
 - **Fonderie** : bronze plus rentable qu'à la main, acier uniquement ici.

@@ -138,3 +138,40 @@ les armures portées, l'écorçage / les chemins / le labour avec les outils, le
 - Travail prévu : type de monde « île » (génération par données), biomes avec leurs blocs et végétation,
   minerais régionaux (l'étain limité aux Hautes Terres), premières structures et grottes spéciales.
 
+---
+
+## 0.2.1 — Phase 2, lot 1 : le type de monde Eldoria et des textures redessinées
+
+**Choix validés** : Eldoria est un **type de monde à part** (les mondes normaux restent intacts) et l'île est **immense**.
+
+**Travail effectué**
+- **Type de monde « Eldoria (Terres Oubliées) »**, à choisir à la création du monde :
+  île d'environ 10 000 blocs de large (rayon moyen 5 000), côtes irrégulières (caps et golfes de ±900 blocs),
+  îlots secondaires au large, mer profonde au-delà.
+- **Climat géographique** : Marches du Givre au nord, Terres Calcinées au sud, Hautes Terres et Sylve des Anciens
+  au centre (selon l'humidité), Profondeurs Luminescentes sous les régions froides ; mers, plages et rivières adaptées
+  au climat (gelées au nord, chaudes au sud).
+- **Surfaces** : neige et glace tassée au nord ; pierre noire, basalte et magma au sud, avec beaucoup de lacs de lave.
+- **Minerais régionaux** : l'étain dans les régions tempérées, l'argent en profondeur partout. Les mondes normaux
+  gardent les deux minerais partout.
+- **Textures redessinées** :
+  - sprites dessinés pixel par pixel pour les outils, armes, armures, lingots et minerais bruts
+    (contour net, 4 tons, manche sur 2 pixels avec ligature de cuir) ;
+  - pierre en bruit lissé à 5 tons ;
+  - minerais en pépites ombrées et cernées ;
+  - l'étain en cassitérite brune, pour ne plus le confondre avec l'argent ;
+  - blocs de métal biseautés et rivetés.
+
+**Tests** : 4 itérations. Le format des surfaces a changé en 26.3, et deux cycles d'ordre des caractéristiques
+sont apparus : une caractéristique en double, puis des minerais dans un ordre différent de celui de NeoForge.
+Serveur de test **dans un monde Eldoria** : tous les tests précédents passent ; Marches du Givre trouvées au nord
+(z = −1 856), Terres Calcinées au sud (z = +1 536), Profondeurs Luminescentes sous terre (y = −17),
+centre tempéré, mer profonde à 9 000 blocs.
+
+**Prochaine étape — Phase 2, lot 2 : l'identité des biomes**
+- Blocs propres à chaque biome : pierre de givre, cristal de givre, bois ancestral, mycélium luminescent,
+  champignons géants, roche calcinée, soufre…
+- Végétation : arbres millénaires de la Sylve, champignons et cristaux des Profondeurs.
+- Minerais du GDD : fer gelé, cristal d'éther, minerai de nuit, fer volcanique, soufre.
+- Puis le lot 3 : premières structures (ruines, tours de guet, forges abandonnées) et grottes spéciales.
+
