@@ -58,6 +58,10 @@ dans `src/main/resources/assets/terresoubliees/textures/` (pense alors à retire
   L'ancien format est ignoré en silence (cause des avertissements « Unreachable entry » de Royaumes Mortels).
 - Caractéristiques configurées : dossier `worldgen/feature/`.
 - Tags : dossiers au singulier (`tags/block`, `tags/item`).
+- Outils : `AxeItem`, `ShovelItem`, `HoeItem` n'existent plus. Un outil = `Item::new` + `Item.Properties.pickaxe/axe/shovel/hoe/sword/spear`.
+  L'enchantement dépend des tags `minecraft:pickaxes`, `axes`, `shovels`, `hoes`, `swords`.
+- Configuration : types `LOCAL`, `CLIENT`, `SYNCED`, `STARTUP` (plus de `COMMON` ni `SERVER`).
+- Recherche d'une classe déplacée : ajouter son nom dans `ci/api.sh` ou `ci/api.txt`, la CI exporte sa position et ses signatures.
 
 ## Tests automatiques (CI)
 

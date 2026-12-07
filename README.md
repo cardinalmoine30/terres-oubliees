@@ -9,7 +9,7 @@ Mod Minecraft médiéval-fantastique : explorez une île immense, fondez un vill
 | Minecraft | Java Edition **26.3** |
 | Chargeur | **NeoForge** 26.3.0.115 |
 | Dépendance | GeckoLib (déjà incluse dans le .jar) |
-| Version | 0.1.0 — phase 0 |
+| Version | 0.1.1 — phase 1, lot 1 |
 
 ## Jouer à la version de développement
 
@@ -24,7 +24,7 @@ Le fichier `TerresOubliees.mrpack` de la même release s'importe directement dan
 | Phase | Contenu | État |
 |---|---|---|
 | 0 | Préparation technique | ✅ |
-| 1 | Fondations : ressources, outils, équipement | 🟡 commencée (étain) |
+| 1 | Fondations : ressources, outils, équipement | 🟡 lot 1/4 (étain, argent, bronze, outils) |
 | 2 | L'île et les 5 premiers biomes | ⬜ |
 | 3 | Villages, habitants, production | ⬜ |
 | 4 | Compétences et recherches | ⬜ |
