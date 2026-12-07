@@ -49,3 +49,14 @@ net.minecraft.world.level.block.RotatedPillarBlock
 net.minecraft.server.packs.repository.PackRepository
 net.minecraft.client.Options
 net.neoforged.neoforge.client.event.ScreenEvent$Init$Post
+com.geckolib.animatable.GeoItem
+com.geckolib.animatable.client.GeoRenderProvider
+com.geckolib.renderer.GeoArmorRenderer
+com.geckolib.renderer.GeoArmorRenderer$ArmorSegment
+com.geckolib.model.DefaultedItemGeoModel
+com.geckolib.model.DefaultedGeoModel
+com.geckolib.util.GeckoLibUtil
+net.minecraft.world.effect.MobEffects
+net.minecraft.world.effect.MobEffectInstance
+net.neoforged.neoforge.event.tick.PlayerTickEvent$Post
+net.minecraft.world.entity.EquipmentSlot

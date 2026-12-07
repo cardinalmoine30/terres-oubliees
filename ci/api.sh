@@ -79,3 +79,15 @@ for f in $(echo "$CP" | tr ':' '\n'); do
   fi
 done
 javap -c -p -cp "$CP" net.minecraft.world.level.storage.loot.predicates.LootItemConditions 2>/dev/null | grep -oE 'String [a-z_/]+' | sort -u > ci-out/conditions_butin.txt || true
+# GeckoLib : classes liées aux armures ; Minecraft : textures et apparences des armures
+for f in $(echo "$CP" | tr ':' '\n' | grep -i geckolib); do
+  unzip -l "$f" 2>/dev/null | awk '{print $4}' | grep -iE 'armor|GeoItem|RenderProvider|ItemGeoModel' >> ci-out/geckolib_armures.txt
+done
+for f in $(echo "$CP" | tr ':' '\n' | grep -E 'minecraft|client' ); do
+  if unzip -l "$f" 2>/dev/null | grep -q 'assets/minecraft/textures/block/stone.png'; then
+    unzip -l "$f" 'assets/minecraft/textures/entity/equipment/*' 'assets/minecraft/equipment/*' 2>/dev/null | awk '{print $4}' | grep -E 'png|json' > ci-out/textures_armures.txt
+    unzip -p "$f" assets/minecraft/equipment/iron.json > ci-out/equipment_iron.json 2>/dev/null
+    unzip -p "$f" assets/minecraft/equipment/leather.json > ci-out/equipment_leather.json 2>/dev/null
+    break
+  fi
+done
