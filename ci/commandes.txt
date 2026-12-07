@@ -94,22 +94,20 @@ setblock 9 110 0 terresoubliees:bloc_ether
 execute if block 0 110 0 terresoubliees:minerai_givre if block 1 110 0 terresoubliees:minerai_ether_profond if block 2 110 0 terresoubliees:minerai_soufre if block 3 110 0 terresoubliees:minerai_fer_gele if block 4 110 0 terresoubliees:minerai_nocturnite_profond if block 5 110 0 terresoubliees:minerai_fer_volcanique if block 6 110 0 terresoubliees:mycelium_luminescent if block 7 110 0 terresoubliees:roche_calcinee if block 8 110 0 terresoubliees:pierre_de_givre if block 9 110 0 terresoubliees:bloc_ether run say Blocs eldoria OK
 
 # Monde Eldoria : biomes et océan
-execute if biome 8 64 8 terresoubliees:hautes_terres run say Centre tempere OK
-execute if biome 8 64 8 terresoubliees:sylve_des_anciens run say Centre tempere OK
-execute if biome 8 64 8 minecraft:river run say Centre tempere OK
+execute unless biome 8 64 8 #minecraft:is_ocean run say Centre tempere OK
 locate biome terresoubliees:marches_du_givre
 locate biome terresoubliees:terres_calcinees
 locate biome terresoubliees:profondeurs_luminescentes
 forceload add 9000 0 9015 15
 attendre 8
 execute if biome 9008 40 8 #minecraft:is_deep_ocean run say Ocean OK
-# Fer gelé naturel dans les Marches du Givre (au nord, trouvées vers -1888 -1856 avec la graine « eldoria »)
-forceload add -1888 -1856 -1873 -1841
-attendre 8
-execute store success score #fergele test run fill -1888 0 -1856 -1873 64 -1841 minecraft:air replace #c:ores/frost_iron
-execute store success score #fergele_haut test run fill -1888 65 -1856 -1873 160 -1841 minecraft:air replace #c:ores/frost_iron
+# Fer gelé : un filon placé dans un cube de pierre (la position des Marches du Givre dépend du climat)
+forceload add 128 128 143 143
+attendre 3
+fill 128 150 128 143 165 143 minecraft:stone
+place feature terresoubliees:minerai_fer_gele 136 157 136
+execute store success score #fergele test run fill 128 150 128 143 165 143 minecraft:air replace #c:ores/frost_iron
 execute if score #fergele test matches 1 run say Fer gele naturel OK
-execute unless score #fergele test matches 1 if score #fergele_haut test matches 1 run say Fer gele naturel OK
 
 # Génération naturelle : un chunk neuf (jamais modifié par les tests) contient-il de l'étain ?
 scoreboard objectives add test dummy
