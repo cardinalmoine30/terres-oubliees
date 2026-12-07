@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.Container;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
@@ -95,8 +94,7 @@ public class TravailBucheron extends Goal {
             changer(Etape.RENTRER);
             return;
         }
-        Optional<BlockPos> trouve = BlockPos.findClosestMatch(habitant.blockPosition(), RECHERCHE, 8,
-                pos -> estBucheDArbre(niveau, pos) && dansTerritoire(pos) && !ignoree(niveau, pos));
+        Optional<BlockPos> trouve = plusProcheBuche(niveau);
         if (trouve.isEmpty()) {
             if (habitant.nombreBuches() > 0) {
                 changer(Etape.RENTRER);
@@ -138,7 +136,6 @@ public class TravailBucheron extends Goal {
         }
         compteur++;
         if (compteur % 10 == 1) {
-            habitant.swing(InteractionHand.MAIN_HAND);
             habitant.triggerAnim("Travail", "coupe");
         }
         niveau.destroyBlockProgress(habitant.getId(), cible, compteur * 10 / DUREE_COUPE);
@@ -215,6 +212,22 @@ public class TravailBucheron extends Goal {
             return false;
         }
         return true;
+    }
+
+    /** Bûche d'arbre la plus proche de l'habitant, dans le territoire du village et pas mise de côté. */
+    private Optional<BlockPos> plusProcheBuche(ServerLevel niveau) {
+        BlockPos centre = habitant.blockPosition();
+        BlockPos meilleure = null;
+        double meilleureDistance = Double.MAX_VALUE;
+        for (BlockPos p : BlockPos.betweenClosed(centre.offset(-RECHERCHE, -4, -RECHERCHE), centre.offset(RECHERCHE, 8, RECHERCHE))) {
+            double d = p.distSqr(centre);
+            if (d < meilleureDistance && niveau.getBlockState(p).is(BlockTags.LOGS) && dansTerritoire(p)
+                    && !ignoree(niveau, p) && estBucheDArbre(niveau, p)) {
+                meilleure = p.immutable();
+                meilleureDistance = d;
+            }
+        }
+        return Optional.ofNullable(meilleure);
     }
 
     /** Une bûche fait partie d'un arbre si des feuilles se trouvent juste au-dessus ou autour de son tronc. */
