@@ -37,15 +37,17 @@ BIOMES_ELDORIA = {
                           "ciel": "#6f9ad8", "eau": "#2f5f6a", "minerais": ["minerai_etain", "minerai_argent"]},
     "marches_du_givre": {"base": "snowy_taiga", "nom": ("Marches du Givre", "Frost Marches"),
                          "climat": [{"temperature": [-1.0, -0.45], "humidity": [-1.0, 1.0]}],
-                         "ciel": "#a9c4ee", "eau": "#3d57d6", "minerais": ["minerai_argent"]},
+                         "ciel": "#a9c4ee", "eau": "#3d57d6", "minerais": ["minerai_argent", "minerai_fer_gele", "minerai_givre"]},
     "terres_calcinees": {"base": "badlands", "nom": ("Terres Calcinées", "Scorched Lands"),
                          "climat": [{"temperature": [0.45, 1.0], "humidity": [-1.0, 1.0]}],
-                         "ciel": "#b07a5e", "eau": "#5a4030", "minerais": ["minerai_argent"]},
+                         "ciel": "#b07a5e", "eau": "#5a4030",
+                         "minerais": ["minerai_argent", "minerai_fer_volcanique", "minerai_soufre"]},
 }
 BIOME_SOUTERRAIN = {"profondeurs_luminescentes": {
     "base": "lush_caves", "nom": ("Profondeurs Luminescentes", "Luminous Depths"),
     "climat": [{"temperature": [-1.0, -0.3], "humidity": [-1.0, 1.0], "depth": [0.2, 0.9]}],
-    "ciel": "#7fa8ee", "eau": "#6a3fd6", "minerais": ["minerai_argent"]}}
+    "ciel": "#7fa8ee", "eau": "#6a3fd6",
+    "minerais": ["minerai_argent", "minerai_ether", "minerai_nocturnite"]}}
 
 
 def lire(p: Path):
@@ -150,21 +152,24 @@ def generer(racine: Path, vanilla: Path):
             {"type": "minecraft:condition", "if_true": {"type": "minecraft:noise_threshold", "noise": "minecraft:surface",
                                                          "min_threshold": -0.1, "max_threshold": 0.25},
              "then_run": bloc("minecraft:basalt")},
-            bloc("minecraft:blackstone")]}},
-        {"type": "minecraft:condition", "if_true": "minecraft:under_floor", "then_run": bloc("minecraft:blackstone")}]}
+            bloc(f"{MODID}:roche_calcinee")]}},
+        {"type": "minecraft:condition", "if_true": "minecraft:under_floor", "then_run": bloc(f"{MODID}:roche_calcinee")}]}
     surface_givre = {"type": "minecraft:sequence", "sequence": [
         {"type": "minecraft:condition", "if_true": "minecraft:on_floor", "then_run": {"type": "minecraft:sequence", "sequence": [
             {"type": "minecraft:condition", "if_true": {"type": "minecraft:noise_threshold", "noise": "minecraft:surface",
                                                          "min_threshold": 0.35, "max_threshold": 1.0},
              "then_run": bloc("minecraft:packed_ice")},
             bloc("minecraft:snow_block")]}},
-        {"type": "minecraft:condition", "if_true": "minecraft:under_floor", "then_run": bloc("minecraft:snow_block")}]}
+        {"type": "minecraft:condition", "if_true": "minecraft:under_floor", "then_run": bloc(f"{MODID}:pierre_de_givre")}]}
     ecrire(wg / f"material_rule/eldoria.json", {"type": "minecraft:sequence", "sequence": [
         "minecraft:bedrock_floor",
         {"type": "minecraft:condition", "if_true": {"type": "minecraft:above_preliminary_surface"},
          "then_run": {"type": "minecraft:sequence", "sequence": [
              si_biome("terres_calcinees", surface_calcinee),
              si_biome("marches_du_givre", surface_givre)]}},
+        # sols des grottes des Profondeurs Luminescentes : mycélium qui luit
+        si_biome("profondeurs_luminescentes", {"type": "minecraft:condition", "if_true": "minecraft:on_floor",
+                                               "then_run": bloc(f"{MODID}:mycelium_luminescent")}),
         "minecraft:overworld"]})
 
     # 4. Biomes : on part d'un biome de Minecraft proche, avec les couleurs et les minerais d'Eldoria

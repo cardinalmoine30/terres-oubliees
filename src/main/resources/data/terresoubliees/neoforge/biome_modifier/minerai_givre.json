@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#c:is_snowy",
+  "features": "terresoubliees:minerai_givre",
+  "step": "underground_ores"
+}

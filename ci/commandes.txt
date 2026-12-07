@@ -1,6 +1,7 @@
 # Commandes envoyées au serveur de test une fois démarré (une par ligne).
 # « attendre N » fait une pause de N secondes. Les lignes « say … OK » sont vérifiées par ci/test-server.sh.
 forceload add 0 0 15 15
+scoreboard objectives add test dummy
 attendre 5
 
 # Les quatre blocs de l'étain se posent et existent bien dans le monde.
@@ -79,6 +80,19 @@ attendre 70
 execute if items block 101 100 100 container.* minecraft:oak_log run say Bucheron OK
 execute unless block 106 100 106 minecraft:oak_log run say Arbre coupe OK
 
+# Ressources des biomes d'Eldoria (lot 2)
+setblock 0 110 0 terresoubliees:minerai_givre
+setblock 1 110 0 terresoubliees:minerai_ether_profond
+setblock 2 110 0 terresoubliees:minerai_soufre
+setblock 3 110 0 terresoubliees:minerai_fer_gele
+setblock 4 110 0 terresoubliees:minerai_nocturnite_profond
+setblock 5 110 0 terresoubliees:minerai_fer_volcanique
+setblock 6 110 0 terresoubliees:mycelium_luminescent
+setblock 7 110 0 terresoubliees:roche_calcinee
+setblock 8 110 0 terresoubliees:pierre_de_givre
+setblock 9 110 0 terresoubliees:bloc_ether
+execute if block 0 110 0 terresoubliees:minerai_givre if block 1 110 0 terresoubliees:minerai_ether_profond if block 2 110 0 terresoubliees:minerai_soufre if block 3 110 0 terresoubliees:minerai_fer_gele if block 4 110 0 terresoubliees:minerai_nocturnite_profond if block 5 110 0 terresoubliees:minerai_fer_volcanique if block 6 110 0 terresoubliees:mycelium_luminescent if block 7 110 0 terresoubliees:roche_calcinee if block 8 110 0 terresoubliees:pierre_de_givre if block 9 110 0 terresoubliees:bloc_ether run say Blocs eldoria OK
+
 # Monde Eldoria : biomes et océan
 execute if biome 8 64 8 terresoubliees:hautes_terres run say Centre tempere OK
 execute if biome 8 64 8 terresoubliees:sylve_des_anciens run say Centre tempere OK
@@ -89,6 +103,13 @@ locate biome terresoubliees:profondeurs_luminescentes
 forceload add 9000 0 9015 15
 attendre 8
 execute if biome 9008 40 8 #minecraft:is_deep_ocean run say Ocean OK
+# Fer gelé naturel dans les Marches du Givre (au nord, trouvées vers -1888 -1856 avec la graine « eldoria »)
+forceload add -1888 -1856 -1873 -1841
+attendre 8
+execute store success score #fergele test run fill -1888 0 -1856 -1873 64 -1841 minecraft:air replace #c:ores/frost_iron
+execute store success score #fergele_haut test run fill -1888 65 -1856 -1873 160 -1841 minecraft:air replace #c:ores/frost_iron
+execute if score #fergele test matches 1 run say Fer gele naturel OK
+execute unless score #fergele test matches 1 if score #fergele_haut test matches 1 run say Fer gele naturel OK
 
 # Génération naturelle : un chunk neuf (jamais modifié par les tests) contient-il de l'étain ?
 scoreboard objectives add test dummy
@@ -108,4 +129,7 @@ fill 64 150 64 79 165 79 minecraft:stone
 place feature terresoubliees:minerai_etain 72 157 72
 execute store success score #place test run fill 64 150 64 79 165 79 minecraft:air replace terresoubliees:minerai_etain
 execute if score #place test matches 1 run say Filon place OK
+# Carte du monde (biomes et relief) dessinée par le générateur
+terresoubliees carte 7000 56
+attendre 60
 say Fin des tests

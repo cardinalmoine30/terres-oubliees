@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "terresoubliees:bloc_givre"
+  ],
+  "result": {
+    "id": "terresoubliees:cristal_de_givre",
+    "count": 9
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": [
+    "terresoubliees:minerai_nocturnite",
+    "terresoubliees:minerai_nocturnite_profond"
+  ],
+  "result": {
+    "id": "terresoubliees:lingot_nocturnite"
+  },
+  "experience": 2.0,
+  "cookingtime": 200
+}

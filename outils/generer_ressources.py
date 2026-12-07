@@ -17,6 +17,7 @@ from pathlib import Path
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import dessin as D  # noqa: E402
 from dessin import BOIS, ajouter_filon, bloc_brut_texture, bloc_metal, dessin, fond_pierre  # noqa: E402
 from sprites import TOUS as SPRITES  # noqa: E402
 
@@ -43,6 +44,28 @@ METAUX = [
         "minerai": {"outil": "iron", "taille": 7, "nombre": 5, "min": -64, "max": 32, "xp": 1.0},
     },
     {
+        "nom": "fer_gele", "c": "frost_iron",
+        "fr": {"metal": "fer gelé", "de": "de fer gelé"}, "en": {"metal": "Frost Iron"},
+        "couleurs": ((0x4A, 0x5E, 0x78), (0x86, 0xA6, 0xC6), (0xB4, 0xD2, 0xEC), (0xE6, 0xF4, 0xFF)),
+        "minerai": {"outil": "stone", "taille": 8, "nombre": 10, "min": 0, "max": 160, "xp": 0.8,
+                    "biomes": "#c:is_snowy", "eldoria": True},
+    },
+    {
+        "nom": "nocturnite", "c": "nocturnite",
+        "fr": {"metal": "nocturnite", "de": "de nocturnite", "brut": "Nocturnite brute", "minerai": "Minerai de nuit"},
+        "en": {"metal": "Nocturnite", "minerai": "Night Ore"},
+        "couleurs": ((0x14, 0x10, 0x24), (0x2E, 0x22, 0x4A), (0x4E, 0x3A, 0x7A), (0x8E, 0x72, 0xD0)),
+        "minerai": {"outil": "iron", "taille": 5, "nombre": 3, "min": -64, "max": -16, "xp": 2.0,
+                    "biomes": "#minecraft:is_overworld", "eldoria": True},
+    },
+    {
+        "nom": "fer_volcanique", "c": "volcanic_iron",
+        "fr": {"metal": "fer volcanique", "de": "de fer volcanique"}, "en": {"metal": "Volcanic Iron"},
+        "couleurs": ((0x2A, 0x10, 0x0C), (0x5A, 0x22, 0x16), (0x8E, 0x3A, 0x1E), (0xE0, 0x7A, 0x2A)),
+        "minerai": {"outil": "iron", "taille": 6, "nombre": 4, "min": -40, "max": 60, "xp": 1.5,
+                    "biomes": "#c:is_hot", "eldoria": True},
+    },
+    {
         "nom": "bronze", "c": "bronze",
         "fr": {"metal": "bronze", "de": "de bronze"}, "en": {"metal": "Bronze"},
         "couleurs": ((0x6B, 0x3F, 0x1E), (0xA8, 0x6A, 0x32), (0xCF, 0x93, 0x52), (0xF0, 0xC4, 0x86)),
@@ -58,6 +81,29 @@ METAUX = [
         # Pas de recette à la main : l'acier ne se fabrique qu'à la fonderie (fer + charbon).
         "alliage": None,
     },
+]
+
+# Cristaux et minéraux (doit correspondre à resources/Gemme.java)
+GEMMES = [
+    {"nom": "givre", "objet": "cristal_de_givre", "sprite": "cristal",
+     "fr": ("Cristal de givre", "de givre"), "en": ("Frost Crystal", "Frost Crystal"),
+     "couleurs": ((0x3A, 0x7E, 0xB8), (0x7A, 0xC4, 0xF0), (0xB4, 0xE6, 0xFF), (0xF0, 0xFC, 0xFF)),
+     "outil": "iron", "taille": 5, "nombre": 6, "min": 40, "max": 200, "biomes": "#c:is_snowy"},
+    {"nom": "ether", "objet": "eclat_d_ether", "sprite": "cristal",
+     "fr": ("Éclat d'éther", "d'éther"), "en": ("Ether Shard", "Ether"),
+     "couleurs": ((0x3A, 0x1E, 0x7A), (0x7A, 0x4A, 0xD6), (0xB0, 0x86, 0xF6), (0xEE, 0xDA, 0xFF)),
+     "outil": "iron", "taille": 4, "nombre": 5, "min": -60, "max": 0, "biomes": "#minecraft:is_overworld"},
+    {"nom": "soufre", "objet": "soufre", "sprite": "brut",
+     "fr": ("Soufre", "de soufre"), "en": ("Sulfur", "Sulfur"),
+     "couleurs": ((0x8A, 0x7A, 0x10), (0xC8, 0xB4, 0x2A), (0xE8, 0xD8, 0x5A), (0xFF, 0xF6, 0xA6)),
+     "outil": "stone", "taille": 10, "nombre": 12, "min": 0, "max": 120, "biomes": "#c:is_hot"},
+]
+
+# Blocs propres aux biomes d'Eldoria : (id, fonction de texture, outil, nom FR, nom EN)
+BLOCS_BIOMES = [
+    ("pierre_de_givre", "pierre_de_givre", "pickaxe", "Pierre de givre", "Frost Stone"),
+    ("mycelium_luminescent", "mycelium_luminescent", "shovel", "Mycélium luminescent", "Luminous Mycelium"),
+    ("roche_calcinee", "roche_calcinee", "pickaxe", "Roche calcinée", "Scorched Rock"),
 ]
 
 # Outils fabriqués pour ces métaux (doit correspondre à items/Outils.java)
@@ -634,7 +680,7 @@ def generer(racine: Path) -> None:
             ],
         })
         ecrire_json(data / "neoforge/biome_modifier" / f"{minerai}.json", {
-            "type": "neoforge:add_features", "biomes": "#minecraft:is_overworld",
+            "type": "neoforge:add_features", "biomes": mi.get("biomes", "#minecraft:is_overworld"),
             "features": q(minerai), "step": "underground_ores",
         })
 
@@ -643,17 +689,70 @@ def generer(racine: Path) -> None:
             d.setdefault(f"storage_blocks/raw_{c}", []).append(q(bloc_brut))
         tags_c_objet.setdefault(f"raw_materials/{c}", []).append(q(brut))
         lang_fr.update({
-            f"block.{MODID}.{minerai}": f"Minerai {de}",
-            f"block.{MODID}.{profond}": f"Minerai {de} des abîmes",
+            f"block.{MODID}.{minerai}": m["fr"].get("minerai", f"Minerai {de}"),
+            f"block.{MODID}.{profond}": m["fr"].get("minerai", f"Minerai {de}") + " des abîmes",
             f"block.{MODID}.{bloc_brut}": f"Bloc {de} brut",
-            f"item.{MODID}.{brut}": f"{met[0].upper()}{met[1:]} brut",
+            f"item.{MODID}.{brut}": m["fr"].get("brut", f"{met[0].upper()}{met[1:]} brut"),
         })
         lang_en.update({
-            f"block.{MODID}.{minerai}": f"{en} Ore",
-            f"block.{MODID}.{profond}": f"Deepslate {en} Ore",
+            f"block.{MODID}.{minerai}": m["en"].get("minerai", f"{en} Ore"),
+            f"block.{MODID}.{profond}": "Deepslate " + m["en"].get("minerai", f"{en} Ore"),
             f"block.{MODID}.{bloc_brut}": f"Block of Raw {en}",
             f"item.{MODID}.{brut}": f"Raw {en}",
         })
+
+    # Cristaux et minéraux
+    for i, gm in enumerate(GEMMES):
+        n, obj, coul = gm["nom"], gm["objet"], gm["couleurs"]
+        minerai, profond, bloc = f"minerai_{n}", f"minerai_{n}_profond", f"bloc_{n}"
+        g = 5000 + 100 * i
+        tex = assets / "textures"
+        dessiner_ore = D.ajouter_cristaux if gm["sprite"] == "cristal" else ajouter_filon
+        ecrire_png(tex / "block" / f"{minerai}.png", dessiner_ore(fond_pierre(g, False), coul, g + 1))
+        ecrire_png(tex / "block" / f"{profond}.png", dessiner_ore(fond_pierre(g + 2, True), coul, g + 1))
+        ecrire_png(tex / "block" / f"{bloc}.png",
+                   D.bloc_cristal(coul, g + 3) if gm["sprite"] == "cristal" else bloc_brut_texture(coul, g + 3))
+        ecrire_png(tex / "item" / f"{obj}.png", dessin(SPRITES[gm["sprite"]], coul))
+        for b_ in (minerai, profond, bloc):
+            bloc_cube(b_)
+            pioche.append(b_)
+            niveau_outil[b_] = gm["outil"]
+        objet_plat(obj)
+        ecrire_json(data / "loot_table/blocks" / f"{minerai}.json", butin_minerai(minerai, obj))
+        ecrire_json(data / "loot_table/blocks" / f"{profond}.json", butin_minerai(profond, obj))
+        ecrire_json(data / "loot_table/blocks" / f"{bloc}.json", butin_simple(bloc))
+        ecrire_json(rec / f"{bloc}.json", compacter(q(obj), q(bloc)))
+        ecrire_json(rec / f"{obj}_depuis_bloc.json", decompacter(q(bloc), q(obj)))
+        ecrire_json(data / "worldgen/feature" / f"{minerai}.json", {
+            "type": "minecraft:ore", "size": gm["taille"], "discard_chance_on_air_exposure": 0.0,
+            "targets": [
+                {"target": {"predicate_type": "minecraft:tag_match", "tag": "minecraft:stone_ore_replaceables"},
+                 "state": q(minerai)},
+                {"target": {"predicate_type": "minecraft:tag_match", "tag": "minecraft:deepslate_ore_replaceables"},
+                 "state": q(profond)}]})
+        ecrire_json(data / "worldgen/placed_feature" / f"{minerai}.json", {"feature": q(minerai), "placement": [
+            {"type": "minecraft:count", "count": gm["nombre"]}, {"type": "minecraft:in_square"},
+            {"type": "minecraft:height_range", "height": {"type": "minecraft:trapezoid",
+             "min_inclusive": {"absolute": gm["min"]}, "max_inclusive": {"absolute": gm["max"]}}},
+            {"type": "minecraft:biome"}]})
+        ecrire_json(data / "neoforge/biome_modifier" / f"{minerai}.json", {
+            "type": "neoforge:add_features", "biomes": gm["biomes"], "features": q(minerai), "step": "underground_ores"})
+        fr, de = gm["fr"]
+        en, en_bloc = gm["en"]
+        lang_fr.update({f"item.{MODID}.{obj}": fr, f"block.{MODID}.{minerai}": f"Minerai {de}",
+                        f"block.{MODID}.{profond}": f"Minerai {de} des abîmes", f"block.{MODID}.{bloc}": f"Bloc {de}"})
+        lang_en.update({f"item.{MODID}.{obj}": en, f"block.{MODID}.{minerai}": f"{en_bloc} Ore",
+                        f"block.{MODID}.{profond}": f"Deepslate {en_bloc} Ore", f"block.{MODID}.{bloc}": f"Block of {en_bloc}"})
+
+    # Blocs propres aux biomes
+    pelle = []
+    for b_, fonction, outil_, fr, en in BLOCS_BIOMES:
+        ecrire_png(assets / "textures/block" / f"{b_}.png", getattr(D, fonction)(sum(map(ord, b_)) + 9000))
+        bloc_cube(b_)
+        ecrire_json(data / "loot_table/blocks" / f"{b_}.json", butin_simple(b_))
+        (pioche if outil_ == "pickaxe" else pelle).append(b_)
+        lang_fr[f"block.{MODID}.{b_}"] = fr
+        lang_en[f"block.{MODID}.{b_}"] = en
 
     # Outils
     for n in METAUX_OUTILS:
@@ -727,6 +826,7 @@ def generer(racine: Path) -> None:
     # Tags
     mc = res / "data/minecraft/tags/block"
     ecrire_json(mc / "mineable/pickaxe.json", tag(q(b) for b in pioche))
+    ecrire_json(mc / "mineable/shovel.json", tag(q(b) for b in pelle))
     for niveau in ("stone", "iron", "diamond"):
         blocs = [q(b) for b, v in niveau_outil.items() if v == niveau]
         chemin = mc / f"needs_{niveau}_tool.json"

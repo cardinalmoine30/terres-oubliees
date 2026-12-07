@@ -279,3 +279,24 @@ TOUS = {
 
 for _nom, _s in TOUS.items():
     assert len(_s) == 16 and all(len(l) == 16 for l in _s), (_nom, [len(l) for l in _s])
+
+CRISTAL = [
+    "................",
+    "................",
+    "..........nn....",
+    ".........nrcn...",
+    "....nn..nrcbn...",
+    "...nrcn.ncbon...",
+    "...ncbbnncbon...",
+    "....ncbbncbon...",
+    "....ncbbcbon....",
+    ".....nbbbon.nn..",
+    "....nncbbonnrcn.",
+    "...nrcnbonncbn..",
+    "...ncbbnnnobn...",
+    "....noobbbon....",
+    ".....nnnnnn.....",
+    "................",
+]
+TOUS["cristal"] = CRISTAL
+assert len(CRISTAL) == 16 and all(len(l) == 16 for l in CRISTAL)

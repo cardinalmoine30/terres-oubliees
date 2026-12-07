@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "terresoubliees:bloc_ether"
+  ],
+  "result": {
+    "id": "terresoubliees:eclat_d_ether",
+    "count": 9
+  }
+}

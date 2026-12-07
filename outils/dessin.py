@@ -154,3 +154,104 @@ def bloc_brut_texture(couleurs, graine: int) -> Image.Image:
         for dx, dy, ton in forme:
             img.putpixel(((cx + dx) % 16, (cy + dy) % 16), p[ton])
     return img
+
+
+# ---------------------------------------------------------------------------------------------- cristaux
+
+# Éclats de cristal dans la roche : (dx, dy, ton), allongés en diagonale
+ECLATS = [
+    [(1, 0, "r"), (0, 1, "c"), (1, 1, "b"), (0, 2, "b"), (1, 2, "o")],
+    [(0, 0, "r"), (1, 0, "c"), (1, 1, "b"), (2, 1, "c"), (1, 2, "o")],
+    [(0, 0, "c"), (0, 1, "r"), (1, 1, "b"), (1, 2, "o")],
+]
+
+
+def ajouter_cristaux(img: Image.Image, couleurs, graine: int, nombre: int = 5) -> Image.Image:
+    """Incruste des éclats de cristal lumineux, avec un halo clair autour (le cristal éclaire la roche)."""
+    r = random.Random(graine)
+    p = palette_metal(couleurs)
+    for (cx, cy) in POSITIONS_PEPITES[:nombre]:
+        cx += r.randint(-1, 1)
+        cy += r.randint(-1, 1)
+        forme = r.choice(ECLATS)
+        occupes = {((cx + dx) % 16, (cy + dy) % 16) for dx, dy, _ in forme}
+        for dx, dy, _ in forme:
+            for vx, vy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                q = ((cx + dx + vx) % 16, (cy + dy + vy) % 16)
+                if q not in occupes:
+                    a = img.getpixel(q)
+                    img.putpixel(q, tuple((a[i] * 3 + p["b"][i]) // 4 for i in range(3)) + (255,))
+        for dx, dy, ton in forme:
+            img.putpixel(((cx + dx) % 16, (cy + dy) % 16), p[ton])
+    return img
+
+
+def bloc_cristal(couleurs, graine: int) -> Image.Image:
+    """Bloc de cristal : facettes en losanges, arêtes claires, reflets."""
+    p = palette_metal(couleurs)
+    r = random.Random(graine)
+    img = Image.new("RGBA", (16, 16), p["b"])
+    for y in range(16):
+        for x in range(16):
+            u, v = (x + y) % 8, (x - y) % 8
+            if u == 0 or v == 0:
+                c = p["c"]
+            elif u == 7 or v == 7:
+                c = p["o"]
+            else:
+                c = p["b"] if r.random() > 0.12 else p["c"]
+            img.putpixel((x, y), c)
+    for x, y in [(3, 4), (11, 4), (7, 11), (12, 13), (2, 12)]:
+        img.putpixel((x, y), p["r"])
+    return img
+
+
+# ---------------------------------------------------------------------------------------------- blocs de biomes
+
+def pierre_de_givre(graine: int) -> Image.Image:
+    """Pierre bleutée couverte de givre : la pierre d'Eldoria, gelée en surface."""
+    tons = [(0x6A, 0x7A, 0x8C), (0x7C, 0x8C, 0x9E), (0x90, 0xA0, 0xB2), (0xA6, 0xB6, 0xC6), (0xC4, 0xD4, 0xE2)]
+    b = bruit_lisse(graine)
+    r = random.Random(graine)
+    img = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            v = min(0.999, b[y][x] * 0.85 + r.random() * 0.15)
+            img.putpixel((x, y), rgba(quantifier(v, tons)))
+    for _ in range(10):  # cristaux de givre
+        img.putpixel((r.randrange(16), r.randrange(16)), (0xEE, 0xF6, 0xFF, 255))
+    return img
+
+
+def mycelium_luminescent(graine: int) -> Image.Image:
+    """Mousse violet sombre parsemée de spores qui luisent en cyan."""
+    tons = [(0x24, 0x18, 0x3A), (0x30, 0x20, 0x4C), (0x3E, 0x2A, 0x5E), (0x4C, 0x34, 0x70)]
+    b = bruit_lisse(graine, passes=1)
+    r = random.Random(graine)
+    img = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            img.putpixel((x, y), rgba(quantifier(min(0.999, b[y][x]), tons)))
+    for _ in range(9):
+        x, y = r.randrange(16), r.randrange(16)
+        img.putpixel((x, y), (0x7E, 0xF6, 0xE6, 255))
+        img.putpixel(((x + 1) % 16, y), (0x3E, 0x9E, 0xA6, 255))
+    return img
+
+
+def roche_calcinee(graine: int) -> Image.Image:
+    """Roche noire et craquelée, avec des fissures de braise."""
+    tons = [(0x1A, 0x16, 0x16), (0x24, 0x1E, 0x1C), (0x2E, 0x26, 0x22), (0x3A, 0x30, 0x2A)]
+    b = bruit_lisse(graine)
+    r = random.Random(graine)
+    img = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            img.putpixel((x, y), rgba(quantifier(min(0.999, b[y][x] * 0.9 + r.random() * 0.1), tons)))
+    for _ in range(3):  # fissures rougeoyantes
+        x, y = r.randrange(16), r.randrange(16)
+        for i in range(r.randint(3, 6)):
+            img.putpixel((x % 16, y % 16), (0xC8, 0x48, 0x14, 255) if i % 2 else (0x8A, 0x26, 0x0E, 255))
+            x += r.choice([1, 1, 0, -1])
+            y += r.choice([1, 0])
+    return img

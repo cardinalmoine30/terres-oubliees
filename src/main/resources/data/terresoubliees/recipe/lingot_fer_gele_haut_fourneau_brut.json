@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": "terresoubliees:fer_gele_brut",
+  "result": {
+    "id": "terresoubliees:lingot_fer_gele"
+  },
+  "experience": 0.8,
+  "cookingtime": 100
+}

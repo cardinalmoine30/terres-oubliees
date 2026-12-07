@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "terresoubliees:bloc_fer_gele_brut"
+  ],
+  "result": {
+    "id": "terresoubliees:fer_gele_brut",
+    "count": 9
+  }
+}

@@ -8,6 +8,7 @@ import fr.terresoubliees.config.Configuration;
 import fr.terresoubliees.items.ModObjets;
 import fr.terresoubliees.ui.ModMenus;
 import fr.terresoubliees.ui.OngletsCreatifs;
+import fr.terresoubliees.world.CarteEldoria;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -40,6 +41,7 @@ public final class TerresOubliees {
 
         busMod.addListener(this::preparationCommune);
         NeoForge.EVENT_BUS.addListener(this::serveurDemarre);
+        NeoForge.EVENT_BUS.addListener(CarteEldoria::enregistrer);
     }
 
     private void preparationCommune(FMLCommonSetupEvent evenement) {

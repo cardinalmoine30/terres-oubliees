@@ -3,7 +3,21 @@
   "values": [
     "terresoubliees:bloc_argent",
     "terresoubliees:bloc_argent_brut",
+    "terresoubliees:bloc_ether",
+    "terresoubliees:bloc_fer_volcanique",
+    "terresoubliees:bloc_fer_volcanique_brut",
+    "terresoubliees:bloc_givre",
+    "terresoubliees:bloc_nocturnite",
+    "terresoubliees:bloc_nocturnite_brut",
     "terresoubliees:minerai_argent",
-    "terresoubliees:minerai_argent_profond"
+    "terresoubliees:minerai_argent_profond",
+    "terresoubliees:minerai_ether",
+    "terresoubliees:minerai_ether_profond",
+    "terresoubliees:minerai_fer_volcanique",
+    "terresoubliees:minerai_fer_volcanique_profond",
+    "terresoubliees:minerai_givre",
+    "terresoubliees:minerai_givre_profond",
+    "terresoubliees:minerai_nocturnite",
+    "terresoubliees:minerai_nocturnite_profond"
   ]
 }

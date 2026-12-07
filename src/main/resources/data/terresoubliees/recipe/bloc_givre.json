@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "terresoubliees:cristal_de_givre"
+  },
+  "result": {
+    "id": "terresoubliees:bloc_givre",
+    "count": 1
+  }
+}

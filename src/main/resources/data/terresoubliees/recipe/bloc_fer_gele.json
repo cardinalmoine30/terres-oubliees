@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "terresoubliees:lingot_fer_gele"
+  },
+  "result": {
+    "id": "terresoubliees:bloc_fer_gele",
+    "count": 1
+  }
+}

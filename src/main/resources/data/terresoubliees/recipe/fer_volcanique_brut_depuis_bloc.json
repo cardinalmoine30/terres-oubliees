@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "terresoubliees:bloc_fer_volcanique_brut"
+  ],
+  "result": {
+    "id": "terresoubliees:fer_volcanique_brut",
+    "count": 9
+  }
+}

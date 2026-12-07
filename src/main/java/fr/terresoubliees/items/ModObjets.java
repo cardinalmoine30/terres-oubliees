@@ -2,6 +2,7 @@ package fr.terresoubliees.items;
 
 import fr.terresoubliees.blocks.ModBlocs;
 import fr.terresoubliees.core.TerresOubliees;
+import fr.terresoubliees.resources.Gemme;
 import fr.terresoubliees.resources.Metal;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -32,6 +33,9 @@ public final class ModObjets {
             DeferredItem<Item> lingot = OBJETS.registerSimpleItem(metal.lingot(), p -> p.rarity(metal.rarete().affichage()));
             LINGOTS.put(metal.nom(), lingot);
             MATERIAUX.add(lingot);
+        }
+        for (Gemme g : Gemme.TOUTES) {
+            MATERIAUX.add(OBJETS.registerSimpleItem(g.objet(), p -> p.rarity(g.rarete().affichage())));
         }
         ModBlocs.tous().values().forEach(bloc -> OBJETS.registerSimpleBlockItem(bloc));
         Outils.enregistrer();

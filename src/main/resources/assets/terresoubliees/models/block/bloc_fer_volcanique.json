@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "terresoubliees:block/bloc_fer_volcanique"
+  }
+}

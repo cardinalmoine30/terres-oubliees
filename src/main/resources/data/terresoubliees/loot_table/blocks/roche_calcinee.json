@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "terresoubliees:roche_calcinee"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "terresoubliees:blocks/roche_calcinee"
+}

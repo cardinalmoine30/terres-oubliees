@@ -5,7 +5,14 @@
     "terresoubliees:bloc_bronze",
     "terresoubliees:bloc_etain",
     "terresoubliees:bloc_etain_brut",
+    "terresoubliees:bloc_fer_gele",
+    "terresoubliees:bloc_fer_gele_brut",
+    "terresoubliees:bloc_soufre",
     "terresoubliees:minerai_etain",
-    "terresoubliees:minerai_etain_profond"
+    "terresoubliees:minerai_etain_profond",
+    "terresoubliees:minerai_fer_gele",
+    "terresoubliees:minerai_fer_gele_profond",
+    "terresoubliees:minerai_soufre",
+    "terresoubliees:minerai_soufre_profond"
   ]
 }

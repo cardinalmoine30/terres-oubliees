@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "terresoubliees:fer_volcanique_brut"
+  },
+  "result": {
+    "id": "terresoubliees:bloc_fer_volcanique_brut",
+    "count": 1
+  }
+}

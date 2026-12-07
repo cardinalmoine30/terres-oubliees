@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "terresoubliees:minerai_nocturnite",
+  "step": "underground_ores"
+}

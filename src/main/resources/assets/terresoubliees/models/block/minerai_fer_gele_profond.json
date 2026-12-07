@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "terresoubliees:block/minerai_fer_gele_profond"
+  }
+}

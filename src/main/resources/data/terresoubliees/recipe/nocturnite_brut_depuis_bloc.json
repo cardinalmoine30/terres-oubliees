@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "terresoubliees:bloc_nocturnite_brut"
+  ],
+  "result": {
+    "id": "terresoubliees:nocturnite_brut",
+    "count": 9
+  }
+}

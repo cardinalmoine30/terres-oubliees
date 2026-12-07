@@ -29,8 +29,15 @@ public record Metal(String nom, Rarete rarete, float durete, boolean naturel) {
     /** Alliage fer + charbon, fabriqué uniquement à la fonderie : outils et armures au-dessus du fer. */
     public static final Metal ACIER = new Metal("acier", Rarete.INTERMEDIAIRE, 0.0F, false);
 
+    /** Fer gelé des Marches du Givre : un fer qui garde le froid. */
+    public static final Metal FER_GELE = new Metal("fer_gele", Rarete.INTERMEDIAIRE, 3.5F, true);
+    /** Nocturnite (« minerai de nuit ») des Profondeurs Luminescentes : métal sombre et très rare. */
+    public static final Metal NOCTURNITE = new Metal("nocturnite", Rarete.TRES_RARE, 4.5F, true);
+    /** Fer volcanique des Terres Calcinées : forgé par la lave, très rare. */
+    public static final Metal FER_VOLCANIQUE = new Metal("fer_volcanique", Rarete.TRES_RARE, 4.5F, true);
+
     /** Tous les métaux déclarés, dans l'ordre d'affichage. Ajouter les nouveaux métaux ici. */
-    public static final Metal[] TOUS = {ETAIN, ARGENT, BRONZE, ACIER};
+    public static final Metal[] TOUS = {ETAIN, ARGENT, BRONZE, ACIER, FER_GELE, NOCTURNITE, FER_VOLCANIQUE};
 
     public String minerai() {
         return "minerai_" + nom;

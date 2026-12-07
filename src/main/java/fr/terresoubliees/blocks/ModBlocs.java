@@ -3,12 +3,15 @@ package fr.terresoubliees.blocks;
 import fr.terresoubliees.blocks.fonderie.BlocFonderie;
 import fr.terresoubliees.core.TerresOubliees;
 import fr.terresoubliees.village.BlocFondation;
+import fr.terresoubliees.resources.Gemme;
 import fr.terresoubliees.resources.Metal;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.UnaryOperator;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -37,6 +40,23 @@ public final class ModBlocs {
                         .requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE));
             }
         }
+        for (Gemme g : Gemme.TOUTES) {
+            int lumiere = g.lumiere();
+            UniformInt xp = UniformInt.of(2, 5);
+            PAR_ID.put(g.minerai(), BLOCS.registerBlock(g.minerai(), p -> new DropExperienceBlock(xp, p),
+                    p -> p.mapColor(MapColor.STONE).strength(g.durete(), 3.0F).requiresCorrectToolForDrops()
+                            .sound(SoundType.STONE).lightLevel(e -> lumiere)));
+            PAR_ID.put(g.mineraiProfond(), BLOCS.registerBlock(g.mineraiProfond(), p -> new DropExperienceBlock(xp, p),
+                    p -> p.mapColor(MapColor.DEEPSLATE).strength(g.durete() + 1.5F, 3.0F).requiresCorrectToolForDrops()
+                            .sound(SoundType.DEEPSLATE).lightLevel(e -> lumiere)));
+        }
+        // Blocs propres aux biomes d'Eldoria
+        ajouter("pierre_de_givre", p -> p.mapColor(MapColor.ICE).strength(1.5F, 6.0F).requiresCorrectToolForDrops()
+                .sound(SoundType.STONE));
+        ajouter("mycelium_luminescent", p -> p.mapColor(MapColor.COLOR_PURPLE).strength(0.6F).sound(SoundType.MOSS)
+                .lightLevel(e -> 7));
+        ajouter("roche_calcinee", p -> p.mapColor(MapColor.COLOR_BLACK).strength(1.5F, 6.0F).requiresCorrectToolForDrops()
+                .sound(SoundType.BASALT));
         for (Metal metal : Metal.TOUS) {
             ajouter(metal.bloc(), p -> p.mapColor(MapColor.METAL).strength(5.0F, 6.0F)
                     .requiresCorrectToolForDrops().sound(SoundType.METAL));
@@ -44,6 +64,11 @@ public final class ModBlocs {
                 ajouter(metal.blocBrut(), p -> p.mapColor(MapColor.METAL).strength(5.0F, 6.0F)
                         .requiresCorrectToolForDrops());
             }
+        }
+        for (Gemme g : Gemme.TOUTES) {
+            int lumiere = Math.max(g.lumiere(), g.lumiere() > 0 ? 10 : 0);
+            ajouter(g.bloc(), p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(4.0F, 6.0F).requiresCorrectToolForDrops()
+                    .sound(SoundType.AMETHYST).lightLevel(e -> lumiere));
         }
     }
 

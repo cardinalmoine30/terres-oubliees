@@ -20,6 +20,7 @@ spawn-protection=0
 view-distance=6
 simulation-distance=6
 pause-when-empty-seconds=-1
+max-tick-time=-1
 level-type=terresoubliees\\:eldoria
 EOF
 echo "-Xmx4G" > user_jvm_args.txt
@@ -58,6 +59,7 @@ for i in $(seq 1 180); do kill -0 $PID 2>/dev/null || break; sleep 1; done
 kill -9 $PID 2>/dev/null || true
 
 cp logs/latest.log "$SORTIE/latest.log" 2>/dev/null || true
+cp carte_monde.png "$SORTIE/carte_monde.png" 2>/dev/null || true
 cp -r crash-reports "$SORTIE/" 2>/dev/null || true
 cp -r config "$SORTIE/config" 2>/dev/null || true
 cp -r world/serverconfig "$SORTIE/serverconfig" 2>/dev/null || true
@@ -92,7 +94,7 @@ for t in 'Fonderie allumee OK' 'Fonderie bronze OK' 'Fonderie acier OK' 'Fonderi
   grep -q "$t" "$SORTIE/console.log" || echec "test de la fonderie raté : $t"
 done
 # Géographie d'Eldoria : givre au nord, terres calcinées au sud, centre tempéré, mer profonde au large
-for t in 'Centre tempere OK' 'Ocean OK'; do
+for t in 'Centre tempere OK' 'Ocean OK' 'Blocs eldoria OK' 'Fer gele naturel OK'; do
   grep -q "$t" "$SORTIE/console.log" || echec "test du monde Eldoria raté : $t"
 done
 z_de() { grep -oE "nearest terresoubliees:$1 is at \[-?[0-9]+, [^,]+, -?[0-9]+\]" "$SORTIE/console.log" | head -1 | grep -oE '\-?[0-9]+\]' | tr -d ']'; }

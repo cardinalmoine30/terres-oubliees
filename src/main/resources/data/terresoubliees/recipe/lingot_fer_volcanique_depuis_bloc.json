@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "terresoubliees:bloc_fer_volcanique"
+  ],
+  "result": {
+    "id": "terresoubliees:lingot_fer_volcanique",
+    "count": 9
+  }
+}

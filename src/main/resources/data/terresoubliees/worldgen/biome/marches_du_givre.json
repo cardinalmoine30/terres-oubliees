@@ -173,7 +173,9 @@
       "minecraft:disk_sand",
       "minecraft:disk_clay",
       "minecraft:disk_gravel",
-      "terresoubliees:minerai_argent"
+      "terresoubliees:minerai_argent",
+      "terresoubliees:minerai_fer_gele",
+      "terresoubliees:minerai_givre"
     ],
     [],
     [

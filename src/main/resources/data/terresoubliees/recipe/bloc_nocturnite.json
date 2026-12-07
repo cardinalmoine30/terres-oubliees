@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "terresoubliees:lingot_nocturnite"
+  },
+  "result": {
+    "id": "terresoubliees:bloc_nocturnite",
+    "count": 1
+  }
+}
