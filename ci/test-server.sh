@@ -37,6 +37,7 @@ PRET=0
 for i in $(seq 1 900); do
   if grep -q 'Done (' "$SORTIE/console.log" 2>/dev/null; then PRET=1; break; fi
   if ! kill -0 $PID 2>/dev/null; then break; fi
+  if grep -qE 'Exception generating new chunk|Failed to load datapacks' "$SORTIE/console.log" 2>/dev/null; then break; fi
   sleep 1
 done
 

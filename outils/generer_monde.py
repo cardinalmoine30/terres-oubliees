@@ -180,10 +180,13 @@ def generer(racine: Path, vanilla: Path):
             if f"{MODID}:{m}" not in minerais:
                 minerais.append(f"{MODID}:{m}")
         if id_ == "terres_calcinees":
-            # plus de lave en surface : coulées et lacs de lave
-            lacs = d["features"][1]
-            for f in ("minecraft:lake_lava_surface", "minecraft:lake_lava_surface", "minecraft:lake_lava_surface"):
-                lacs.append(f)
+            # beaucoup plus de lacs de lave en surface (une même caractéristique ne peut pas être répétée)
+            lac = lire(vanilla / "placed_feature/lake_lava_surface.json")
+            for modif in lac["placement"]:
+                if modif.get("type") == "minecraft:rarity_filter":
+                    modif["chance"] = max(1, modif["chance"] // 10)
+            ecrire(wg / "placed_feature/lacs_de_lave_calcines.json", lac)
+            d["features"][1].append(f"{MODID}:lacs_de_lave_calcines")
         ecrire(wg / "biome" / f"{id_}.json", d)
         langues[id_] = b["nom"]
 
