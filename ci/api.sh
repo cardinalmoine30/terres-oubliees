@@ -18,3 +18,11 @@ ls -la "$OUT"
 for f in $(echo "$CP" | tr ':' '\n' | grep -E 'neoforge|minecraft' ); do
   unzip -l "$f" 2>/dev/null | grep -oE '[A-Za-z/]+/[A-Za-z$]*(Strip|Till|Flatten|Abilit|Axe|Hoe|Shovel|Tool)[A-Za-z$]*\.class' ;
 done | sort -u > ci-out/classes_outils.txt
+# Classes recherchées par nom (stockage des données, carburant)
+for f in $(echo "$CP" | tr ':' '\n' | grep -E 'neoforge|minecraft' ); do
+  unzip -l "$f" 2>/dev/null | grep -oE '[A-Za-z/]+/[A-Za-z$]*(DataStorage|FuelValues|SavedDataStorage)[A-Za-z$]*\.class' ;
+done | sort -u > ci-out/classes_donnees.txt
+# Valeurs des lances de Minecraft (paramètres de Item.Properties.spear)
+MC=$(echo "$CP" | tr ':' '\n' | grep -E 'minecraft' | head -50 | tr '\n' ':')
+javap -c -p -cp "$CP" net.minecraft.world.item.Items 2>/dev/null | grep -B40 'Item\$Properties.spear' | grep -E 'ldc|fconst|getstatic|spear|bipush|sipush|SPEAR' > ci-out/lances.txt || true
+javap -c -p -cp "$CP" net.minecraft.world.item.Items 2>/dev/null | grep -B6 -A3 'sword:' | head -60 > ci-out/epees.txt || true
