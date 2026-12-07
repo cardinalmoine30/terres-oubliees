@@ -31,6 +31,22 @@ item replace block 5 100 5 container.4 with terresoubliees:pelle_bronze
 item replace block 5 100 5 container.5 with terresoubliees:houe_bronze
 execute if items block 5 100 5 container.2 #minecraft:pickaxes if items block 5 100 5 container.3 #minecraft:axes if items block 5 100 5 container.4 #minecraft:shovels if items block 5 100 5 container.5 #minecraft:hoes run say Outils bronze OK
 
+# Fonderie : bronze (3 cuivre + 1 étain) et acier (charbon + fer, ingrédients dans l'autre ordre).
+setblock 12 100 12 terresoubliees:fonderie
+item replace block 12 100 12 container.0 with minecraft:copper_ingot 3
+item replace block 12 100 12 container.1 with terresoubliees:lingot_etain 1
+item replace block 12 100 12 container.2 with minecraft:coal 2
+setblock 14 100 14 terresoubliees:fonderie
+item replace block 14 100 14 container.0 with minecraft:coal 1
+item replace block 14 100 14 container.1 with minecraft:iron_ingot 1
+item replace block 14 100 14 container.2 with minecraft:charcoal 1
+attendre 2
+execute if block 12 100 12 terresoubliees:fonderie[lit=true] run say Fonderie allumee OK
+attendre 24
+execute if items block 12 100 12 container.3 terresoubliees:lingot_bronze run say Fonderie bronze OK
+execute if items block 14 100 14 container.3 terresoubliees:lingot_acier run say Fonderie acier OK
+execute unless items block 12 100 12 container.0 * unless items block 12 100 12 container.1 * run say Fonderie consomme OK
+
 # Génération naturelle : un chunk neuf (jamais modifié par les tests) contient-il de l'étain ?
 scoreboard objectives add test dummy
 forceload add 32 32 47 47

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "terresoubliees:bloc_acier",
     "terresoubliees:bloc_bronze",
     "terresoubliees:bloc_etain",
     "terresoubliees:bloc_etain_brut",

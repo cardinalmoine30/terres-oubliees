@@ -41,13 +41,21 @@ METAUX = [
         "fr": {"metal": "bronze", "de": "de bronze"}, "en": {"metal": "Bronze"},
         "couleurs": ((0x6B, 0x3F, 0x1E), (0xA8, 0x6A, 0x32), (0xCF, 0x93, 0x52), (0xF0, 0xC4, 0x86)),
         "minerai": None,
-        # 3 lingots de cuivre + 1 lingot d'étain = 4 lingots de bronze
-        "alliage": {"ingredients": ["minecraft:copper_ingot"] * 3 + [f"{MODID}:lingot_etain"], "quantite": 4},
+        # À la main : mélange grossier, 3 cuivre + 1 étain = 2 bronze (la fonderie en donne 4, voir FonderieRecettes.java)
+        "alliage": {"ingredients": ["minecraft:copper_ingot"] * 3 + [f"{MODID}:lingot_etain"], "quantite": 2},
+    },
+    {
+        "nom": "acier", "c": "steel",
+        "fr": {"metal": "acier", "de": "d'acier"}, "en": {"metal": "Steel"},
+        "couleurs": ((0x3C, 0x42, 0x4C), (0x6E, 0x76, 0x82), (0x9A, 0xA2, 0xAE), (0xC8, 0xD0, 0xDA)),
+        "minerai": None,
+        # Pas de recette à la main : l'acier ne se fabrique qu'à la fonderie (fer + charbon).
+        "alliage": None,
     },
 ]
 
 # Outils fabriqués pour ces métaux (doit correspondre à items/Outils.java)
-METAUX_OUTILS = ["bronze"]
+METAUX_OUTILS = ["bronze", "acier"]
 
 # type : (tag Minecraft, motif de fabrication, nom FR, nom EN)
 OUTILS = {
@@ -255,6 +263,85 @@ def outil(type_, couleurs) -> Image.Image:
                 img.putpixel((x, y), BOIS[0])
     return img
 
+
+# ---------------------------------------------------------------------------------------------- ateliers
+
+BRIQUE = ((0x4A, 0x24, 0x1C, 255), (0x7A, 0x3A, 0x2A, 255), (0x96, 0x4E, 0x38, 255))
+MORTIER = (0x9A, 0x92, 0x84, 255)
+PIERRE = ((0x4E, 0x4E, 0x52, 255), (0x6E, 0x6E, 0x72, 255), (0x8C, 0x8C, 0x90, 255))
+
+
+def briques(graine: int) -> Image.Image:
+    """Mur de briques réfractaires (rangées décalées, joints de mortier)."""
+    r = random.Random(graine)
+    img = Image.new("RGBA", (16, 16), MORTIER)
+    for y in range(16):
+        if y % 4 == 3:
+            continue
+        decalage = 4 if (y // 4) % 2 else 0
+        for x in range(16):
+            if (x + decalage) % 8 == 7:
+                continue
+            c = BRIQUE[1]
+            if y % 4 == 0:
+                c = BRIQUE[2]
+            elif y % 4 == 2:
+                c = BRIQUE[0] if r.random() < 0.5 else BRIQUE[1]
+            if r.random() < 0.08:
+                c = BRIQUE[0]
+            img.putpixel((x, y), c)
+    return img
+
+
+def dessus_fonderie(graine: int) -> Image.Image:
+    """Dessus : couronne de pierre autour d'une bouche sombre (le creuset)."""
+    r = random.Random(graine)
+    img = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            img.putpixel((x, y), r.choice(PIERRE[1:]))
+    for y in range(4, 12):
+        for x in range(4, 12):
+            bord = x in (4, 11) or y in (4, 11)
+            img.putpixel((x, y), PIERRE[0] if bord else (0x1A, 0x12, 0x10, 255))
+    for x, y in [(6, 6), (9, 7), (7, 9)]:
+        img.putpixel((x, y), (0x5A, 0x2A, 0x14, 255))
+    for i in range(16):
+        img.putpixel((i, 0), PIERRE[2])
+        img.putpixel((0, i), PIERRE[2])
+        img.putpixel((i, 15), PIERRE[0])
+        img.putpixel((15, i), PIERRE[0])
+    return img
+
+
+def face_fonderie(graine: int, allumee: bool) -> Image.Image:
+    """Face : briques, gueule voûtée au centre ; braises et flammes si la fonderie chauffe."""
+    r = random.Random(graine)
+    img = briques(graine)
+    for y in range(5, 14):
+        for x in range(4, 12):
+            voute = y == 5 and x in (4, 11)
+            if voute:
+                continue
+            if allumee:
+                if y >= 11:
+                    c = r.choice([(0xFF, 0x8A, 0x1C, 255), (0xFF, 0xC2, 0x40, 255), (0xE0, 0x4A, 0x10, 255)])
+                elif y >= 8 and r.random() < 0.6:
+                    c = r.choice([(0xFF, 0xD8, 0x5A, 255), (0xFF, 0x9A, 0x2A, 255)])
+                else:
+                    c = (0x3A, 0x16, 0x0A, 255)
+            else:
+                c = (0x14, 0x10, 0x0E, 255) if y < 12 else (0x2A, 0x24, 0x20, 255)
+            img.putpixel((x, y), c)
+    for x in range(3, 13):
+        img.putpixel((x, 14), PIERRE[2])
+    for y in range(6, 14):
+        img.putpixel((3, y), PIERRE[1])
+        img.putpixel((12, y), PIERRE[1])
+    for x in range(5, 11):
+        img.putpixel((x, 4), PIERRE[2])
+    return img
+
 # ---------------------------------------------------------------------------------------------- données
 
 def butin_minerai(id_minerai: str, id_brut: str) -> dict:
@@ -367,9 +454,10 @@ def generer(racine: Path) -> None:
         if mi is None:
             # Alliage : recette de mélange
             a = m["alliage"]
-            ecrire_json(rec / f"{lingot}_alliage.json", {
-                "type": "minecraft:crafting_shapeless", "category": "misc",
-                "ingredients": a["ingredients"], "result": {"id": q(lingot), "count": a["quantite"]}})
+            if a:
+                ecrire_json(rec / f"{lingot}_alliage.json", {
+                    "type": "minecraft:crafting_shapeless", "category": "misc",
+                    "ingredients": a["ingredients"], "result": {"id": q(lingot), "count": a["quantite"]}})
             continue
 
         # Métal naturel : minerais, brut, bloc brut, fonte, génération
@@ -456,6 +544,40 @@ def generer(racine: Path) -> None:
             tags_mc_objet.setdefault(tag_mc, []).append(q(o))
             lang_fr[f"item.{MODID}.{o}"] = f"{nom_fr} en {m['fr']['metal']}"
             lang_en[f"item.{MODID}.{o}"] = f"{m['en']['metal']} {nom_en}"
+
+    # Ateliers : la fonderie (bloc orientable qui s'allume pendant la fonte)
+    tex = assets / "textures/block"
+    ecrire_png(tex / "fonderie_cote.png", briques(7001))
+    ecrire_png(tex / "fonderie_dessus.png", dessus_fonderie(7002))
+    ecrire_png(tex / "fonderie_face.png", face_fonderie(7003, False))
+    ecrire_png(tex / "fonderie_face_allumee.png", face_fonderie(7003, True))
+    for suffixe, face in (("", "fonderie_face"), ("_allumee", "fonderie_face_allumee")):
+        ecrire_json(assets / "models/block" / f"fonderie{suffixe}.json", {
+            "parent": "minecraft:block/orientable",
+            "textures": {"top": q("block/fonderie_dessus"), "front": q(f"block/{face}"),
+                         "side": q("block/fonderie_cote")}})
+    rotations = {"north": 0, "east": 90, "south": 180, "west": 270}
+    variantes = {}
+    for sens, rot in rotations.items():
+        for lit in ("false", "true"):
+            v = {"model": q("block/fonderie_allumee" if lit == "true" else "block/fonderie")}
+            if rot:
+                v["y"] = rot
+            variantes[f"facing={sens},lit={lit}"] = v
+    ecrire_json(assets / "blockstates/fonderie.json", {"variants": variantes})
+    ecrire_json(assets / "items/fonderie.json", {"model": {"type": "minecraft:model", "model": q("block/fonderie")}})
+    ecrire_json(data / "loot_table/blocks/fonderie.json", butin_simple("fonderie"))
+    ecrire_json(rec / "fonderie.json", {
+        "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["III", "BFB", "BBB"],
+        "key": {"I": "minecraft:iron_ingot", "F": "minecraft:furnace", "B": "minecraft:bricks"},
+        "result": {"id": q("fonderie"), "count": 1}})
+    pioche.append("fonderie")
+    lang_fr.update({f"block.{MODID}.fonderie": "Fonderie",
+                    f"container.{MODID}.fonderie.recettes": "Alliages",
+                    f"container.{MODID}.fonderie.combustible": "Charbon, charbon de bois ou bloc de charbon"})
+    lang_en.update({f"block.{MODID}.fonderie": "Foundry",
+                    f"container.{MODID}.fonderie.recettes": "Alloys",
+                    f"container.{MODID}.fonderie.combustible": "Coal, charcoal or block of coal"})
 
     # Tags
     mc = res / "data/minecraft/tags/block"

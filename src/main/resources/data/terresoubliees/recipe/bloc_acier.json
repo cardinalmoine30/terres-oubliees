@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "terresoubliees:lingot_acier"
+  },
+  "result": {
+    "id": "terresoubliees:bloc_acier",
+    "count": 1
+  }
+}

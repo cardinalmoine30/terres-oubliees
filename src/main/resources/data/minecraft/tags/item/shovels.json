@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "terresoubliees:pelle_acier",
     "terresoubliees:pelle_bronze"
   ]
 }

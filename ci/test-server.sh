@@ -80,6 +80,9 @@ grep -q 'Blocs etain OK' "$SORTIE/console.log" || echec "les blocs d'étain ne s
 grep -q 'Objets etain OK' "$SORTIE/console.log" || echec "les objets d'étain n'existent pas"
 grep -q 'Blocs argent bronze OK' "$SORTIE/console.log" || echec "les blocs d'argent ou de bronze ne se posent pas"
 grep -q 'Outils bronze OK' "$SORTIE/console.log" || echec "les outils en bronze n'existent pas ou ne sont pas reconnus"
+for t in 'Fonderie allumee OK' 'Fonderie bronze OK' 'Fonderie acier OK' 'Fonderie consomme OK'; do
+  grep -q "$t" "$SORTIE/console.log" || echec "test de la fonderie raté : $t"
+done
 grep -q 'Filon naturel OK' "$SORTIE/console.log" || echec "aucun minerai d'étain généré naturellement"
 grep -q 'Filon argent OK' "$SORTIE/console.log" || echec "aucun minerai d'argent généré naturellement"
 grep -q 'Filon place OK' "$SORTIE/console.log" || echec "le filon d'étain ne se place pas dans la pierre"

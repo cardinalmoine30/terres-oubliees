@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "###",
+    " | ",
+    " | "
+  ],
+  "key": {
+    "#": "terresoubliees:lingot_acier",
+    "|": "minecraft:stick"
+  },
+  "result": {
+    "id": "terresoubliees:pioche_acier",
+    "count": 1
+  }
+}

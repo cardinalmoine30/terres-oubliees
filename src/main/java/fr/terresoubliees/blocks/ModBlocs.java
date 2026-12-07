@@ -1,5 +1,6 @@
 package fr.terresoubliees.blocks;
 
+import fr.terresoubliees.blocks.fonderie.BlocFonderie;
 import fr.terresoubliees.core.TerresOubliees;
 import fr.terresoubliees.resources.Metal;
 import java.util.Collections;
@@ -43,6 +44,15 @@ public final class ModBlocs {
                         .requiresCorrectToolForDrops());
             }
         }
+    }
+
+    /** Fonderie : alliages (bronze, acier). Éclaire quand elle chauffe. */
+    public static final DeferredBlock<Block> FONDERIE = BLOCS.registerBlock("fonderie", BlocFonderie::new,
+            p -> p.mapColor(MapColor.COLOR_RED).strength(3.5F).requiresCorrectToolForDrops().sound(SoundType.STONE)
+                    .lightLevel(etat -> etat.getValue(BlocFonderie.LIT) ? 13 : 0));
+
+    static {
+        PAR_ID.put("fonderie", FONDERIE);
     }
 
     private ModBlocs() {}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "BFB",
+    "BBB"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "F": "minecraft:furnace",
+    "B": "minecraft:bricks"
+  },
+  "result": {
+    "id": "terresoubliees:fonderie",
+    "count": 1
+  }
+}

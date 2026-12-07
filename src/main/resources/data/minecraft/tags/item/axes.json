@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "terresoubliees:hache_acier",
     "terresoubliees:hache_bronze"
   ]
 }

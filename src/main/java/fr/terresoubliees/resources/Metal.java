@@ -26,8 +26,11 @@ public record Metal(String nom, Rarete rarete, float durete, boolean naturel) {
     /** Alliage cuivre + étain : premier métal d'outillage du joueur. */
     public static final Metal BRONZE = new Metal("bronze", Rarete.COMMUN, 0.0F, false);
 
+    /** Alliage fer + charbon, fabriqué uniquement à la fonderie : outils et armures au-dessus du fer. */
+    public static final Metal ACIER = new Metal("acier", Rarete.INTERMEDIAIRE, 0.0F, false);
+
     /** Tous les métaux déclarés, dans l'ordre d'affichage. Ajouter les nouveaux métaux ici. */
-    public static final Metal[] TOUS = {ETAIN, ARGENT, BRONZE};
+    public static final Metal[] TOUS = {ETAIN, ARGENT, BRONZE, ACIER};
 
     public String minerai() {
         return "minerai_" + nom;

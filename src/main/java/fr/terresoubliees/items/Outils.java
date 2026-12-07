@@ -40,14 +40,21 @@ public final class Outils {
     public static final MateriauOutil BRONZE = new MateriauOutil(Metal.BRONZE,
             new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, 220, 5.5F, 1.5F, 18, reparation(Metal.BRONZE)));
 
-    public static final MateriauOutil[] TOUS = {BRONZE};
+    /**
+     * Acier : forgé uniquement à la fonderie. Mine comme le fer, mais nettement plus solide et plus rapide :
+     * le meilleur outillage avant le diamant.
+     */
+    public static final MateriauOutil ACIER = new MateriauOutil(Metal.ACIER,
+            new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, 650, 7.0F, 2.5F, 12, reparation(Metal.ACIER)));
+
+    public static final MateriauOutil[] TOUS = {BRONZE, ACIER};
 
     private static final List<DeferredItem<Item>> OBJETS = new ArrayList<>();
 
     private Outils() {}
 
     /** Tag des objets qui réparent les outils de ce métal à l'enclume (terresoubliees:materiaux_outils_X). */
-    private static TagKey<Item> reparation(Metal metal) {
+    static TagKey<Item> reparation(Metal metal) {
         return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(TerresOubliees.MODID,
                 "materiaux_outils_" + metal.nom()));
     }
