@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": [
+    "terresoubliees:minerai_etain",
+    "terresoubliees:minerai_etain_profond"
+  ],
+  "result": {
+    "id": "terresoubliees:lingot_etain"
+  },
+  "experience": 0.7,
+  "cookingtime": 100
+}

@@ -1,0 +1,9 @@
+{
+  "block.terresoubliees.bloc_etain": "Block of Tin",
+  "block.terresoubliees.bloc_etain_brut": "Block of Raw Tin",
+  "block.terresoubliees.minerai_etain": "Tin Ore",
+  "block.terresoubliees.minerai_etain_profond": "Deepslate Tin Ore",
+  "item.terresoubliees.etain_brut": "Raw Tin",
+  "item.terresoubliees.lingot_etain": "Tin Ingot",
+  "itemGroup.terresoubliees.ressources": "Forgotten Lands — Resources"
+}

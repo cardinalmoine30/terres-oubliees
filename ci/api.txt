@@ -1,0 +1,13 @@
+net.neoforged.neoforge.common.ModConfigSpec
+net.neoforged.neoforge.registries.DeferredRegister$Blocks
+net.neoforged.neoforge.registries.DeferredRegister$Items
+net.minecraft.world.level.saveddata.SavedData
+net.minecraft.world.level.saveddata.SavedDataType
+net.minecraft.world.level.storage.DimensionDataStorage
+net.minecraft.world.entity.PathfinderMob
+net.minecraft.world.entity.npc.AbstractVillager
+net.minecraft.world.entity.ai.goal.Goal
+net.minecraft.world.level.block.entity.BlockEntity
+net.minecraft.world.level.block.EntityBlock
+net.minecraft.world.inventory.AbstractContainerMenu
+net.minecraft.client.gui.screens.inventory.AbstractContainerScreen

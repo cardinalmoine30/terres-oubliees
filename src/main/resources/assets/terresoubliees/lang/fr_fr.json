@@ -1,0 +1,9 @@
+{
+  "block.terresoubliees.bloc_etain": "Bloc d'étain",
+  "block.terresoubliees.bloc_etain_brut": "Bloc d'étain brut",
+  "block.terresoubliees.minerai_etain": "Minerai d'étain",
+  "block.terresoubliees.minerai_etain_profond": "Minerai d'étain des abîmes",
+  "item.terresoubliees.etain_brut": "Étain brut",
+  "item.terresoubliees.lingot_etain": "Lingot d'étain",
+  "itemGroup.terresoubliees.ressources": "Terres Oubliées — Ressources"
+}

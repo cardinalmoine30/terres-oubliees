@@ -1,0 +1,21 @@
+# Commandes envoyées au serveur de test une fois démarré (une par ligne).
+# « attendre N » fait une pause de N secondes. Les lignes « say … OK » sont vérifiées par ci/test-server.sh.
+forceload add 0 0 15 15
+attendre 5
+
+# Les quatre blocs de l'étain se posent et existent bien dans le monde.
+setblock 1 -40 1 terresoubliees:minerai_etain_profond
+setblock 2 20 2 terresoubliees:minerai_etain
+setblock 3 100 3 terresoubliees:bloc_etain
+setblock 4 100 4 terresoubliees:bloc_etain_brut
+execute if block 1 -40 1 terresoubliees:minerai_etain_profond if block 2 20 2 terresoubliees:minerai_etain if block 3 100 3 terresoubliees:bloc_etain if block 4 100 4 terresoubliees:bloc_etain_brut run say Blocs etain OK
+
+# Les objets existent (un coffre reçoit un lingot et de l'étain brut).
+setblock 5 100 5 minecraft:chest
+item replace block 5 100 5 container.0 with terresoubliees:lingot_etain 64
+item replace block 5 100 5 container.1 with terresoubliees:etain_brut 64
+execute if items block 5 100 5 container.0 terresoubliees:lingot_etain if items block 5 100 5 container.1 terresoubliees:etain_brut run say Objets etain OK
+
+# La génération du filon fonctionne (le placement peut échouer s'il n'y a pas de pierre : seul le chargement compte).
+place feature terresoubliees:minerai_etain 8 10 8
+say Fin des tests

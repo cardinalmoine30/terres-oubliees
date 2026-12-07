@@ -1,0 +1,63 @@
+package fr.terresoubliees.blocks;
+
+import fr.terresoubliees.core.TerresOubliees;
+import fr.terresoubliees.resources.Metal;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.function.UnaryOperator;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/**
+ * Registre des blocs du mod.
+ * <p>Les familles de blocs des métaux sont générées à partir de {@link Metal#TOUS}.
+ * Leurs objets (pour l'inventaire) sont créés dans {@code ModObjets}.
+ */
+public final class ModBlocs {
+    public static final DeferredRegister.Blocks BLOCS = DeferredRegister.createBlocks(TerresOubliees.MODID);
+
+    private static final Map<String, DeferredBlock<Block>> PAR_ID = new LinkedHashMap<>();
+
+    static {
+        for (Metal metal : Metal.TOUS) {
+            float durete = metal.durete();
+            ajouter(metal.minerai(), p -> p.mapColor(MapColor.STONE).strength(durete, 3.0F)
+                    .requiresCorrectToolForDrops().sound(SoundType.STONE));
+            ajouter(metal.mineraiProfond(), p -> p.mapColor(MapColor.DEEPSLATE).strength(durete + 1.5F, 3.0F)
+                    .requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE));
+            ajouter(metal.bloc(), p -> p.mapColor(MapColor.METAL).strength(5.0F, 6.0F)
+                    .requiresCorrectToolForDrops().sound(SoundType.METAL));
+            ajouter(metal.blocBrut(), p -> p.mapColor(MapColor.METAL).strength(5.0F, 6.0F)
+                    .requiresCorrectToolForDrops());
+        }
+    }
+
+    private ModBlocs() {}
+
+    private static void ajouter(String id, UnaryOperator<BlockBehaviour.Properties> proprietes) {
+        PAR_ID.put(id, BLOCS.registerBlock(id, Block::new, proprietes));
+    }
+
+    /** Tous les blocs du mod, dans l'ordre d'enregistrement (identifiant → bloc). */
+    public static Map<String, DeferredBlock<Block>> tous() {
+        return Collections.unmodifiableMap(PAR_ID);
+    }
+
+    public static DeferredBlock<Block> get(String id) {
+        DeferredBlock<Block> bloc = PAR_ID.get(id);
+        if (bloc == null) {
+            throw new IllegalArgumentException("Bloc inconnu : " + id);
+        }
+        return bloc;
+    }
+
+    public static void enregistrer(IEventBus busMod) {
+        BLOCS.register(busMod);
+    }
+}

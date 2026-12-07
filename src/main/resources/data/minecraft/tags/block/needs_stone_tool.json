@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "terresoubliees:bloc_etain",
+    "terresoubliees:bloc_etain_brut",
+    "terresoubliees:minerai_etain",
+    "terresoubliees:minerai_etain_profond"
+  ]
+}

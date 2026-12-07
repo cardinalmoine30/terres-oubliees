@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+# Lance un vrai serveur NeoForge 26.3 avec le mod, exécute ci/commandes.txt puis s'arrête.
+# Les journaux vont dans ci-out/ (publiés sur la branche ci-logs par la CI).
+set -uo pipefail
+
+RACINE="$(pwd)"
+SORTIE="$RACINE/ci-out"
+mkdir -p "$SORTIE"
+VER=$(grep '^neo_version=' gradle.properties | cut -d= -f2)
+
+mkdir -p srv && cd srv
+curl -fsSL -o installer.jar "https://maven.neoforged.net/releases/net/neoforged/neoforge/$VER/neoforge-$VER-installer.jar"
+java -jar installer.jar --install-server . > "$SORTIE/installation.log" 2>&1 || { echo "Echec installation NeoForge"; exit 1; }
+
+echo "eula=true" > eula.txt
+cat > server.properties <<EOF
+online-mode=false
+level-seed=eldoria
+spawn-protection=0
+view-distance=6
+simulation-distance=6
+pause-when-empty-seconds=-1
+EOF
+echo "-Xmx4G" > user_jvm_args.txt
+
+mkdir -p mods
+find "$RACINE/build/libs" -name 'terresoubliees-*.jar' ! -name '*-sources.jar' -exec cp {} mods/ \;
+ls mods
+
+mkfifo entree
+exec 3<>entree
+./run.sh nogui < entree > "$SORTIE/console.log" 2>&1 &
+PID=$!
+
+PRET=0
+for i in $(seq 1 900); do
+  if grep -q 'Done (' "$SORTIE/console.log" 2>/dev/null; then PRET=1; break; fi
+  if ! kill -0 $PID 2>/dev/null; then break; fi
+  sleep 1
+done
+
+if [ "$PRET" = "1" ]; then
+  echo "Serveur prêt, exécution des commandes de test"
+  while IFS= read -r cmd || [ -n "$cmd" ]; do
+    case "$cmd" in ''|\#*) continue;; esac
+    case "$cmd" in
+      attendre*) sleep "${cmd#attendre }";;
+      *) echo "$cmd" >&3; sleep 2;;
+    esac
+  done < "$RACINE/ci/commandes.txt"
+  sleep 3
+  echo "stop" >&3
+fi
+
+for i in $(seq 1 180); do kill -0 $PID 2>/dev/null || break; sleep 1; done
+kill -9 $PID 2>/dev/null || true
+
+cp logs/latest.log "$SORTIE/latest.log" 2>/dev/null || true
+cp -r crash-reports "$SORTIE/" 2>/dev/null || true
+cp -r config "$SORTIE/config" 2>/dev/null || true
+
+# Résumé : erreurs, avertissements et tout ce qui concerne le mod
+grep -nE 'ERROR|Exception|Caused by|Failed to|Unknown|Couldn.t (load|parse)|Error loading|validation problem|terresoubliees|TERRES_OK|OK$' \
+  "$SORTIE/console.log" > "$SORTIE/resume_erreurs.txt" || true
+
+echec() { echo "ÉCHEC : $1"; exit 1; }
+
+[ "$PRET" = "1" ] || echec "le serveur n'a pas démarré"
+grep -q TERRES_OK "$SORTIE/console.log" || echec "le mod ne s'est pas chargé"
+if grep -qE 'Exception generating new chunk|Considering it to be crashed' "$SORTIE/console.log"; then
+  echec "le serveur a planté pendant les tests (génération du monde ?)"
+fi
+# Tout avertissement ou erreur qui cite le mod (recette, butin, tag, génération mal lus…) fait échouer le test.
+if grep -E 'WARN|ERROR' "$SORTIE/console.log" | grep -q 'terresoubliees'; then
+  grep -E 'WARN|ERROR' "$SORTIE/console.log" | grep 'terresoubliees' | head -20
+  echec "avertissement ou erreur lié au mod dans le journal"
+fi
+grep -q 'Blocs etain OK' "$SORTIE/console.log" || echec "les blocs d'étain ne se posent pas"
+grep -q 'Objets etain OK' "$SORTIE/console.log" || echec "les objets d'étain n'existent pas"
+grep -q 'Fin des tests' "$SORTIE/console.log" || echec "les commandes de test ne sont pas allées au bout"
+echo "Serveur de test OK"
