@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "terresoubliees:moellons",
+    "minecraft:vine"
+  ],
+  "result": {
+    "id": "terresoubliees:moellons_moussus",
+    "count": 1
+  }
+}

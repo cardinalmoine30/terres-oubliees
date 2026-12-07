@@ -106,6 +106,19 @@ BLOCS_BIOMES = [
     ("roche_calcinee", "roche_calcinee", "pickaxe", "Roche calcinée", "Scorched Rock"),
 ]
 
+# Blocs de construction médiévaux (doit correspondre à ModBlocs.construction) :
+# (id, outil, escaliers et dalles, nom FR, nom EN, complément FR « de … », nom EN au pluriel)
+CONSTRUCTION = [
+    ("moellons", "pickaxe", True, "Moellons", "Rubble Stone", "de moellons", "Rubble Stone"),
+    ("moellons_moussus", "pickaxe", True, "Moellons moussus", "Mossy Rubble Stone", "de moellons moussus",
+     "Mossy Rubble Stone"),
+    ("torchis", "shovel", False, "Torchis", "Wattle and Daub", "", ""),
+    ("colombage", "axe", False, "Colombage", "Timber Framing", "", ""),
+    ("colombage_croix", "axe", False, "Colombage en croix", "Cross Timber Framing", "", ""),
+    ("colombage_diagonale", "axe", False, "Colombage en diagonale", "Diagonal Timber Framing", "", ""),
+    ("bardeaux", "axe", True, "Bardeaux", "Wooden Shingles", "de bardeaux", "Shingle"),
+]
+
 # Outils fabriqués pour ces métaux (doit correspondre à items/Outils.java)
 METAUX_OUTILS = ["bronze", "acier"]
 
@@ -551,6 +564,77 @@ def butin_simple(id_bloc: str) -> dict:
     }
 
 
+def butin_dalle(id_bloc: str) -> dict:
+    """Une dalle double rend deux dalles."""
+    return {
+        "type": "minecraft:block",
+        "pools": [{
+            "rolls": 1,
+            "entries": [{
+                "type": "minecraft:item", "name": f"{MODID}:{id_bloc}",
+                "modifier": [
+                    {"type": "minecraft:set_count", "count": 2, "add": False,
+                     "condition": {"type": "minecraft:block_state_property", "block": f"{MODID}:{id_bloc}",
+                                   "properties": {"type": "double"}}},
+                    {"type": "minecraft:explosion_decay"},
+                ],
+            }],
+        }],
+        "random_sequence": f"{MODID}:blocks/{id_bloc}",
+    }
+
+
+def etats_escalier(modele: str) -> dict:
+    """Variantes d'un escalier (mêmes rotations que les escaliers de Minecraft)."""
+    variantes = {}
+    for sens, y0 in (("east", 0), ("south", 90), ("west", 180), ("north", 270)):
+        for moitie in ("bottom", "top"):
+            for forme in ("straight", "inner_left", "inner_right", "outer_left", "outer_right"):
+                m = modele if forme == "straight" else modele + ("_interieur" if forme.startswith("inner") else "_exterieur")
+                y = y0
+                if moitie == "bottom" and forme.endswith("_left"):
+                    y += 270
+                if moitie == "top" and forme.endswith("_right"):
+                    y += 90
+                v = {"model": m}
+                if moitie == "top":
+                    v["x"] = 180
+                if y % 360:
+                    v["y"] = y % 360
+                if "x" in v or "y" in v:
+                    v["uvlock"] = True
+                variantes[f"facing={sens},half={moitie},shape={forme}"] = v
+    return variantes
+
+
+def recettes_construction(rec: Path, q) -> None:
+    """Fabrication des blocs de construction médiévaux."""
+    ecrire_json(rec / "moellons.json", {"type": "minecraft:crafting_shaped", "category": "building",
+                                        "pattern": ["#C", "C#"], "key": {"#": "minecraft:cobblestone", "C": "minecraft:stone"},
+                                        "result": {"id": q("moellons"), "count": 4}})
+    ecrire_json(rec / "moellons_moussus.json", {"type": "minecraft:crafting_shapeless", "category": "building",
+                                                "ingredients": [q("moellons"), "minecraft:vine"],
+                                                "result": {"id": q("moellons_moussus"), "count": 1}})
+    ecrire_json(rec / "moellons_moussus_mousse.json", {"type": "minecraft:crafting_shapeless", "category": "building",
+                                                       "ingredients": [q("moellons"), "minecraft:moss_block"],
+                                                       "result": {"id": q("moellons_moussus"), "count": 1}})
+    ecrire_json(rec / "torchis.json", {"type": "minecraft:crafting_shapeless", "category": "building",
+                                       "ingredients": ["minecraft:clay_ball", "minecraft:wheat", "minecraft:dirt"],
+                                       "result": {"id": q("torchis"), "count": 2}})
+    ecrire_json(rec / "colombage.json", {"type": "minecraft:crafting_shaped", "category": "building",
+                                         "pattern": [" S ", "STS", " S "], "key": {"S": "minecraft:stick", "T": q("torchis")},
+                                         "result": {"id": q("colombage"), "count": 2}})
+    ecrire_json(rec / "colombage_diagonale.json", {"type": "minecraft:crafting_shapeless", "category": "building",
+                                                   "ingredients": [q("colombage"), "minecraft:stick"],
+                                                   "result": {"id": q("colombage_diagonale"), "count": 1}})
+    ecrire_json(rec / "colombage_croix.json", {"type": "minecraft:crafting_shapeless", "category": "building",
+                                               "ingredients": [q("colombage_diagonale"), "minecraft:stick"],
+                                               "result": {"id": q("colombage_croix"), "count": 1}})
+    ecrire_json(rec / "bardeaux.json", {"type": "minecraft:crafting_shaped", "category": "building",
+                                        "pattern": ["SS", "SS"], "key": {"S": "#minecraft:wooden_slabs"},
+                                        "result": {"id": q("bardeaux"), "count": 4}})
+
+
 def cuisson(type_, ingredient, resultat, xp, duree) -> dict:
     return {"type": type_, "category": "misc", "ingredient": ingredient,
             "result": {"id": resultat}, "experience": xp, "cookingtime": duree}
@@ -754,6 +838,51 @@ def generer(racine: Path) -> None:
         lang_fr[f"block.{MODID}.{b_}"] = fr
         lang_en[f"block.{MODID}.{b_}"] = en
 
+    # Blocs de construction médiévaux (+ escaliers et dalles)
+    hache, escaliers, dalles = [], [], []
+    for b_, outil_, marches, fr, en, fr_de, en_pl in CONSTRUCTION:
+        bloc_cube(b_)
+        ecrire_json(data / "loot_table/blocks" / f"{b_}.json", butin_simple(b_))
+        {"pickaxe": pioche, "shovel": pelle, "axe": hache}[outil_].append(b_)
+        lang_fr[f"block.{MODID}.{b_}"] = fr
+        lang_en[f"block.{MODID}.{b_}"] = en
+        if not marches:
+            continue
+        esc, dal = f"{b_}_escalier", f"{b_}_dalle"
+        tex_b = q(f"block/{b_}")
+        trois = {"bottom": tex_b, "top": tex_b, "side": tex_b}
+        for suffixe, parent in (("", "stairs"), ("_interieur", "inner_stairs"), ("_exterieur", "outer_stairs")):
+            ecrire_json(assets / "models/block" / f"{esc}{suffixe}.json", {"parent": f"minecraft:block/{parent}", "textures": trois})
+        ecrire_json(assets / "models/block" / f"{dal}.json", {"parent": "minecraft:block/slab", "textures": trois})
+        ecrire_json(assets / "models/block" / f"{dal}_haut.json", {"parent": "minecraft:block/slab_top", "textures": trois})
+        ecrire_json(assets / "blockstates" / f"{esc}.json", {"variants": etats_escalier(q(f"block/{esc}"))})
+        ecrire_json(assets / "blockstates" / f"{dal}.json", {"variants": {
+            "type=bottom": {"model": q(f"block/{dal}")}, "type=top": {"model": q(f"block/{dal}_haut")},
+            "type=double": {"model": q(f"block/{b_}")}}})
+        ecrire_json(assets / "items" / f"{esc}.json", {"model": {"type": "minecraft:model", "model": q(f"block/{esc}")}})
+        ecrire_json(assets / "items" / f"{dal}.json", {"model": {"type": "minecraft:model", "model": q(f"block/{dal}")}})
+        ecrire_json(data / "loot_table/blocks" / f"{esc}.json", butin_simple(esc))
+        ecrire_json(data / "loot_table/blocks" / f"{dal}.json", butin_dalle(dal))
+        ecrire_json(rec / f"{esc}.json", {"type": "minecraft:crafting_shaped", "category": "building",
+                                          "pattern": ["#  ", "## ", "###"], "key": {"#": q(b_)},
+                                          "result": {"id": q(esc), "count": 4}})
+        ecrire_json(rec / f"{dal}.json", {"type": "minecraft:crafting_shaped", "category": "building",
+                                          "pattern": ["###"], "key": {"#": q(b_)}, "result": {"id": q(dal), "count": 6}})
+        if outil_ == "pickaxe":
+            for o, n_ in ((esc, 1), (dal, 2)):
+                ecrire_json(rec / f"{o}_tailleur.json", {"type": "minecraft:stonecutting", "ingredient": q(b_),
+                                                          "result": {"id": q(o), "count": n_}})
+        {"pickaxe": pioche, "shovel": pelle, "axe": hache}[outil_].extend([esc, dal])
+        escaliers.append(esc)
+        dalles.append(dal)
+        lang_fr[f"block.{MODID}.{esc}"] = f"Escalier {fr_de}"
+        lang_fr[f"block.{MODID}.{dal}"] = f"Dalle {fr_de}"
+        lang_en[f"block.{MODID}.{esc}"] = f"{en_pl} Stairs"
+        lang_en[f"block.{MODID}.{dal}"] = f"{en_pl} Slab"
+    recettes_construction(rec, q)
+    lang_fr[f"pack.{MODID}.rustique"] = "Terres Oubliées — Rustique"
+    lang_en[f"pack.{MODID}.rustique"] = "Forgotten Lands — Rustic"
+
     # Outils
     for n in METAUX_OUTILS:
         m = next(x for x in METAUX if x["nom"] == n)
@@ -827,6 +956,11 @@ def generer(racine: Path) -> None:
     mc = res / "data/minecraft/tags/block"
     ecrire_json(mc / "mineable/pickaxe.json", tag(q(b) for b in pioche))
     ecrire_json(mc / "mineable/shovel.json", tag(q(b) for b in pelle))
+    ecrire_json(mc / "mineable/axe.json", tag(q(b) for b in hache))
+    ecrire_json(mc / "stairs.json", tag(q(b) for b in escaliers))
+    ecrire_json(mc / "slabs.json", tag(q(b) for b in dalles))
+    ecrire_json(res / "data/minecraft/tags/item/stairs.json", tag(q(b) for b in escaliers))
+    ecrire_json(res / "data/minecraft/tags/item/slabs.json", tag(q(b) for b in dalles))
     for niveau in ("stone", "iron", "diamond"):
         blocs = [q(b) for b, v in niveau_outil.items() if v == niveau]
         chemin = mc / f"needs_{niveau}_tool.json"

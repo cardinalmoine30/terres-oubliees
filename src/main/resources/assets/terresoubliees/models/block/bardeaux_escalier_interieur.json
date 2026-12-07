@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "terresoubliees:block/bardeaux",
+    "top": "terresoubliees:block/bardeaux",
+    "side": "terresoubliees:block/bardeaux"
+  }
+}

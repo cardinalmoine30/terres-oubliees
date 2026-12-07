@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#C",
+    "C#"
+  ],
+  "key": {
+    "#": "minecraft:cobblestone",
+    "C": "minecraft:stone"
+  },
+  "result": {
+    "id": "terresoubliees:moellons",
+    "count": 4
+  }
+}

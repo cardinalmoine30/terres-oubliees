@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "terresoubliees:mycelium_luminescent"
+    "terresoubliees:mycelium_luminescent",
+    "terresoubliees:torchis"
   ]
 }

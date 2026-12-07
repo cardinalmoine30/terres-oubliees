@@ -586,3 +586,379 @@ def fenetre(graine=171):
     ombre = flou((cadre & ~vitre).astype(float), 1.5)
     c[vitre & ~croisillon] = (c * (1 - 0.4 * ombre[..., None]))[vitre & ~croisillon]
     return c
+
+
+# ================================================================================ roches et sols supplémentaires
+
+def brillance(h, masque, force=0.6, puissance=18):
+    """Reflets spéculaires (métaux, cristaux) : renvoie un ajout de lumière 0..1."""
+    from base import normales, LUMIERE
+    n = normales(flou(h, 0.6))
+    demi = LUMIERE + np.array([0, 0, 1.0])
+    demi = demi / np.linalg.norm(demi)
+    s = np.clip(np.einsum("ijk,k->ij", n, demi), 0, 1) ** puissance
+    return s * masque * force
+
+
+def ardoise(graine=201, tons=("#4b4b52", "#55555c", "#414147"), dessus=False):
+    """Ardoise des profondeurs (deepslate) : roche sombre feuilletée."""
+    c = np.broadcast_to(hexa(tons[0]), (N, N, 3)).copy()
+    m = lisse(-0.3, 0.9, bruit(graine, 2.0, aniso=(4.0, 1.0) if not dessus else (1, 1), fmin=1.5))[..., None]
+    c = c * (1 - m) + hexa(tons[1]) * m
+    if dessus:
+        f = facettes(graine + 1, 50, 0.2, 1.0)
+        h = 2.0 * bruit(graine + 2, 2.2) + 1.2 * f + 0.3 * bruit(graine + 3, 1.2)
+    else:
+        feuillets = bande(graine + 1, 5, 18, aniso=(9.0, 1.0))
+        h = 1.6 * feuillets + 1.8 * bruit(graine + 2, 2.2, aniso=(3.0, 1.0)) + 0.25 * bruit(graine + 3, 1.4)
+        c = valeur(c, feuillets, 0.06)
+    c = valeur(c, bruit(graine + 4, 0.8), 0.05)
+    f = fissure(graine + 5) * lisse(0.3, 1.0, bruit(graine + 6, 2.0))
+    h = h - 2 * f
+    c = c * (1 - 0.25 * f[..., None])
+    return finir(c, h, contraste=0.9, ao=(3, 0.1), cavite=0.2)
+
+
+def roche_grenue(graine, fond, grains, densite=0.35, taille=1.0, relief=1.0, nb=420):
+    """Granite, diorite, andésite : mosaïque de cristaux. grains = minéraux (couleurs) mêlés au fond."""
+    rng = np.random.default_rng(graine)
+    xx, yy = grille()
+    wx, wy = deformer(xx, yy, 1.2, graine + 1)
+    pts = rng.random((int(nb / taille), 2)) * N
+    idx, d1, d2, dx, dy = voronoi(pts, wx, wy)
+    tons = [fond] * max(1, int(len(grains) * (1 - densite) / max(densite, 0.05))) + list(grains)
+    cols = np.array([hexa(tons[i]) for i in rng.integers(0, len(tons), len(pts))]) * rng.uniform(0.9, 1.1, (len(pts), 1))
+    c = cols[idx]
+    c = valeur(c, bruit(graine, 1.9, fmin=2), 0.06)
+    c = valeur(c, bruit(graine + 2, 0.8), 0.04)
+    joint = lisse(0.8, 0.0, d2 - d1)
+    c = c * (1 - 0.12 * joint[..., None])
+    h = relief * (2.2 * bruit(graine + 3, 2.4) + 0.8 * facettes(graine + 4, 30, 0.14, 1.5) + 0.4 * rng.uniform(-1, 1, len(pts))[idx]
+                  - 0.4 * joint)
+    return finir(c, h, contraste=0.9, ao=(3, 0.08), cavite=0.15)
+
+
+def gravier(graine=211):
+    m = paves(graine, nb=110, joint=1.6, bombe=3.2)
+    tons = ["#8a8379", "#6f6a64", "#9b9386", "#5d5852", "#857b6e", "#a39b8e", "#76706a", "#6b6258"]
+    c = couleurs_par_pierre(graine, m["nb"], tons, 0.12)[m["id"]]
+    c = surface_pierre(c, graine, taches=0.15, grain=0.05, marbre=0.06)
+    fond = np.broadcast_to(hexa("#4f4a44"), (N, N, 3)) * (1 + 0.2 * bruit(graine + 3, 0.6))[..., None]
+    c = c * m["pierre"][..., None] + fond * (1 - m["pierre"])[..., None]
+    return finir(c, m["h"] * 0.8, contraste=1.0, ao=(2, 0.2), cavite=0.3, portee=(3, 0.1))
+
+
+def sable(graine=221, teinte="#d6c39a", rides=0.3):
+    c = np.broadcast_to(hexa(teinte), (N, N, 3)).copy()
+    c = valeur(c, bruit(graine, 1.9, fmin=2), 0.05)
+    grains = bruit(graine + 1, 0.3)
+    c = valeur(c, grains, 0.07)
+    sombre = lisse(1.6, 2.3, bruit(graine + 2, 0.5))
+    c = c * (1 - 0.25 * sombre[..., None])
+    xx, yy = grille()
+    w = 9 * bruit(graine + 3, 2.6, aniso=(3.0, 1.0))
+    r = np.sin((yy + w) * 2 * np.pi / 32) * rides
+    h = r + 0.4 * bruit(graine + 4, 1.4) + 0.25 * grains
+    return finir(c, h, contraste=0.8, ao=(2, 0.05), cavite=0.1, portee=None)
+
+
+def briques(graine=231, tons=("#8e4a36", "#9c5640", "#7d3f2f", "#a35f45", "#86473a", "#734034"), mortier_t="#a79f92"):
+    m = appareil(graine, (16, 16), (32, 32), joint=3.0, joint_var=0.5, arrondi=(1.0, 2.0), biseau=(1.5, 2.5),
+                 deform=0.8, bombe=(1.5, 2.5))
+    c = couleurs_par_pierre(graine, m["nb"], list(tons), 0.10)[m["id"]]
+    c = valeur(c, bruit(graine + 1, 1.5), 0.08)
+    c = valeur(c, bruit(graine + 2, 0.7), 0.07)
+    brule = lisse(1.2, 2.2, bruit(graine + 3, 1.6))
+    c = c * (1 - 0.35 * brule[..., None])
+    c = c * (1 - 0.12 * lisse(3, 0, m["bord"]))[..., None]
+    c = c * m["pierre"][..., None] + mortier(graine + 4, mortier_t) * (1 - m["pierre"])[..., None]
+    return finir(c, m["h"], contraste=0.9, ao=(2.5, 0.14), cavite=0.2)
+
+
+def pierre_lisse(graine=241):
+    """Dalle de pierre polie (smooth_stone) : grandes surfaces planes, liseré."""
+    c = np.broadcast_to(hexa("#9a958d"), (N, N, 3)).copy()
+    c = valeur(c, bruit(graine, 2.0, fmin=2), 0.05)
+    c = valeur(c, bruit(graine + 1, 0.8), 0.03)
+    xx, yy = grille()
+    bord = np.minimum(np.minimum(xx, N - 1 - xx), np.minimum(yy, N - 1 - yy))
+    h = 2 * lisse(0, 5, bord) + 0.25 * bruit(graine + 2, 1.6)
+    return finir(c, h, contraste=0.8, ao=(2, 0.1), cavite=0.1, portee=None)
+
+
+def pierre_sculptee(graine=251):
+    """Pierre taillée sculptée (chiseled_stone_bricks) : cadre mouluré et rosace."""
+    xx, yy = grille()
+    cx = cy = N / 2 - 0.5
+    bord = np.minimum(np.minimum(xx, N - 1 - xx), np.minimum(yy, N - 1 - yy))
+    r = np.hypot(xx - cx, yy - cy)
+    ang = np.arctan2(yy - cy, xx - cx)
+    h = 3 * lisse(2, 6, bord) - 2.5 * lisse(14, 16, bord) * lisse(22, 20, bord) \
+        + 3 * lisse(38, 30, r) * (0.6 + 0.4 * np.cos(ang * 8)) * lisse(6, 10, r) + 2 * lisse(7, 4, r)
+    h = h + 0.8 * bruit(graine, 2.0) + 0.2 * bruit(graine + 1, 1.2)
+    c = np.broadcast_to(hexa("#8c877e"), (N, N, 3)).copy()
+    c = surface_pierre(c, graine + 2, taches=0.15, grain=0.06, marbre=0.08)
+    c = lichen(c, graine + 3, 0.2)
+    return finir(c, h, contraste=1.0, ao=(3, 0.18), cavite=0.25)
+
+
+def neige(graine=261):
+    c = np.broadcast_to(hexa("#eef2f6"), (N, N, 3)).copy()
+    h = 1.4 * bruit(graine, 2.5, fmin=1.5) + 0.15 * bruit(graine + 1, 1.0)
+    c = valeur(c, bruit(graine + 2, 1.2), 0.015)
+    s = finir(c, h, contraste=0.45, ao=(4, 0.04), cavite=0.0, portee=None)
+    eclat = lisse(2.8, 3.4, bruit(graine + 3, 0.2))
+    s = s * (1 - 0.06 * lisse(0, 1, -h)[..., None]) + np.array([0.0, 0.02, 0.05]) * lisse(0, 2, -h)[..., None]
+    return np.clip(s + eclat[..., None] * 0.15, 0, 1)
+
+
+def glace_tassee(graine=271):
+    xx, yy = grille()
+    pts = germes(14, graine)
+    idx, d1, d2, dx, dy = voronoi(pts, *deformer(xx, yy, 4, graine + 1))
+    rng = np.random.default_rng(graine)
+    c = np.array([hexa(t) for t in ("#9cc0e6", "#a9c9ea", "#8db4de", "#b6d2ee")])[rng.integers(0, 4, len(pts))][idx]
+    c = valeur(c, bruit(graine + 2, 1.8), 0.06)
+    fente = lisse(1.2, 0, d2 - d1)
+    bulle = lisse(2.4, 3.0, bruit(graine + 3, 0.5))
+    c = c * (1 - 0.18 * fente[..., None]) + bulle[..., None] * 0.12
+    h = 1.2 * bruit(graine + 4, 2.2) - 1.5 * fente
+    s = finir(c, h, contraste=0.8, ao=(3, 0.05), cavite=0.1, portee=None)
+    return np.clip(s + brillance(h, 1.0, 0.25, 30)[..., None], 0, 1)
+
+
+def basalte(graine=281, dessus=False):
+    xx, yy = grille()
+    if dessus:
+        pts = germes(9, graine, ecart=34)
+        idx, d1, d2, dx, dy = voronoi(pts, xx, yy)
+        bord = (d2 - d1) / 2
+        h = 3 * lisse(0, 4, bord) + 0.8 * bruit(graine + 1, 1.8) + 0.3 * bruit(graine + 2, 1.0)
+        c = np.broadcast_to(hexa("#4a4846"), (N, N, 3)) * (1 - 0.4 * lisse(2, 0, bord))[..., None]
+    else:
+        colonnes = bande(graine, 3, 10, aniso=(1.0, 14.0))
+        stries = bruit(graine + 1, 1.2, aniso=(1.0, 14.0))
+        h = 2.5 * colonnes + 0.6 * stries + 0.4 * bruit(graine + 2, 1.6)
+        c = np.broadcast_to(hexa("#4f4d4b"), (N, N, 3)).copy()
+        c = valeur(c, stries, 0.08)
+    c = valeur(c, bruit(graine + 3, 0.8), 0.06)
+    return finir(c, h, contraste=1.0, ao=(2.5, 0.12), cavite=0.25)
+
+
+def terre_labouree(graine=291, humide=False):
+    xx, yy = grille()
+    t = terre(graine, "#4a3627" if humide else "#6a4e37", 10)
+    sillon = 0.5 + 0.5 * np.cos((yy + 2 * bruit(graine + 1, 2.2, aniso=(0.3, 1.0))) * 2 * np.pi / 32)
+    h = 4 * sillon + 0.8 * bruit(graine + 2, 1.4)
+    c = t * (0.78 + 0.3 * sillon[..., None])
+    if humide:
+        c = c * 0.85
+    return finir(c, h, contraste=1.0, ao=(3, 0.12), cavite=0.2, portee=(5, 0.08))
+
+
+# ================================================================================ minerais
+
+STYLES_MINERAI = {
+    # nom : (couleurs, éclat, facettes, nombre de grains, halo)
+    "charbon": (["#1e1d1c", "#2a2826", "#141312", "#33302c"], 0.55, 0.35, 70, None),
+    "fer": (["#c79a7a", "#b58466", "#d8ae8f", "#a06d50"], 0.25, 0.20, 55, "#8a5a3a"),
+    "cuivre": (["#c4774f", "#a65f3e", "#5fa48c", "#7ab89c", "#d48a5c"], 0.4, 0.2, 55, "#4f8a74"),
+    "or": (["#e8c24a", "#d4a83a", "#f2d66a", "#b98d2c"], 0.9, 0.3, 45, None),
+    "redstone": (["#b81d17", "#d62a1f", "#8f1612", "#e8453a"], 0.6, 0.35, 60, "#6e1d18"),
+    "lapis": (["#2a4fa8", "#1f3d8c", "#3a63c4", "#163070"], 0.35, 0.3, 50, None),
+    "diamant": (["#7ae2dc", "#5bcfc8", "#a6f0ea", "#3fb3ad"], 1.0, 0.6, 35, None),
+    "emeraude": (["#2fbf5a", "#1f9a45", "#52d97a", "#157a35"], 1.0, 0.6, 25, None),
+    "etain": (["#3b322c", "#4a3f37", "#5c4f44", "#2d2622"], 0.6, 0.35, 55, None),
+    "argent": (["#c9cdd2", "#aeb3ba", "#e2e5e8", "#8f949b"], 1.0, 0.25, 45, None),
+    "fer_gele": (["#a9c8e0", "#8fb3d1", "#d0e3f1", "#7097b8"], 0.9, 0.3, 50, "#9cbad6"),
+    "nocturnite": (["#2a2140", "#3d2f5e", "#5b4590", "#1b1528"], 0.9, 0.35, 50, "#2b2340"),
+    "fer_volcanique": (["#5a1e14", "#8e2c17", "#c4471d", "#2c1410"], 0.5, 0.3, 55, "#3a1a12"),
+    "givre": (["#bfe6f7", "#9fd6f0", "#e3f5fc", "#7cc3e6"], 1.0, 0.6, 30, None),
+    "ether": (["#a77be8", "#8a5bd6", "#c9a6f5", "#6b3fb8"], 1.0, 0.6, 30, None),
+    "soufre": (["#e8d43a", "#d4be2a", "#f2e46a", "#b8a020"], 0.35, 0.45, 60, "#9c8a2a"),
+}
+
+
+def minerai(style, base_rgb, graine=301, amas=4):
+    """Gisement sur une roche : grains groupés en amas, en relief, avec reflets."""
+    couleurs, eclat, facette, nb, halo = STYLES_MINERAI[style]
+    rng = np.random.default_rng(graine)
+    xx, yy = grille()
+    champ = np.zeros((N, N))
+    for _ in range(amas):
+        px, py = rng.random(2) * N
+        r = rng.uniform(10, 18)
+        dx = (xx - px + N / 2) % N - N / 2
+        dy = (yy - py + N / 2) % N - N / 2
+        champ = np.maximum(champ, np.exp(-(dx ** 2 + dy ** 2) / (2 * r * r)))
+    champ = champ + 0.12 * bruit(graine + 1, 1.8)
+    pts = []
+    while len(pts) < nb:
+        p = rng.random(2) * N
+        if champ[int(p[1]) % N, int(p[0]) % N] > rng.uniform(0.25, 0.9):
+            pts.append(p)
+    pts = np.array(pts)
+    wx, wy = deformer(xx, yy, 1.5, graine + 2)
+    idx, d1, d2, dx, dy = voronoi(pts, wx, wy)
+    taille = rng.uniform(2.5, 5.5, len(pts))
+    dans = d1 < taille[idx] * (1 + 0.25 * bruit(graine + 3, 1.6))
+    bord = (d2 - d1) / 2
+    grain = (dans & (bord > 0.6)).astype(float)
+    grain = flou(grain, 0.5)
+    col = np.array([hexa(couleurs[i]) for i in rng.integers(0, len(couleurs), len(pts))])[idx]
+    col = valeur(col, bruit(graine + 4, 0.9), 0.10)
+    h_g = 2.5 * np.sqrt(np.clip(1 - d1 / taille[idx], 0, 1)) + facette * 6 * facettes(graine + 5, 160, 0.3, 0.6)
+    base = base_rgb.copy()
+    if halo:
+        k = lisse(0.15, 0.6, champ)[..., None] * 0.35
+        base = base * (1 - k) + hexa(halo) * k * (base.mean(axis=2, keepdims=True) / hexa(halo).mean())
+    creux = lisse(0.3, 0.7, champ) * (1 - grain)  # la roche est un peu creusée autour du gisement
+    c = base * (1 - 0.15 * creux[..., None])
+    c = c * (1 - grain[..., None]) + col * grain[..., None]
+    h = grain * h_g - 1.0 * creux
+    s = ombrage(flou(h, 0.5), 1.0, (2, 0.15), 0.2)
+    out = c * np.where(grain[..., None] > 0.01, s[..., None], (0.6 + 0.4 * s[..., None]))
+    out = out + brillance(h, grain, eclat * 0.8, 14)[..., None]
+    return np.clip(out, 0, 1)
+
+
+# ================================================================================ essences de bois
+
+ESSENCES = {
+    # écorce (tons, plaques, métrique), planches, cernes (cœur, aubier)
+    "oak": (("#5d4a38", "#6e5a45", "#4c3c2e"), 46, 0.28, "chene", ("#a88a63", "#c2a57a")),
+    "spruce": (("#4a3628", "#5a4232", "#3d2c21"), 70, 0.55, "sapin", ("#9c7a52", "#b8956a")),
+    "dark_oak": (("#3a2d22", "#45362a", "#30251c"), 40, 0.25, "chene_sombre", ("#6e5238", "#8a6a4a")),
+    "jungle": (("#5a4a34", "#6a5a3e", "#4a3c2a"), 50, 0.3, "jungle", ("#b08055", "#c99a6a")),
+    "acacia": (("#6a645a", "#78716a", "#5a554d"), 44, 0.3, "acacia", ("#b8643a", "#d07c4c")),
+}
+BOIS.update({"jungle": ["#9a6a48", "#a8774f", "#8a5d3e", "#b38257"],
+             "acacia": ["#a65a34", "#b8653c", "#954f2d", "#c27248"]})
+
+
+def ecorce_essence(essence, graine=None):
+    tons, plaques, metr, _, _ = ESSENCES[essence]
+    g = graine or (abs(hash(essence)) % 1000)
+    return ecorce_v(g, tons, plaques, metr)
+
+
+def ecorce_v(graine, tons, plaques, metr):
+    rng = np.random.default_rng(graine)
+    xx, yy = grille()
+    wx, wy = deformer(xx, yy, 3.0, graine)
+    pts = germes(plaques, graine + 1, ecart=6)
+    idx, d1, d2, dx, dy = voronoi(pts, wx, wy, metrique=(1.0, metr))
+    bord = (d2 - d1) / 2
+    plaque = lisse(0.4, 3.5, bord)
+    fibres = bruit(graine + 2, 1.3, aniso=(0.08, 1.0))
+    h = 5.0 * np.sqrt(np.clip(bord / 5, 0, 1)) + 0.6 * fibres + 0.5 * bruit(graine + 3, 1.8) \
+        + rng.uniform(-1, 1, len(pts))[idx]
+    base = np.array([hexa(tons[i]) for i in rng.integers(0, len(tons), len(pts))])[idx]
+    c = base * (0.55 + 0.45 * plaque[..., None])
+    c = valeur(c, fibres, 0.10)
+    c = valeur(c, bruit(graine + 4, 1.6), 0.08)
+    c = lichen(c, graine + 6, 0.3, "#8c8c70")
+    return finir(c, h, contraste=1.0, ao=(2.5, 0.22), cavite=0.3, portee=(4, 0.10))
+
+
+def ecorce_bouleau(graine=311):
+    xx, yy = grille()
+    c = np.broadcast_to(hexa("#ddd6c8"), (N, N, 3)).copy()
+    c = valeur(c, bruit(graine, 1.8, aniso=(0.4, 1.0)), 0.05)
+    rng = np.random.default_rng(graine)
+    h = 0.6 * bruit(graine + 1, 1.6, aniso=(0.3, 1.0))
+    for _ in range(70):  # lenticelles : petits traits horizontaux sombres
+        px, py = rng.random(2) * N
+        L = rng.uniform(4, 14)
+        dx = (xx - px + N / 2) % N - N / 2
+        dy = (yy - py + N / 2) % N - N / 2
+        m = lisse(1.0, 0.2, np.abs(dy)) * lisse(L, L * 0.6, np.abs(dx))
+        c = c * (1 - 0.6 * m[..., None]) + hexa("#3c3633") * 0.6 * m[..., None]
+        h = h - 1.0 * m
+    for _ in range(5):  # grandes marques noires
+        px, py = rng.random(2) * N
+        dx = (xx - px + N / 2) % N - N / 2
+        dy = (yy - py + N / 2) % N - N / 2
+        d = np.abs(dx) / rng.uniform(10, 22) + np.abs(dy) / rng.uniform(3, 7) + 0.3 * bruit(graine + 3, 1.8)
+        m = lisse(1.0, 0.7, d)
+        c = c * (1 - 0.85 * m[..., None]) + hexa("#2b2725") * 0.85 * m[..., None]
+        h = h - 1.5 * m
+    pele = lisse(1.6, 2.2, bruit(graine + 4, 1.6, aniso=(0.5, 1.0)))
+    c = c * (1 - 0.2 * pele[..., None]) + hexa("#c9a98a") * 0.2 * pele[..., None]
+    return finir(c, h, contraste=0.8, ao=(2, 0.12), cavite=0.2, portee=(3, 0.08))
+
+
+def cernes_essence(essence, ecorce_rgb, graine=321, ecorce_bord=True):
+    coeur, aubier = ESSENCES[essence][4] if essence in ESSENCES else ("#d2b98a", "#e0caa0")
+    return cernes(graine, ecorce_rgb if ecorce_bord else None, (coeur, aubier)) if ecorce_bord else \
+        cernes(graine, np.broadcast_to(hexa(aubier), (N, N, 3)) * 0.92, (coeur, aubier))
+
+
+def bois_ecorce(essence, graine=331):
+    """Bûche écorcée (stripped) : bois au fil vertical, lisse."""
+    tons = BOIS[ESSENCES[essence][3]] if essence in ESSENCES else BOIS["bouleau"]
+    c, h = bois_fil(graine, [ESSENCES[essence][4][1] if essence in ESSENCES else "#d9c49a"], ecart=4.0, usure=0.1)
+    c, h = np.transpose(c, (1, 0, 2)).copy(), h.T.copy()
+    return finir(c, h, contraste=0.8, ao=(2, 0.08), cavite=0.1, portee=None)
+
+
+# ================================================================================ végétation
+
+def aiguilles(graine=341, nb=260):
+    """Rameaux d'épicéa : aiguilles fines groupées (niveaux de gris, teintées par le jeu)."""
+    rng = np.random.default_rng(graine)
+    val = np.zeros((N, N))
+    hh = np.full((N, N), -1e9)
+    alpha = np.zeros((N, N))
+    for i in range(nb):
+        x0, y0 = rng.random(2) * N
+        a = rng.uniform(0, 2 * np.pi)
+        L = rng.uniform(10, 22)
+        base_v = rng.uniform(0.45, 0.75)
+        z0 = i / nb * 3
+        for k in np.linspace(0, 1, int(L)):  # tige
+            px, py = int(x0 + np.cos(a) * L * k) % N, int(y0 + np.sin(a) * L * k) % N
+            if z0 > hh[py, px]:
+                hh[py, px], val[py, px], alpha[py, px] = z0, base_v * 0.5, 1
+        for j in range(int(L * 1.2)):  # aiguilles de part et d'autre
+            t = rng.random()
+            side = rng.choice([-1, 1])
+            b = a + side * rng.uniform(0.7, 1.1)
+            l = rng.uniform(3, 6)
+            sx, sy = x0 + np.cos(a) * L * t, y0 + np.sin(a) * L * t
+            for k in np.linspace(0, 1, int(l * 1.5) + 1):
+                px, py = int(sx + np.cos(b) * l * k) % N, int(sy + np.sin(b) * l * k) % N
+                z = z0 + 0.3 + k * 0.3
+                if z > hh[py, px]:
+                    hh[py, px], val[py, px], alpha[py, px] = z, base_v * (0.7 + 0.4 * k), 1
+    prof = (hh - hh[alpha > 0].min()) / (hh.max() - hh[alpha > 0].min() + 1e-9)
+    val = val * (0.55 + 0.55 * prof)
+    return np.clip(np.dstack([val] * 3), 0, 1), alpha
+
+
+def touffe(graine=351, nb=110, hauteur=(40, 118), haut=False):
+    """Herbe haute vue de côté (short_grass, tall_grass) : brins dressés, ajourés, en gris."""
+    rng = np.random.default_rng(graine)
+    val = np.zeros((N, N))
+    alpha = np.zeros((N, N))
+    for i in range(nb):
+        x0 = rng.uniform(6, N - 6)
+        H = rng.uniform(*hauteur)
+        pench = rng.normal(0, 0.25) + (x0 - N / 2) / N * 0.6
+        w0 = rng.uniform(1.0, 2.4)
+        v0 = rng.uniform(0.45, 0.85)
+        y_bas = N - 1 + (0 if not haut else rng.uniform(-10, 30))
+        for k in np.linspace(0, 1, int(H * 1.3)):
+            y = y_bas - H * k
+            x = x0 + pench * H * k * k * 0.8
+            w = w0 * (1 - k) + 0.3
+            if y < 0 or y >= N:
+                continue
+            for ox in range(-int(np.ceil(w)), int(np.ceil(w)) + 1):
+                if abs(ox) > w + 0.3:
+                    continue
+                px = int(round(x + ox))
+                if 0 <= px < N:
+                    val[int(y), px] = v0 * (0.55 + 0.55 * k) * (1 - 0.15 * (ox > 0))
+                    alpha[int(y), px] = 1
+    return np.clip(np.dstack([val] * 3), 0, 1), alpha

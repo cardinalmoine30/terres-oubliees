@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "terresoubliees:colombage_diagonale",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "terresoubliees:colombage_croix",
+    "count": 1
+  }
+}

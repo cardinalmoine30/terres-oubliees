@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "terresoubliees:moellons",
+  "result": {
+    "id": "terresoubliees:moellons_dalle",
+    "count": 2
+  }
+}

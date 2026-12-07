@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "terresoubliees:block/moellons_dalle"
+    },
+    "type=top": {
+      "model": "terresoubliees:block/moellons_dalle_haut"
+    },
+    "type=double": {
+      "model": "terresoubliees:block/moellons"
+    }
+  }
+}

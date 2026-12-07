@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " S ",
+    "STS",
+    " S "
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "T": "terresoubliees:torchis"
+  },
+  "result": {
+    "id": "terresoubliees:colombage",
+    "count": 2
+  }
+}

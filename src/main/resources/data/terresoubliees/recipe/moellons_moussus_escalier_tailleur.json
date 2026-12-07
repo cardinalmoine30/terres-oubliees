@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "terresoubliees:moellons_moussus",
+  "result": {
+    "id": "terresoubliees:moellons_moussus_escalier",
+    "count": 1
+  }
+}

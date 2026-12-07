@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": "terresoubliees:moellons"
+  },
+  "result": {
+    "id": "terresoubliees:moellons_dalle",
+    "count": 6
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": "terresoubliees:moellons_moussus"
+  },
+  "result": {
+    "id": "terresoubliees:moellons_moussus_escalier",
+    "count": 4
+  }
+}

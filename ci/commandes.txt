@@ -128,6 +128,26 @@ place feature terresoubliees:minerai_etain 72 157 72
 execute store success score #place test run fill 64 150 64 79 165 79 minecraft:air replace terresoubliees:minerai_etain
 execute if score #place test matches 1 run say Filon place OK
 # Carte du monde (biomes et relief) dessinée par le générateur
+# Blocs de construction médiévaux : blocs pleins, escalier tourné, dalle double qui rend deux dalles.
+setblock 30 100 30 terresoubliees:moellons
+setblock 31 100 30 terresoubliees:moellons_moussus
+setblock 32 100 30 terresoubliees:torchis
+setblock 33 100 30 terresoubliees:colombage
+setblock 34 100 30 terresoubliees:colombage_croix
+setblock 35 100 30 terresoubliees:colombage_diagonale
+setblock 36 100 30 terresoubliees:bardeaux
+setblock 37 100 30 terresoubliees:bardeaux_escalier[facing=north,half=top,shape=outer_left]
+setblock 38 100 30 terresoubliees:moellons_dalle[type=top]
+execute if block 30 100 30 terresoubliees:moellons if block 31 100 30 terresoubliees:moellons_moussus if block 32 100 30 terresoubliees:torchis if block 33 100 30 terresoubliees:colombage if block 34 100 30 terresoubliees:colombage_croix if block 35 100 30 terresoubliees:colombage_diagonale if block 36 100 30 terresoubliees:bardeaux if block 37 100 30 terresoubliees:bardeaux_escalier[facing=north,half=top,shape=outer_left] if block 38 100 30 terresoubliees:moellons_dalle[type=top] run say Construction OK
+setblock 30 100 32 terresoubliees:bardeaux_dalle[type=double]
+setblock 31 100 32 minecraft:chest
+loot insert 31 100 32 mine 30 100 32 minecraft:diamond_axe
+execute store result score dalle test run data get block 31 100 32 Items[0].count
+execute if score dalle test matches 2 run say Dalle double OK
+setblock 30 100 34 minecraft:chest
+loot insert 30 100 34 loot terresoubliees:blocks/moellons_escalier
+execute if items block 30 100 34 container.* terresoubliees:moellons_escalier run say Butin escalier OK
+
 terresoubliees carte 7000 56
 attendre 60
 say Fin des tests

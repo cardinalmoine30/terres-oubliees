@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": "terresoubliees:bardeaux"
+  },
+  "result": {
+    "id": "terresoubliees:bardeaux_dalle",
+    "count": 6
+  }
+}

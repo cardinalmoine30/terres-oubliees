@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "terresoubliees:bardeaux",
+    "terresoubliees:bardeaux_dalle",
+    "terresoubliees:bardeaux_escalier",
+    "terresoubliees:colombage",
+    "terresoubliees:colombage_croix",
+    "terresoubliees:colombage_diagonale"
+  ]
+}
