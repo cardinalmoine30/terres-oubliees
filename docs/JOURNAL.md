@@ -73,3 +73,68 @@ Comptes rendus au format défini par le GDD (section 32).
 - Objectif : premier bloc avec interface ; alliages à plusieurs étapes (bronze, acier).
 - Dépendances : lot 1.
 - Travail prévu : bloc fonderie (entité de bloc, menu, écran), combustible, progression, acier (fer + charbon).
+
+---
+
+## 0.1.2 — Phase 1, lot 2 : la fonderie
+
+**Travail effectué**
+- **Fonderie** (premier bloc avec interface) : bloc orientable qui s'allume et éclaire (niveau 13) pendant la fonte ;
+  entité de bloc à 4 emplacements (2 ingrédients, combustible, résultat), chaleur et progression sauvegardées ;
+  le métal refroidit si la chauffe s'arrête. Compatible entonnoirs (c'est un `Container`) et comparateurs.
+- **Écran** dessiné en code (aucune texture à maintenir) : flamme de chaleur, flèche de progression, carnet des alliages.
+- **Alliages** : bronze 3 cuivre + 1 étain = 4 (contre 2 à la main), acier 1 fer + 1 charbon = 1 (fonderie uniquement).
+  Combustible : charbon, charbon de bois (1 600 ticks) ou bloc de charbon (16 000).
+- **Acier** : lingot, bloc, outils (650 utilisations, vitesse 7, enchantabilité 12).
+- Recette : 3 lingots de fer, un four et 5 briques.
+
+**Tests** : 2 compilations (une méthode non publique). Serveur : deux fonderies réelles, bronze et acier produits,
+ingrédients consommés dans les deux ordres, gueule allumée.
+
+---
+
+## 0.1.3 — Phase 1, lot 3 : armes et armures
+
+**Travail effectué**
+- Armes en bronze et en acier : **épée courte** (rapide), **épée longue**, **masse** (lourde), **lance**
+  (système de lance de Minecraft 26.x ; réglages interpolés entre les lances de cuivre, fer et diamant de Minecraft).
+- Armures en bronze (14 points, enchantabilité 18) et en acier (18 points, robustesse 1) : casque, plastron, jambières, bottes.
+- Textures d'objets et textures portées sur le corps (couches humanoid et humanoid_leggings), apparences d'équipement.
+- Tags `swords`, `spears`, `head_armor`… pour l'enchantement ; onglet créatif « Équipement ».
+
+**Tests** : compilé du premier coup. Serveur : armes reconnues par les tags de Minecraft, armure complète portée
+par un support d'armure.
+
+---
+
+## 0.2.0 — Phase 1, lot 4 : prototype de village — **phase 1 terminée**
+
+**Travail effectué**
+- **Pierre de fondation** : la poser fonde un campement au nom tiré au sort (« Valombre », « Hautepierre »…).
+  Clic droit : fiche du village (niveau, habitants, bois en stock). Clic droit avec 3 pains : recrute un habitant
+  bûcheron (5 au maximum pour un campement). Le coffre collé à la pierre sert de stockage.
+- **Habitant** : entité GeckoLib avec modèle, animations (repos, marche, coupe) et texture générés ; prénom médiéval,
+  métier, village de rattachement, sac de 9 cases ; tout est sauvegardé ; fiche au clic droit ; ne disparaît jamais ;
+  lâche son sac à sa mort.
+- **Bûcheron** : cherche la bûche d'arbre la plus proche dans le territoire (24 blocs autour de la pierre), y marche,
+  la coupe (2 s, avec fissures et animation), recommence, puis rapporte le bois au stockage quand son sac contient
+  16 bûches ou qu'il n'y a plus d'arbre. Ne coupe que les bûches entourées de feuilles : jamais les maisons.
+  Une bûche inaccessible est ignorée 2 minutes.
+
+**Tests** : 3 compilations (`BlockPos.findClosestMatch` et `swing(main)` n'existent plus en 26.3).
+Serveur : un habitant bûcheron rattaché à une pierre de fondation abat un chêne et dépose les bûches dans le coffre ;
+ses données (nom, métier, village) sont relues depuis la sauvegarde.
+
+**Bilan de la phase 1** (objectifs du GDD) : identité du mod, objets, minerais, blocs, outils, équipements,
+données sauvegardées (entités de bloc, entités, configuration) et première interface : **tout est fait**.
+
+**À vérifier en jeu (le serveur de test n'a pas d'écran)** : l'écran de la fonderie, le rendu de l'habitant,
+les armures portées, l'écorçage / les chemins / le labour avec les outils, le recrutement avec du pain.
+
+**Prochaine étape — Phase 2 : le monde**
+- Objectif : l'île d'Eldoria et ses 5 premiers biomes (Hautes Terres, Sylve des Anciens, Marches du Givre,
+  Profondeurs Luminescentes, Terres Calcinées).
+- Dépendances : phase 1.
+- Travail prévu : type de monde « île » (génération par données), biomes avec leurs blocs et végétation,
+  minerais régionaux (l'étain limité aux Hautes Terres), premières structures et grottes spéciales.
+

@@ -61,6 +61,11 @@ dans `src/main/resources/assets/terresoubliees/textures/` (pense alors à retire
 - Outils : `AxeItem`, `ShovelItem`, `HoeItem` n'existent plus. Un outil = `Item::new` + `Item.Properties.pickaxe/axe/shovel/hoe/sword/spear`.
   L'enchantement dépend des tags `minecraft:pickaxes`, `axes`, `shovels`, `hoes`, `swords`.
 - Configuration : types `LOCAL`, `CLIENT`, `SYNCED`, `STARTUP` (plus de `COMMON` ni `SERVER`).
+- Sauvegarde : `ValueInput` / `ValueOutput` (plus de `CompoundTag` direct) ; inventaires avec
+  `SimpleContainer.storeAsItemList(sortie.list("Sac", ItemStack.CODEC))`.
+- Écrans : `GuiGraphicsExtractor`, `extractBackground`, `extractLabels`, `g.fill`, `g.text`, `g.item`.
+- Entités : `EntityType.create(niveau, EntitySpawnReason)`, `snapTo` (ex-`moveTo`) ; `BlockPos.findClosestMatch`
+  et `LivingEntity.swing(main)` n'existent plus.
 - Recherche d'une classe déplacée : ajouter son nom dans `ci/api.sh` ou `ci/api.txt`, la CI exporte sa position et ses signatures.
 
 ## Tests automatiques (CI)
