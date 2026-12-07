@@ -1,0 +1,112 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:max",
+    "left": {
+      "type": "minecraft:min",
+      "left": {
+        "type": "minecraft:clamp",
+        "min": -1.0,
+        "max": 1.0,
+        "input": {
+          "type": "minecraft:div",
+          "left": {
+            "type": "minecraft:add",
+            "left": {
+              "type": "minecraft:sub",
+              "left": 5000.0,
+              "right": {
+                "type": "minecraft:distance_to_point",
+                "point": [
+                  0,
+                  0,
+                  0
+                ],
+                "metric": "euclidean"
+              }
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": 900.0,
+              "right": {
+                "type": "minecraft:noise",
+                "noise": "minecraft:continentalness",
+                "xz_scale": 0.012,
+                "y_scale": 0.0
+              }
+            }
+          },
+          "right": 600.0
+        }
+      },
+      "right": {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:cache",
+          "input": {
+            "type": "minecraft:noise",
+            "noise": "minecraft:continentalness",
+            "shift_x": "minecraft:shift_x",
+            "shift_z": "minecraft:shift_z",
+            "xz_scale": 0.25,
+            "y_scale": 0.0
+          }
+        },
+        "right": 0.55
+      }
+    },
+    "right": {
+      "type": "minecraft:min",
+      "left": {
+        "type": "minecraft:clamp",
+        "min": -1.0,
+        "max": 1.0,
+        "input": {
+          "type": "minecraft:div",
+          "left": {
+            "type": "minecraft:add",
+            "left": {
+              "type": "minecraft:sub",
+              "left": 6750.0,
+              "right": {
+                "type": "minecraft:distance_to_point",
+                "point": [
+                  0,
+                  0,
+                  0
+                ],
+                "metric": "euclidean"
+              }
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": 900.0,
+              "right": {
+                "type": "minecraft:noise",
+                "noise": "minecraft:continentalness",
+                "xz_scale": 0.012,
+                "y_scale": 0.0
+              }
+            }
+          },
+          "right": 400.0
+        }
+      },
+      "right": {
+        "type": "minecraft:sub",
+        "left": {
+          "type": "minecraft:cache",
+          "input": {
+            "type": "minecraft:noise",
+            "noise": "minecraft:continentalness",
+            "shift_x": "minecraft:shift_x",
+            "shift_z": "minecraft:shift_z",
+            "xz_scale": 0.25,
+            "y_scale": 0.0
+          }
+        },
+        "right": 0.75
+      }
+    }
+  }
+}

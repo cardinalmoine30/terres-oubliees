@@ -79,6 +79,17 @@ attendre 70
 execute if items block 101 100 100 container.* minecraft:oak_log run say Bucheron OK
 execute unless block 106 100 106 minecraft:oak_log run say Arbre coupe OK
 
+# Monde Eldoria : biomes et océan
+execute if biome 8 64 8 terresoubliees:hautes_terres run say Centre tempere OK
+execute if biome 8 64 8 terresoubliees:sylve_des_anciens run say Centre tempere OK
+execute if biome 8 64 8 minecraft:river run say Centre tempere OK
+locate biome terresoubliees:marches_du_givre
+locate biome terresoubliees:terres_calcinees
+locate biome terresoubliees:profondeurs_luminescentes
+forceload add 9000 0 9015 15
+attendre 8
+execute if biome 9008 40 8 #minecraft:is_deep_ocean run say Ocean OK
+
 # Génération naturelle : un chunk neuf (jamais modifié par les tests) contient-il de l'étain ?
 scoreboard objectives add test dummy
 forceload add 32 32 47 47

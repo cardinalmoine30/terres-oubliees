@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:add",
+  "left": {
+    "type": "minecraft:mul",
+    "left": 0.9,
+    "right": {
+      "type": "minecraft:gradient",
+      "axis": "z",
+      "from_coordinate": -4500,
+      "from_value": -1.0,
+      "to_coordinate": 4500,
+      "to_value": 1.0
+    }
+  },
+  "right": {
+    "type": "minecraft:mul",
+    "left": 0.3,
+    "right": {
+      "type": "minecraft:noise",
+      "noise": "minecraft:temperature",
+      "shift_x": "minecraft:shift_x",
+      "shift_z": "minecraft:shift_z",
+      "xz_scale": 0.25,
+      "y_scale": 0.0
+    }
+  }
+}

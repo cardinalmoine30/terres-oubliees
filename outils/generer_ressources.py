@@ -675,6 +675,18 @@ def generer(racine: Path) -> None:
     noms = {m["nom"]: (m["fr"]["metal"], m["en"]["metal"]) for m in METAUX}
     generer_equipement(assets, data, rec, q, couleurs_par_metal, noms, lang_fr, lang_en, tags_mc_objet)
 
+    # Monde d'Eldoria : noms du type de monde et des biomes (les fichiers sont produits par generer_monde.py)
+    biomes = {"hautes_terres": ("Hautes Terres", "Highlands"),
+              "sylve_des_anciens": ("Sylve des Anciens", "Ancient Sylvan Forest"),
+              "marches_du_givre": ("Marches du Givre", "Frost Marches"),
+              "terres_calcinees": ("Terres Calcinées", "Scorched Lands"),
+              "profondeurs_luminescentes": ("Profondeurs Luminescentes", "Luminous Depths")}
+    for b_id, (fr, en) in biomes.items():
+        lang_fr[f"biome.{MODID}.{b_id}"] = fr
+        lang_en[f"biome.{MODID}.{b_id}"] = en
+    lang_fr[f"generator.{MODID}.eldoria"] = "Eldoria (Terres Oubliées)"
+    lang_en[f"generator.{MODID}.eldoria"] = "Eldoria (Forgotten Lands)"
+
     # Village : pierre de fondation et habitant
     generer_village(assets, data, rec, q, lang_fr, lang_en, pioche)
 

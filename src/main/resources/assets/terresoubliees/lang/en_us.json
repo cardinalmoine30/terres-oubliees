@@ -1,4 +1,9 @@
 {
+  "biome.terresoubliees.hautes_terres": "Highlands",
+  "biome.terresoubliees.marches_du_givre": "Frost Marches",
+  "biome.terresoubliees.profondeurs_luminescentes": "Luminous Depths",
+  "biome.terresoubliees.sylve_des_anciens": "Ancient Sylvan Forest",
+  "biome.terresoubliees.terres_calcinees": "Scorched Lands",
   "block.terresoubliees.bloc_acier": "Block of Steel",
   "block.terresoubliees.bloc_argent": "Block of Silver",
   "block.terresoubliees.bloc_argent_brut": "Block of Raw Silver",
@@ -14,6 +19,7 @@
   "container.terresoubliees.fonderie.combustible": "Coal, charcoal or block of coal",
   "container.terresoubliees.fonderie.recettes": "Alloys",
   "entity.terresoubliees.habitant": "Villager",
+  "generator.terresoubliees.eldoria": "Eldoria (Forgotten Lands)",
   "item.terresoubliees.argent_brut": "Raw Silver",
   "item.terresoubliees.bottes_acier": "Steel Boots",
   "item.terresoubliees.bottes_bronze": "Bronze Boots",

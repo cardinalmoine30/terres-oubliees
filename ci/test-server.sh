@@ -20,6 +20,7 @@ spawn-protection=0
 view-distance=6
 simulation-distance=6
 pause-when-empty-seconds=-1
+level-type=terresoubliees\\:eldoria
 EOF
 echo "-Xmx4G" > user_jvm_args.txt
 
@@ -89,6 +90,15 @@ done
 for t in 'Fonderie allumee OK' 'Fonderie bronze OK' 'Fonderie acier OK' 'Fonderie consomme OK'; do
   grep -q "$t" "$SORTIE/console.log" || echec "test de la fonderie raté : $t"
 done
+# Géographie d'Eldoria : givre au nord, terres calcinées au sud, centre tempéré, mer profonde au large
+for t in 'Centre tempere OK' 'Ocean OK'; do
+  grep -q "$t" "$SORTIE/console.log" || echec "test du monde Eldoria raté : $t"
+done
+z_de() { grep -oE "nearest terresoubliees:$1 is at \[-?[0-9]+, [^,]+, -?[0-9]+\]" "$SORTIE/console.log" | head -1 | grep -oE '\-?[0-9]+\]' | tr -d ']'; }
+ZG=$(z_de marches_du_givre); ZC=$(z_de terres_calcinees)
+echo "Marches du Givre trouvées à z=$ZG, Terres Calcinées à z=$ZC"
+[ -n "$ZG" ] && [ "$ZG" -lt -300 ] || echec "les Marches du Givre ne sont pas au nord (z=$ZG)"
+[ -n "$ZC" ] && [ "$ZC" -gt 300 ] || echec "les Terres Calcinées ne sont pas au sud (z=$ZC)"
 grep -q 'Filon naturel OK' "$SORTIE/console.log" || echec "aucun minerai d'étain généré naturellement"
 grep -q 'Filon argent OK' "$SORTIE/console.log" || echec "aucun minerai d'argent généré naturellement"
 grep -q 'Filon place OK' "$SORTIE/console.log" || echec "le filon d'étain ne se place pas dans la pierre"
