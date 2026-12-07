@@ -20,7 +20,7 @@ for f in $(echo "$CP" | tr ':' '\n' | grep -E 'neoforge|minecraft' ); do
 done | sort -u > ci-out/classes_outils.txt
 # Classes recherchées par nom (stockage des données, carburant)
 for f in $(echo "$CP" | tr ':' '\n' | grep -E 'neoforge|minecraft' ); do
-  unzip -l "$f" 2>/dev/null | grep -oE '[A-Za-z/]+/[A-Za-z$]*(DataStorage|FuelValues|SavedDataStorage)[A-Za-z$]*\.class' ;
+  unzip -l "$f" 2>/dev/null | grep -oE '[A-Za-z/]+/[A-Za-z$]*(DataStorage|FuelValues|SavedDataStorage|DensityFunction|DataCodec|MaterialRule|MaterialCondition|SurfaceRule)[A-Za-z$]*\.class' ;
 done | sort -u > ci-out/classes_donnees.txt
 # Valeurs des lances de Minecraft (paramètres de Item.Properties.spear)
 MC=$(echo "$CP" | tr ':' '\n' | grep -E 'minecraft' | head -50 | tr '\n' ':')

@@ -16,6 +16,10 @@ from pathlib import Path
 
 from PIL import Image
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dessin import BOIS, ajouter_filon, bloc_brut_texture, bloc_metal, dessin, fond_pierre  # noqa: E402
+from sprites import TOUS as SPRITES  # noqa: E402
+
 MODID = "terresoubliees"
 
 # nom      : identifiant (identique à Metal.java)
@@ -28,6 +32,8 @@ METAUX = [
         "nom": "etain", "c": "tin",
         "fr": {"metal": "étain", "de": "d'étain"}, "en": {"metal": "Tin"},
         "couleurs": ((0x55, 0x60, 0x6A), (0x8C, 0x98, 0xA2), (0xB2, 0xBC, 0xC4), (0xD6, 0xDD, 0xE2)),
+        # Le minerai d'étain (cassitérite) est brun sombre à reflets ambrés : on le distingue de l'argent au premier coup d'œil.
+        "couleurs_minerai": ((0x2E, 0x1E, 0x16), (0x5E, 0x3C, 0x26), (0x8E, 0x60, 0x3A), (0xD0, 0xA0, 0x5E)),
         "minerai": {"outil": "stone", "taille": 9, "nombre": 12, "min": -16, "max": 112, "xp": 0.7},
     },
     {
@@ -80,188 +86,6 @@ def ecrire_png(chemin: Path, image: Image.Image) -> None:
 
 def gris(v: int, dv: int = 0):
     return (v, v + dv, v + 2 * dv, 255)
-
-
-# ---------------------------------------------------------------------------------------------- textures
-
-def fond_pierre(graine: int, profond: bool) -> Image.Image:
-    """Pierre (ou ardoise des abîmes) dessinée par bruit, avec quelques fissures sombres."""
-    r = random.Random(graine)
-    img = Image.new("RGBA", (16, 16))
-    teintes = [0x3A, 0x42, 0x49, 0x50, 0x57] if profond else [0x70, 0x79, 0x81, 0x89, 0x92]
-    poids = [1, 3, 4, 3, 1]
-    for y in range(16):
-        # L'ardoise des abîmes est striée horizontalement.
-        decalage = (r.choice([-1, 0, 0, 1]) * 4) if profond and y % 3 == 0 else 0
-        for x in range(16):
-            v = r.choices(teintes, poids)[0] + decalage
-            img.putpixel((x, y), gris(max(0, v), 1 if profond else 0))
-    for _ in range(3):
-        x, y = r.randrange(16), r.randrange(16)
-        for _ in range(r.randint(2, 4)):
-            v = teintes[0] - 8
-            img.putpixel((x % 16, y % 16), gris(max(0, v)))
-            x += r.choice([0, 1])
-            y += r.choice([0, 1])
-    return img
-
-
-def ajouter_filon(img: Image.Image, couleurs, graine: int) -> Image.Image:
-    """Dépose des amas de métal avec une ombre en bas à droite pour donner du relief."""
-    ombre, base, clair, reflet = [c + (255,) for c in couleurs]
-    r = random.Random(graine)
-    amas = [(2, 2), (10, 1), (6, 7), (12, 10), (2, 11)]
-    for cx, cy in amas:
-        cx += r.randint(-1, 1)
-        cy += r.randint(-1, 1)
-        forme = r.choice([
-            [(0, 0), (1, 0), (0, 1), (1, 1), (2, 1), (1, 2)],
-            [(1, 0), (2, 0), (0, 1), (1, 1), (2, 1), (1, 2)],
-            [(0, 0), (1, 0), (2, 0), (1, 1), (2, 1)],
-            [(1, 0), (0, 1), (1, 1), (2, 1), (2, 2)],
-        ])
-        for dx, dy in forme:
-            x, y = (cx + dx) % 16, (cy + dy) % 16
-            img.putpixel((x, y), r.choice([base, base, clair]))
-            ox, oy = (x + 1) % 16, (y + 1) % 16
-            if (ox - cx, oy - cy) not in forme:
-                img.putpixel((ox, oy), ombre)
-        img.putpixel((cx % 16, cy % 16), reflet)
-    return img
-
-
-def bloc_metal(couleurs, graine: int) -> Image.Image:
-    """Bloc de métal : quatre plaques rivetées avec bordure."""
-    ombre, base, clair, reflet = [c + (255,) for c in couleurs]
-    r = random.Random(graine)
-    img = Image.new("RGBA", (16, 16), base)
-    for y in range(16):
-        for x in range(16):
-            bord_ext = x in (0, 15) or y in (0, 15)
-            joint = x in (7, 8) or y in (7, 8)
-            if bord_ext or x == 8 or y == 8:
-                img.putpixel((x, y), ombre)
-            elif x == 7 or y == 7:
-                img.putpixel((x, y), clair)
-            elif x in (1, 9) or y in (1, 9):
-                img.putpixel((x, y), clair if not joint else base)
-            elif r.random() < 0.12:
-                img.putpixel((x, y), clair)
-    for x, y in [(2, 2), (13, 2), (2, 13), (13, 13), (5, 5), (10, 10)]:
-        img.putpixel((x, y), reflet)
-    return img
-
-
-def bloc_brut_texture(couleurs, graine: int) -> Image.Image:
-    """Bloc de métal brut : masse irrégulière de pépites."""
-    ombre, base, clair, reflet = [c + (255,) for c in couleurs]
-    r = random.Random(graine)
-    img = Image.new("RGBA", (16, 16))
-    for y in range(16):
-        for x in range(16):
-            img.putpixel((x, y), r.choices([ombre, base, clair], [3, 5, 2])[0])
-    for _ in range(10):
-        x, y = r.randrange(15), r.randrange(15)
-        img.putpixel((x, y), reflet)
-        img.putpixel((x + 1, y + 1), ombre)
-    return img
-
-
-# Formes 16x16 des objets : « . » transparent, o ombre, b base, c clair, r reflet, n contour sombre
-FORME_LINGOT = [
-    "................",
-    "................",
-    "................",
-    "................",
-    "................",
-    "......nnnnnnn...",
-    ".....nrrcccccn..",
-    "....nccbbbbbcbn.",
-    "...nccbbbbbcbon.",
-    "..nnnnnnnnnbbon.",
-    "..nrcccccccnbon.",
-    "..ncbbbbbbbnon..",
-    "..nbbbbbbbbnn...",
-    "..noooooooon....",
-    "...nnnnnnnn.....",
-    "................",
-]
-
-FORME_BRUT = [
-    "................",
-    "................",
-    "................",
-    "......nnnn......",
-    ".....nrccbn.....",
-    "...nnccbbbonn...",
-    "..ncrcbbbbbcon..",
-    "..ncbbbbobbbbon.",
-    ".ncbbbboobbbbon.",
-    ".ncbbobbbbbcbon.",
-    ".nbbbbbbbbbbon..",
-    "..nbobbbbbbon...",
-    "..nnoooboonn....",
-    "....nnnnnn......",
-    "................",
-    "................",
-]
-
-
-def objet(forme, couleurs) -> Image.Image:
-    ombre, base, clair, reflet = [c + (255,) for c in couleurs]
-    contour = (max(0, couleurs[0][0] - 45), max(0, couleurs[0][1] - 45), max(0, couleurs[0][2] - 40), 255)
-    table = {"o": ombre, "b": base, "c": clair, "r": reflet, "n": contour}
-    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    for y, ligne in enumerate(forme):
-        for x, ch in enumerate(ligne):
-            if ch in table:
-                img.putpixel((x, y), table[ch])
-    return img
-
-
-
-# Têtes d'outils : pour chaque ligne y, les colonnes x occupées. Le manche part en diagonale du coin bas-gauche.
-TETES = {
-    "pioche": {1: range(3, 8), 2: range(6, 11), 3: range(9, 12), 4: range(10, 13), 5: range(11, 13),
-               6: range(12, 14), 7: range(12, 14), 8: range(13, 14)},
-    "hache": {0: range(8, 11), 1: range(7, 12), 2: range(6, 12), 3: range(6, 12), 4: range(7, 11), 5: range(8, 10)},
-    "pelle": {1: range(11, 13), 2: range(10, 14), 3: range(9, 14), 4: range(9, 13), 5: range(10, 12)},
-    "houe": {1: range(7, 14), 2: [6, 7, 8, 12, 13], 3: [6, 7]},
-}
-FIN_MANCHE = {"pioche": 10, "hache": 13, "pelle": 9, "houe": 12}
-BOIS = ((0x3B, 0x27, 0x14, 255), (0x6B, 0x47, 0x24, 255), (0x92, 0x66, 0x38, 255))
-
-
-def outil(type_, couleurs) -> Image.Image:
-    """Dessine un outil : manche en bois en diagonale, tête de métal ombrée, contour sombre automatique."""
-    ombre, base, clair, reflet = [c + (255,) for c in couleurs]
-    contour_metal = (max(0, couleurs[0][0] - 45), max(0, couleurs[0][1] - 45), max(0, couleurs[0][2] - 40), 255)
-    tete = {(x, y) for y, xs in TETES[type_].items() for x in xs}
-    manche = {(x, 15 - x) for x in range(1, FIN_MANCHE[type_] + 1)} - tete
-    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    for (x, y) in manche:
-        img.putpixel((x, y), BOIS[2] if x % 3 == 0 else BOIS[1])
-    for (x, y) in tete:
-        if (x, y - 1) not in tete or (x - 1, y) not in tete:
-            c = clair
-        elif (x, y + 1) not in tete or (x + 1, y) not in tete:
-            c = ombre
-        else:
-            c = base
-        img.putpixel((x, y), c)
-    x0, y0 = min(tete, key=lambda q: (q[1], q[0]))
-    img.putpixel((x0 + 1, y0) if (x0 + 1, y0) in tete else (x0, y0), reflet)
-    plein = tete | manche
-    for y in range(16):
-        for x in range(16):
-            if (x, y) in plein:
-                continue
-            voisins = {(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)}
-            if voisins & tete:
-                img.putpixel((x, y), contour_metal)
-            elif voisins & manche:
-                img.putpixel((x, y), BOIS[0])
-    return img
 
 
 # ---------------------------------------------------------------------------------------------- ateliers
@@ -363,122 +187,6 @@ ARMURES = {
 }
 
 
-def diag(x0, x1, c):
-    """Pixels de la diagonale x + y = c, de x0 à x1 inclus."""
-    return {(x, c - x) for x in range(x0, x1 + 1) if 0 <= c - x < 16}
-
-
-def arme(type_, couleurs) -> Image.Image:
-    """Dessine une arme en diagonale : lame ou tête en métal, garde, poignée en bois, contour automatique."""
-    ombre, base, clair, reflet = [c + (255,) for c in couleurs]
-    contour_metal = (max(0, couleurs[0][0] - 45), max(0, couleurs[0][1] - 45), max(0, couleurs[0][2] - 40), 255)
-    garde_c = (0x5A, 0x48, 0x2E, 255)
-    lame_claire, lame_sombre, garde, manche, pointe = set(), set(), set(), set(), set()
-    if type_ in ("epee_courte", "epee_longue"):
-        fin = 10 if type_ == "epee_courte" else 13
-        lame_claire = diag(5, fin, 15)
-        lame_sombre = diag(6, fin, 16)
-        pointe = {(fin + 1, 14 - fin)}
-        garde = {(2, 10), (3, 11), (4, 12), (5, 13), (3, 10), (4, 11), (5, 12)} - lame_claire
-        manche = diag(1, 3, 15) - garde
-    elif type_ == "masse":
-        manche = diag(1, 8, 15)
-        tete = {(x, y) for x in range(8, 15) for y in range(1, 8) if (x - 11) ** 2 + (y - 4) ** 2 <= 7}
-        lame_claire = {(x, y) for (x, y) in tete if x + y <= 15}
-        lame_sombre = tete - lame_claire
-        pointe = {(11, 0), (15, 4), (14, 1)}
-    else:  # lance
-        manche = diag(0, 10, 15)
-        lame_claire = diag(11, 13, 15) | {(10, 3), (11, 3)}
-        lame_sombre = diag(11, 13, 16) | {(12, 5), (12, 4)}
-        pointe = {(14, 1), (15, 0)}
-        garde = {(9, 5), (10, 6)}
-    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    for p in manche:
-        img.putpixel(p, BOIS[2] if p[0] % 3 == 0 else BOIS[1])
-    for p in garde:
-        img.putpixel(p, garde_c)
-    for p in lame_sombre:
-        img.putpixel(p, ombre if type_ != "masse" else base)
-    for p in lame_claire:
-        img.putpixel(p, clair)
-    for p in pointe:
-        img.putpixel(p, reflet)
-    plein = manche | garde | lame_sombre | lame_claire | pointe
-    metal = lame_sombre | lame_claire | pointe
-    for y in range(16):
-        for x in range(16):
-            if (x, y) in plein:
-                continue
-            voisins = {(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)}
-            if voisins & metal:
-                img.putpixel((x, y), contour_metal)
-            elif voisins & (manche | garde):
-                img.putpixel((x, y), BOIS[0])
-    return img
-
-
-FORMES_ARMURES = {
-    "casque": [
-        "", "", "",
-        "....nnnnnnnn....",
-        "...nrcccccbbn...",
-        "..ncbbbbbbbbon..",
-        "..ncbbbbbbbbon..",
-        "..nbbnnnnnnbon..",
-        "..nbn......nbn..",
-        "..nbn......nbn..",
-        "..non......non..",
-        "...n........n...",
-    ],
-    "plastron": [
-        "",
-        "..nnnn....nnnn..",
-        ".nrccbn..nbccbn.",
-        ".ncbbbnnnnbbbbn.",
-        ".nbbbbccccbbbon.",
-        ".nnbbbbbbbbbbnn.",
-        "..nbbbbbbbbbbn..",
-        "..nbbbbccbbbon..",
-        "..nbbbbbbbbbon..",
-        "..nbbbbbbbbbon..",
-        "..nbbbbbbbbbon..",
-        "..noooooooooon..",
-        "...nnnnnnnnnn...",
-    ],
-    "jambieres": [
-        "",
-        "...nnnnnnnnnn...",
-        "...nrccccccbn...",
-        "...nbbbbbbbbn...",
-        "...nbbbnnbbbn...",
-        "...nbbn..nbbn...",
-        "...nbbn..nbbn...",
-        "...nbbn..nbbn...",
-        "...nbbn..nbbn...",
-        "...nbbn..nbbn...",
-        "...nbon..nbon...",
-        "...nnnn..nnnn...",
-    ],
-    "bottes": [
-        "", "", "", "", "",
-        "..nnnn....nnnn..",
-        "..nrcn....ncbn..",
-        "..nbbn....nbbn..",
-        "..nbbn....nbbn..",
-        ".nbbbn....nbbbn.",
-        ".nbbbon..nobbbn.",
-        ".nnnnnn..nnnnnn.",
-    ],
-}
-
-
-def icone_armure(type_, couleurs) -> Image.Image:
-    forme = [(ligne + "." * 16)[:16] for ligne in FORMES_ARMURES[type_]]
-    forme += ["." * 16] * (16 - len(forme))
-    return objet(forme, couleurs)
-
-
 def _face(img, x, y, w, h, couleurs, lignes=None, trous=()):
     """Remplit une face de la texture d'armure : plaque avec bord sombre, liseré clair en haut, rivets."""
     ombre, base, clair, reflet = [c + (255,) for c in couleurs]
@@ -535,7 +243,7 @@ def generer_equipement(assets, data, rec, q, couleurs_par_metal, noms_metaux, la
         lingot = q(f"lingot_{n}")
         for type_, (tag_mc, motif, fr, en) in ARMES.items():
             o = f"{type_}_{n}"
-            ecrire_png(assets / "textures/item" / f"{o}.png", arme(type_, coul))
+            ecrire_png(assets / "textures/item" / f"{o}.png", dessin(SPRITES[type_], coul))
             ecrire_json(assets / "models/item" / f"{o}.json",
                         {"parent": "minecraft:item/handheld", "textures": {"layer0": q(f"item/{o}")}})
             ecrire_json(assets / "items" / f"{o}.json", {"model": {"type": "minecraft:model", "model": q(f"item/{o}")}})
@@ -549,7 +257,7 @@ def generer_equipement(assets, data, rec, q, couleurs_par_metal, noms_metaux, la
             lang_en[f"item.{MODID}.{o}"] = en.format(M=nom_en)
         for type_, (tag_mc, motif, fr, en) in ARMURES.items():
             o = f"{type_}_{n}"
-            ecrire_png(assets / "textures/item" / f"{o}.png", icone_armure(type_, coul))
+            ecrire_png(assets / "textures/item" / f"{o}.png", dessin(SPRITES[type_], coul))
             ecrire_json(assets / "models/item" / f"{o}.json",
                         {"parent": "minecraft:item/generated", "textures": {"layer0": q(f"item/{o}")}})
             ecrire_json(assets / "items" / f"{o}.json", {"model": {"type": "minecraft:model", "model": q(f"item/{o}")}})
@@ -853,7 +561,7 @@ def generer(racine: Path) -> None:
         lingot, bloc = f"lingot_{n}", f"bloc_{n}"
 
         # Lingot et bloc de stockage (tous les métaux)
-        ecrire_png(tex / "item" / f"{lingot}.png", objet(FORME_LINGOT, coul))
+        ecrire_png(tex / "item" / f"{lingot}.png", dessin(SPRITES["lingot"], coul))
         ecrire_png(tex / "block" / f"{bloc}.png", bloc_metal(coul, g + 3))
         objet_plat(lingot)
         bloc_cube(bloc)
@@ -879,10 +587,11 @@ def generer(racine: Path) -> None:
 
         # Métal naturel : minerais, brut, bloc brut, fonte, génération
         minerai, profond, brut, bloc_brut = f"minerai_{n}", f"minerai_{n}_profond", f"{n}_brut", f"bloc_{n}_brut"
-        ecrire_png(tex / "block" / f"{minerai}.png", ajouter_filon(fond_pierre(g, False), coul, g + 1))
-        ecrire_png(tex / "block" / f"{profond}.png", ajouter_filon(fond_pierre(g + 2, True), coul, g + 1))
-        ecrire_png(tex / "block" / f"{bloc_brut}.png", bloc_brut_texture(coul, g + 4))
-        ecrire_png(tex / "item" / f"{brut}.png", objet(FORME_BRUT, coul))
+        coul_min = m.get("couleurs_minerai", coul)
+        ecrire_png(tex / "block" / f"{minerai}.png", ajouter_filon(fond_pierre(g, False), coul_min, g + 1))
+        ecrire_png(tex / "block" / f"{profond}.png", ajouter_filon(fond_pierre(g + 2, True), coul_min, g + 1))
+        ecrire_png(tex / "block" / f"{bloc_brut}.png", bloc_brut_texture(coul_min, g + 4))
+        ecrire_png(tex / "item" / f"{brut}.png", dessin(SPRITES["brut"], coul_min))
         for b in (minerai, profond, bloc_brut):
             bloc_cube(b)
             pioche.append(b)
@@ -953,7 +662,7 @@ def generer(racine: Path) -> None:
         tags_mod_objet.setdefault(f"materiaux_outils_{n}", []).append(q(f"lingot_{n}"))
         for type_, (tag_mc, motif, nom_fr, nom_en) in OUTILS.items():
             o = f"{type_}_{n}"
-            ecrire_png(assets / "textures/item" / f"{o}.png", outil(type_, coul))
+            ecrire_png(assets / "textures/item" / f"{o}.png", dessin(SPRITES[type_], coul))
             objet_plat(o, "minecraft:item/handheld")
             ecrire_json(rec / f"{o}.json", {
                 "type": "minecraft:crafting_shaped", "category": "equipment", "pattern": motif,
