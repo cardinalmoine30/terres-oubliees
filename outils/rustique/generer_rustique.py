@@ -17,6 +17,7 @@ from PIL import Image
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI))
 sys.path.insert(0, str(ICI.parent / "hd"))
+sys.path.insert(0, str(ICI.parent / "armures"))
 
 import mod_blocs  # noqa: E402
 import pack_vanilla  # noqa: E402
@@ -85,39 +86,60 @@ def pack_minecraft(racine: Path):
 
 
 def objets_et_entites(racine: Path):
-    """Objets, armures portées et habitant (module objets réaliste si présent, sinon pixel art HD)."""
-    tex = racine / "src/main/resources/assets/terresoubliees/textures"
-    try:
-        import objets_reels as O  # noqa: E402
-        cat = O.catalogue()
-        portes = O
-    except ImportError:
-        import objets as O  # noqa: E402
-        import portes  # noqa: E402
-        cat = O.catalogue()
+    """Objets (style réaliste), armures en volume (modèles GeckoLib), armures portées et habitant."""
+    import objets_reels as O
+    import icones
+    import donnees
+    import modeles
+    assets = racine / "src/main/resources/assets/terresoubliees"
+    tex = assets / "textures"
+    cat = dict(O.catalogue())
+    cat.update(icones.catalogue())
+    for nom, (fn, *args) in cat.items():
+        r = fn(*args)
+        sauver(r if isinstance(r, Image.Image) else vers_image(r), tex / "item" / f"{nom}.png")
     manquants = []
-    for f in sorted((tex / "item").glob("*.png")):
-        if f.stem in cat:
-            fn, *args = cat[f.stem]
-            r = fn(*args)
-            sauver(r if isinstance(r, Image.Image) else vers_image(r), f)
-        else:
-            manquants.append(f.stem)
+    for m in (assets / "models/item").glob("*.json"):
+        for v in json.loads(m.read_text()).get("textures", {}).values():
+            if v.startswith("terresoubliees:item/") and not (tex / f"{v.split(':', 1)[1]}.png").exists():
+                manquants.append(v)
     if manquants:
-        sys.exit("Objets sans texture : " + ", ".join(manquants))
-    portes.habitant().save(tex / "entity/habitant.png")
+        sys.exit("Objets sans texture : " + ", ".join(sorted(manquants)))
+    # armures en volume : un modèle et une texture par set
+    for ident, s in donnees.SETS.items():
+        g, im, _ = modeles.construire(ident, s)
+        chemin = assets / "geckolib/models/item/armure" / f"{ident}.geo.json"
+        chemin.parent.mkdir(parents=True, exist_ok=True)
+        chemin.write_text(json.dumps(g, indent=1) + "\n", encoding="utf-8")
+        sauver(im, tex / "item/armure" / f"{ident}.png")
+    O.habitant().save(tex / "entity/habitant.png")
     for m in ("bronze", "acier"):
-        corps, jambes = portes.armure(m)
+        corps, jambes = O.armure(m)
         corps.save(tex / "entity/equipment/humanoid" / f"{m}.png")
         jambes.save(tex / "entity/equipment/humanoid_leggings" / f"{m}.png")
     return len(cat)
+
+
+def armures_minecraft(racine: Path):
+    """Armures de Minecraft repeintes dans le pack (icônes et textures portées)."""
+    import icones
+    pack = racine / "src/main/resources/resourcepacks/rustique/assets/minecraft/textures"
+    noms = set((ICI / "noms_vanilla_objets.txt").read_text().split())
+    n = 0
+    for rel, im in icones.pack_vanilla().items():
+        if rel.startswith("item/") and rel[5:-4] not in noms:
+            sys.exit(f"Objet absent de Minecraft 26.3 : {rel}")
+        sauver(im, pack / rel)
+        n += 1
+    return n
 
 
 def main(racine: Path):
     a = blocs_du_mod(racine)
     b = pack_minecraft(racine)
     c = objets_et_entites(racine)
-    print(f"{a} textures de blocs du mod, {b} textures du pack Minecraft, {c} objets")
+    d = armures_minecraft(racine)
+    print(f"{a} textures de blocs du mod, {b} + {d} textures du pack Minecraft, {c} objets, 17 armures en volume")
 
 
 if __name__ == "__main__":

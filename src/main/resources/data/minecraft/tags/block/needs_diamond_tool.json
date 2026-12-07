@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "terresoubliees:bloc_adamantite",
+    "terresoubliees:bloc_adamantite_brut",
+    "terresoubliees:minerai_adamantite",
+    "terresoubliees:minerai_adamantite_profond"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MEM",
+    "M M",
+    "M M"
+  ],
+  "key": {
+    "M": "terresoubliees:lingot_adamantite",
+    "E": "minecraft:echo_shard"
+  },
+  "result": {
+    "id": "terresoubliees:jambieres_ancienne",
+    "count": 1
+  }
+}

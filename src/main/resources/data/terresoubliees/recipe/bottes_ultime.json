@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "E E",
+    "M M"
+  ],
+  "key": {
+    "M": "terresoubliees:lingot_adamantite",
+    "E": "minecraft:nether_star"
+  },
+  "result": {
+    "id": "terresoubliees:bottes_ultime",
+    "count": 1
+  }
+}

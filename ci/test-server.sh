@@ -105,6 +105,9 @@ echo "Marches du Givre trouvées à z=$ZG, Terres Calcinées à z=$ZC"
 grep -q 'Filon naturel OK' "$SORTIE/console.log" || echec "aucun minerai d'étain généré naturellement"
 grep -q 'Filon argent OK' "$SORTIE/console.log" || echec "aucun minerai d'argent généré naturellement"
 grep -q 'Filon place OK' "$SORTIE/console.log" || echec "le filon d'étain ne se place pas dans la pierre"
+for t in 'Armure glaciaire OK' 'Armures sets OK' 'Mithril adamantite OK'; do
+  grep -q "$t" "$SORTIE/console.log" || echec "test des armures en volume raté : $t"
+done
 for t in 'Construction OK' 'Dalle double OK' 'Butin escalier OK'; do
   grep -q "$t" "$SORTIE/console.log" || echec "test des blocs de construction raté : $t"
 done

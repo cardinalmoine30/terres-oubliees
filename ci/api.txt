@@ -60,3 +60,5 @@ net.minecraft.world.effect.MobEffects
 net.minecraft.world.effect.MobEffectInstance
 net.neoforged.neoforge.event.tick.PlayerTickEvent$Post
 net.minecraft.world.entity.EquipmentSlot
+com.geckolib.animatable.GeoAnimatable
+com.geckolib.animatable.SingletonGeoAnimatable

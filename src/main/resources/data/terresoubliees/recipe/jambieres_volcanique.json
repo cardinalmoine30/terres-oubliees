@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MMM",
+    "M M",
+    "M M"
+  ],
+  "key": {
+    "M": "terresoubliees:lingot_fer_volcanique"
+  },
+  "result": {
+    "id": "terresoubliees:jambieres_volcanique",
+    "count": 1
+  }
+}

@@ -2,6 +2,7 @@ package fr.terresoubliees.ui;
 
 import fr.terresoubliees.blocks.ModBlocs;
 import fr.terresoubliees.core.TerresOubliees;
+import fr.terresoubliees.items.Armures;
 import fr.terresoubliees.items.Equipement;
 import fr.terresoubliees.items.ModObjets;
 import fr.terresoubliees.items.Outils;
@@ -38,6 +39,7 @@ public final class OngletsCreatifs {
                 .displayItems((parametres, sortie) -> {
                     Equipement.armes().forEach(o -> sortie.accept(o.get()));
                     Equipement.armures().forEach(o -> sortie.accept(o.get()));
+                    Armures.toutes().forEach(o -> sortie.accept(o.get()));
                 })
                 .build());
     }

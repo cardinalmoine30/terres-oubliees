@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "terresoubliees:bloc_adamantite_brut"
+  ],
+  "result": {
+    "id": "terresoubliees:adamantite_brut",
+    "count": 9
+  }
+}

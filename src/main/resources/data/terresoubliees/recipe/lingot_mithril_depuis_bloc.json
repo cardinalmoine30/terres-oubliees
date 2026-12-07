@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "terresoubliees:bloc_mithril"
+  ],
+  "result": {
+    "id": "terresoubliees:lingot_mithril",
+    "count": 9
+  }
+}

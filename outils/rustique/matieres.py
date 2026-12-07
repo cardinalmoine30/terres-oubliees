@@ -776,6 +776,8 @@ STYLES_MINERAI = {
     "givre": (["#bfe6f7", "#9fd6f0", "#e3f5fc", "#7cc3e6"], 1.0, 0.6, 30, None),
     "ether": (["#a77be8", "#8a5bd6", "#c9a6f5", "#6b3fb8"], 1.0, 0.6, 30, None),
     "soufre": (["#e8d43a", "#d4be2a", "#f2e46a", "#b8a020"], 0.35, 0.45, 60, "#9c8a2a"),
+    "mithril": (["#c2d0e2", "#a6b8d0", "#e2ecf6", "#8498b4"], 1.0, 0.35, 40, "#9ab0cc"),
+    "adamantite": (["#8e2a2a", "#6a1c1c", "#b4463a", "#4a1212"], 0.75, 0.4, 35, "#5a1a1a"),
 }
 
 

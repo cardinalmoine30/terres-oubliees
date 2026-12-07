@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MEM",
+    "M M",
+    "M M"
+  ],
+  "key": {
+    "M": "terresoubliees:lingot_bronze",
+    "E": "#minecraft:leaves"
+  },
+  "result": {
+    "id": "terresoubliees:jambieres_forestiere",
+    "count": 1
+  }
+}

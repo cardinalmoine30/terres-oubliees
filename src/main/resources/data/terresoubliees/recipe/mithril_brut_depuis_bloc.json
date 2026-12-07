@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "terresoubliees:bloc_mithril_brut"
+  ],
+  "result": {
+    "id": "terresoubliees:mithril_brut",
+    "count": 9
+  }
+}

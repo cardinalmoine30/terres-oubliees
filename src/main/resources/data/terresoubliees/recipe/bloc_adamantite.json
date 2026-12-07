@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "terresoubliees:lingot_adamantite"
+  },
+  "result": {
+    "id": "terresoubliees:bloc_adamantite",
+    "count": 1
+  }
+}

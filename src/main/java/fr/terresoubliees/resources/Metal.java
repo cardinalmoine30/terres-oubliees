@@ -36,8 +36,14 @@ public record Metal(String nom, Rarete rarete, float durete, boolean naturel) {
     /** Fer volcanique des Terres Calcinées : forgé par la lave, très rare. */
     public static final Metal FER_VOLCANIQUE = new Metal("fer_volcanique", Rarete.TRES_RARE, 4.5F, true);
 
+    /** Mithril des sommets : léger et brillant, base des armures runiques et sacrées. */
+    public static final Metal MITHRIL = new Metal("mithril", Rarete.TRES_RARE, 4.5F, true);
+    /** Adamantite des grandes profondeurs : le métal le plus dur d'Eldoria. */
+    public static final Metal ADAMANTITE = new Metal("adamantite", Rarete.LEGENDAIRE, 5.5F, true);
+
     /** Tous les métaux déclarés, dans l'ordre d'affichage. Ajouter les nouveaux métaux ici. */
-    public static final Metal[] TOUS = {ETAIN, ARGENT, BRONZE, ACIER, FER_GELE, NOCTURNITE, FER_VOLCANIQUE};
+    public static final Metal[] TOUS = {ETAIN, ARGENT, BRONZE, ACIER, FER_GELE, NOCTURNITE, FER_VOLCANIQUE, MITHRIL,
+            ADAMANTITE};
 
     public String minerai() {
         return "minerai_" + nom;

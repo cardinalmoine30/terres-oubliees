@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "terresoubliees:adamantite_brut"
+  },
+  "result": {
+    "id": "terresoubliees:bloc_adamantite_brut",
+    "count": 1
+  }
+}

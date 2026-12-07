@@ -2,6 +2,23 @@
   "replace": false,
   "values": [
     "terresoubliees:jambieres_acier",
-    "terresoubliees:jambieres_bronze"
+    "terresoubliees:jambieres_adamantite",
+    "terresoubliees:jambieres_ancienne",
+    "terresoubliees:jambieres_bronze",
+    "terresoubliees:jambieres_corrompue",
+    "terresoubliees:jambieres_cotiere",
+    "terresoubliees:jambieres_desertique",
+    "terresoubliees:jambieres_explorateur",
+    "terresoubliees:jambieres_forestiere",
+    "terresoubliees:jambieres_garde_royale",
+    "terresoubliees:jambieres_glaciaire",
+    "terresoubliees:jambieres_marecageuse",
+    "terresoubliees:jambieres_mithril",
+    "terresoubliees:jambieres_runique",
+    "terresoubliees:jambieres_sacree",
+    "terresoubliees:jambieres_sorcier",
+    "terresoubliees:jambieres_tempete",
+    "terresoubliees:jambieres_ultime",
+    "terresoubliees:jambieres_volcanique"
   ]
 }

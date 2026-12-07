@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "M M",
+    "MEM",
+    "MMM"
+  ],
+  "key": {
+    "M": "terresoubliees:lingot_acier",
+    "E": "minecraft:breeze_rod"
+  },
+  "result": {
+    "id": "terresoubliees:plastron_tempete",
+    "count": 1
+  }
+}

@@ -31,7 +31,7 @@ BIOMES_ELDORIA = {
     "hautes_terres": {"base": "plains", "nom": ("Hautes Terres", "Highlands"),
                       "climat": [{"temperature": [-0.55, 0.25], "humidity": [-1.0, -0.15]},
                                  {"temperature": [0.25, 0.55], "humidity": [-1.0, 1.0]}],
-                      "ciel": "#7fa8ee", "eau": "#3f76e4", "minerais": ["minerai_etain", "minerai_argent"]},
+                      "ciel": "#7fa8ee", "eau": "#3f76e4", "minerais": ["minerai_etain", "minerai_argent", "minerai_mithril"]},
     "sylve_des_anciens": {"base": "dark_forest", "nom": ("Sylve des Anciens", "Ancient Sylvan Forest"),
                           "climat": [{"temperature": [-0.55, 0.25], "humidity": [-0.15, 1.0]}],
                           "ciel": "#6f9ad8", "eau": "#2f5f6a", "minerais": ["minerai_etain", "minerai_argent"]},
@@ -47,7 +47,7 @@ BIOME_SOUTERRAIN = {"profondeurs_luminescentes": {
     "base": "lush_caves", "nom": ("Profondeurs Luminescentes", "Luminous Depths"),
     "climat": [{"temperature": [-1.0, -0.3], "humidity": [-1.0, 1.0], "depth": [0.2, 0.9]}],
     "ciel": "#7fa8ee", "eau": "#6a3fd6",
-    "minerais": ["minerai_argent", "minerai_ether", "minerai_nocturnite"]}}
+    "minerais": ["minerai_adamantite", "minerai_argent", "minerai_ether", "minerai_nocturnite"]}}
 
 
 def lire(p: Path):

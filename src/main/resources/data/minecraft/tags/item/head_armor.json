@@ -2,6 +2,23 @@
   "replace": false,
   "values": [
     "terresoubliees:casque_acier",
-    "terresoubliees:casque_bronze"
+    "terresoubliees:casque_adamantite",
+    "terresoubliees:casque_ancienne",
+    "terresoubliees:casque_bronze",
+    "terresoubliees:casque_corrompue",
+    "terresoubliees:casque_cotiere",
+    "terresoubliees:casque_desertique",
+    "terresoubliees:casque_explorateur",
+    "terresoubliees:casque_forestiere",
+    "terresoubliees:casque_garde_royale",
+    "terresoubliees:casque_glaciaire",
+    "terresoubliees:casque_marecageuse",
+    "terresoubliees:casque_mithril",
+    "terresoubliees:casque_runique",
+    "terresoubliees:casque_sacree",
+    "terresoubliees:casque_sorcier",
+    "terresoubliees:casque_tempete",
+    "terresoubliees:casque_ultime",
+    "terresoubliees:casque_volcanique"
   ]
 }

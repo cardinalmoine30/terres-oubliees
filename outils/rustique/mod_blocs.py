@@ -17,6 +17,8 @@ METAUX = {
     "fer_gele": ("#b5cbdc", "#7d97ad", "#e3eef6", "#f4f9fc", 0.35, 0.8),
     "nocturnite": ("#3d3356", "#221c33", "#6b5a96", "#8a6ad6", 0.25, 0.85),
     "fer_volcanique": ("#4e2e26", "#2a1713", "#7a463a", "#e0561c", 0.3, 0.5),
+    "mithril": ("#b4c2d6", "#6e7d92", "#e8f0fa", "#8ea8cc", 0.2, 0.9),
+    "adamantite": ("#7a2626", "#3e1212", "#b04838", "#241414", 0.25, 0.6),
 }
 
 
@@ -60,7 +62,7 @@ def bloc_metal(nom, graine=501):
 
 
 STYLE_BRUT = {"etain": "etain", "argent": "argent", "fer_gele": "fer_gele", "nocturnite": "nocturnite",
-              "fer_volcanique": "fer_volcanique"}
+              "fer_volcanique": "fer_volcanique", "mithril": "mithril", "adamantite": "adamantite"}
 
 
 def bloc_brut(nom, graine=511):
@@ -272,7 +274,8 @@ CONSTRUCTION = {
 
 def catalogue():
     c = {}
-    graines = {"etain": 11, "argent": 12, "fer_gele": 13, "nocturnite": 14, "fer_volcanique": 15}
+    graines = {"etain": 11, "argent": 12, "fer_gele": 13, "nocturnite": 14, "fer_volcanique": 15, "mithril": 16,
+               "adamantite": 17}
     for m, g in graines.items():
         c[f"minerai_{m}"] = (lambda m=m, g=g: minerai(m, False, 600 + g))
         c[f"minerai_{m}_profond"] = (lambda m=m, g=g: minerai(m, True, 600 + g))

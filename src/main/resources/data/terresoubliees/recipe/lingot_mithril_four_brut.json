@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "terresoubliees:mithril_brut",
+  "result": {
+    "id": "terresoubliees:lingot_mithril"
+  },
+  "experience": 2.5,
+  "cookingtime": 200
+}

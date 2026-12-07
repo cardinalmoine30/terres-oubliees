@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MMM",
+    "M M",
+    "M M"
+  ],
+  "key": {
+    "M": "terresoubliees:lingot_fer_gele"
+  },
+  "result": {
+    "id": "terresoubliees:jambieres_glaciaire",
+    "count": 1
+  }
+}

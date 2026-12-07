@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "E E",
+    "M M"
+  ],
+  "key": {
+    "M": "minecraft:leather",
+    "E": "minecraft:compass"
+  },
+  "result": {
+    "id": "terresoubliees:bottes_explorateur",
+    "count": 1
+  }
+}

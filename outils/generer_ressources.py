@@ -66,6 +66,22 @@ METAUX = [
                     "biomes": "#c:is_hot", "eldoria": True},
     },
     {
+        "nom": "mithril", "c": "mithril",
+        "fr": {"metal": "mithril", "de": "de mithril"}, "en": {"metal": "Mithril"},
+        "couleurs": ((0x6E, 0x7D, 0x92), (0xAE, 0xBD, 0xD2), (0xD2, 0xDE, 0xEC), (0xF2, 0xF6, 0xFC)),
+        # rare, dans les montagnes (en altitude) ; base des armures runiques et sacrées
+        "minerai": {"outil": "iron", "taille": 4, "nombre": 4, "min": 80, "max": 320, "xp": 2.5,
+                    "biomes": "#minecraft:is_mountain", "eldoria": True},
+    },
+    {
+        "nom": "adamantite", "c": "adamantite",
+        "fr": {"metal": "adamantite", "de": "d'adamantite"}, "en": {"metal": "Adamantite"},
+        "couleurs": ((0x3E, 0x10, 0x10), (0x7A, 0x24, 0x24), (0xA8, 0x3A, 0x34), (0xD8, 0x6A, 0x5A)),
+        # très rare, tout au fond du monde ; le métal le plus dur d'Eldoria
+        "minerai": {"outil": "diamond", "taille": 3, "nombre": 2, "min": -64, "max": -36, "xp": 3.0,
+                    "biomes": "#minecraft:is_overworld", "eldoria": True},
+    },
+    {
         "nom": "bronze", "c": "bronze",
         "fr": {"metal": "bronze", "de": "de bronze"}, "en": {"metal": "Bronze"},
         "couleurs": ((0x6B, 0x3F, 0x1E), (0xA8, 0x6A, 0x32), (0xCF, 0x93, 0x52), (0xF0, 0xC4, 0x86)),
@@ -902,6 +918,11 @@ def generer(racine: Path) -> None:
     # Armes et armures
     noms = {m["nom"]: (m["fr"]["metal"], m["en"]["metal"]) for m in METAUX}
     generer_equipement(assets, data, rec, q, couleurs_par_metal, noms, lang_fr, lang_en, tags_mc_objet)
+
+    # Armures en volume (17 sets) : voir outils/armures/
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "armures"))
+    import ressources as armures_ressources
+    armures_ressources.generer(assets, data, rec, lang_fr, lang_en, tags_mc_objet, tags_mod_objet)
 
     # Monde d'Eldoria : noms du type de monde et des biomes (les fichiers sont produits par generer_monde.py)
     biomes = {"hautes_terres": ("Hautes Terres", "Highlands"),

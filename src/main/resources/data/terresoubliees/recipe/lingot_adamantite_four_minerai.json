@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": [
+    "terresoubliees:minerai_adamantite",
+    "terresoubliees:minerai_adamantite_profond"
+  ],
+  "result": {
+    "id": "terresoubliees:lingot_adamantite"
+  },
+  "experience": 3.0,
+  "cookingtime": 200
+}

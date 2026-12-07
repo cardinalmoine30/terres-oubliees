@@ -7,6 +7,8 @@
     "terresoubliees:bloc_fer_volcanique",
     "terresoubliees:bloc_fer_volcanique_brut",
     "terresoubliees:bloc_givre",
+    "terresoubliees:bloc_mithril",
+    "terresoubliees:bloc_mithril_brut",
     "terresoubliees:bloc_nocturnite",
     "terresoubliees:bloc_nocturnite_brut",
     "terresoubliees:minerai_argent",
@@ -17,6 +19,8 @@
     "terresoubliees:minerai_fer_volcanique_profond",
     "terresoubliees:minerai_givre",
     "terresoubliees:minerai_givre_profond",
+    "terresoubliees:minerai_mithril",
+    "terresoubliees:minerai_mithril_profond",
     "terresoubliees:minerai_nocturnite",
     "terresoubliees:minerai_nocturnite_profond"
   ]

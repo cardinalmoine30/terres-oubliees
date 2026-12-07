@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "M M",
+    "MEM",
+    "MMM"
+  ],
+  "key": {
+    "M": "terresoubliees:lingot_adamantite",
+    "E": "minecraft:nether_star"
+  },
+  "result": {
+    "id": "terresoubliees:plastron_ultime",
+    "count": 1
+  }
+}

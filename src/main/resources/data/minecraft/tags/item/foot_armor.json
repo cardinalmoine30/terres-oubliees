@@ -2,6 +2,23 @@
   "replace": false,
   "values": [
     "terresoubliees:bottes_acier",
-    "terresoubliees:bottes_bronze"
+    "terresoubliees:bottes_adamantite",
+    "terresoubliees:bottes_ancienne",
+    "terresoubliees:bottes_bronze",
+    "terresoubliees:bottes_corrompue",
+    "terresoubliees:bottes_cotiere",
+    "terresoubliees:bottes_desertique",
+    "terresoubliees:bottes_explorateur",
+    "terresoubliees:bottes_forestiere",
+    "terresoubliees:bottes_garde_royale",
+    "terresoubliees:bottes_glaciaire",
+    "terresoubliees:bottes_marecageuse",
+    "terresoubliees:bottes_mithril",
+    "terresoubliees:bottes_runique",
+    "terresoubliees:bottes_sacree",
+    "terresoubliees:bottes_sorcier",
+    "terresoubliees:bottes_tempete",
+    "terresoubliees:bottes_ultime",
+    "terresoubliees:bottes_volcanique"
   ]
 }
