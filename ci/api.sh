@@ -11,6 +11,6 @@ while read -r cls; do
 done < ci/api.txt
 # Recherche de classes par nom (paquets déplacés dans 26.x)
 for f in $(echo "$CP" | tr ':' '\n' | grep -E 'neoforge|minecraft' ); do
-  unzip -l "$f" 2>/dev/null | grep -oE '[a-z/]+/(GuiLayer|VanillaGuiLayers|AvatarRenderer|PlayerSkin|ClientAsset|SmallFireball|Wolf|KeyMapping)\.class' ;
+  unzip -l "$f" 2>/dev/null | grep -oE '[a-z/]+/(AxeItem|ShovelItem|HoeItem|PickaxeItem|DiggerItem|AbstractVillager|DimensionDataStorage|MenuProvider|AbstractContainerMenu|AbstractContainerScreen|MenuType)\.class' ;
 done | sort -u > ci-out/classes_trouvees.txt
 ls -la "$OUT"

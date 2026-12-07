@@ -12,7 +12,4 @@ net.minecraft.world.level.block.EntityBlock
 net.minecraft.world.inventory.AbstractContainerMenu
 net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 net.neoforged.fml.config.ModConfig$Type
-net.minecraft.world.item.AxeItem
-net.minecraft.world.item.ShovelItem
-net.minecraft.world.item.HoeItem
 net.minecraft.world.item.ToolMaterial
