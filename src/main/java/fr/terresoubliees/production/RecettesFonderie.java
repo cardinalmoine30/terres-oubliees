@@ -19,7 +19,7 @@ public final class RecettesFonderie {
 
     /** Un ingrédient : ce qu'il accepte, en quelle quantité, et son nom pour l'interface. */
     public record Composant(Predicate<ItemStack> accepte, int quantite, Supplier<ItemStack> exemple) {
-        boolean satisfait(ItemStack pile) {
+        public boolean satisfait(ItemStack pile) {
             return !pile.isEmpty() && accepte.test(pile) && pile.getCount() >= quantite;
         }
     }
