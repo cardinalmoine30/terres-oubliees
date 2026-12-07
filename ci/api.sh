@@ -36,3 +36,13 @@ for f in $(echo "$CP" | tr ':' '\n' | grep -E 'minecraft|neoforge|client|server'
   fi
 done
 (cd ci-out/vanilla && find . -type f | wc -l > nombre.txt)
+# Champs JSON des paramètres de climat (format de la liste explicite de biomes)
+for f in $(echo "$CP" | tr ':' '\n' | grep -E 'minecraft' ); do
+  unzip -l "$f" 2>/dev/null | grep -oE 'net/minecraft/[A-Za-z/]+/(Climate|MultiNoiseBiomeSource|NoiseRouter|MultiNoiseBiomeSourceParameterList)[A-Za-z$]*\.class' ;
+done | sort -u > ci-out/classes_climat.txt
+: > ci-out/champs_climat.txt
+while read -r c; do
+  cls=$(echo "$c" | sed 's/\.class$//; s#/#.#g')
+  echo "=== $cls" >> ci-out/champs_climat.txt
+  javap -c -p -cp "$CP" "$cls" 2>/dev/null | grep -oE 'String [a-z_:/]+' | sort -u >> ci-out/champs_climat.txt
+done < ci-out/classes_climat.txt
