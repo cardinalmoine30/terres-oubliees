@@ -35,6 +35,7 @@ public final class ModObjets {
         }
         ModBlocs.tous().values().forEach(bloc -> OBJETS.registerSimpleBlockItem(bloc));
         Outils.enregistrer();
+        Equipement.enregistrer();
     }
 
     private ModObjets() {}

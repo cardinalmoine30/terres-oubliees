@@ -31,6 +31,21 @@ item replace block 5 100 5 container.4 with terresoubliees:pelle_bronze
 item replace block 5 100 5 container.5 with terresoubliees:houe_bronze
 execute if items block 5 100 5 container.2 #minecraft:pickaxes if items block 5 100 5 container.3 #minecraft:axes if items block 5 100 5 container.4 #minecraft:shovels if items block 5 100 5 container.5 #minecraft:hoes run say Outils bronze OK
 
+# Équipement : armes reconnues comme épées / lances, armure d'acier portée par un support d'armure.
+setblock 3 101 3 minecraft:chest
+item replace block 3 101 3 container.0 with terresoubliees:epee_courte_bronze
+item replace block 3 101 3 container.1 with terresoubliees:epee_longue_acier
+item replace block 3 101 3 container.2 with terresoubliees:masse_bronze
+item replace block 3 101 3 container.3 with terresoubliees:lance_acier
+item replace block 3 101 3 container.4 with terresoubliees:casque_bronze
+execute if items block 3 101 3 container.0 #minecraft:swords if items block 3 101 3 container.1 #minecraft:swords if items block 3 101 3 container.2 #minecraft:swords if items block 3 101 3 container.3 terresoubliees:lance_acier if items block 3 101 3 container.4 #minecraft:head_armor run say Armes OK
+summon minecraft:armor_stand 6.5 101 6.5 {Tags:["test_armure"]}
+item replace entity @e[tag=test_armure,limit=1] armor.head with terresoubliees:casque_acier
+item replace entity @e[tag=test_armure,limit=1] armor.chest with terresoubliees:plastron_acier
+item replace entity @e[tag=test_armure,limit=1] armor.legs with terresoubliees:jambieres_bronze
+item replace entity @e[tag=test_armure,limit=1] armor.feet with terresoubliees:bottes_bronze
+execute if items entity @e[tag=test_armure,limit=1] armor.chest terresoubliees:plastron_acier if items entity @e[tag=test_armure,limit=1] armor.feet terresoubliees:bottes_bronze run say Armure OK
+
 # Fonderie : bronze (3 cuivre + 1 étain) et acier (charbon + fer, ingrédients dans l'autre ordre).
 setblock 12 100 12 terresoubliees:fonderie
 item replace block 12 100 12 container.0 with minecraft:copper_ingot 3

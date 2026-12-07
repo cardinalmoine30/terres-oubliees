@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "###",
+    "# #"
+  ],
+  "key": {
+    "#": "terresoubliees:lingot_acier"
+  },
+  "result": {
+    "id": "terresoubliees:casque_acier",
+    "count": 1
+  }
+}

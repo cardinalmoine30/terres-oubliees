@@ -342,6 +342,230 @@ def face_fonderie(graine: int, allumee: bool) -> Image.Image:
         img.putpixel((x, 4), PIERRE[2])
     return img
 
+
+# ---------------------------------------------------------------------------------------------- équipement
+
+# Armes et armures fabriquées pour ces métaux (doit correspondre à items/Equipement.java)
+METAUX_EQUIPEMENT = ["bronze", "acier"]
+
+# type : (tag Minecraft, motif, nom FR (avec « de » ou « en »), nom EN)
+ARMES = {
+    "epee_courte": ("swords", ["#", "|"], "Épée courte en {m}", "{M} Short Sword"),
+    "epee_longue": ("swords", ["#", "#", "|"], "Épée longue en {m}", "{M} Longsword"),
+    "masse": ("swords", ["##", "##", "| "], "Masse en {m}", "{M} Mace"),
+    "lance": ("spears", ["  #", " | ", "|  "], "Lance en {m}", "{M} Spear"),
+}
+ARMURES = {
+    "casque": ("head_armor", ["###", "# #"], "Casque en {m}", "{M} Helmet"),
+    "plastron": ("chest_armor", ["# #", "###", "###"], "Plastron en {m}", "{M} Chestplate"),
+    "jambieres": ("leg_armor", ["###", "# #", "# #"], "Jambières en {m}", "{M} Leggings"),
+    "bottes": ("foot_armor", ["# #", "# #"], "Bottes en {m}", "{M} Boots"),
+}
+
+
+def diag(x0, x1, c):
+    """Pixels de la diagonale x + y = c, de x0 à x1 inclus."""
+    return {(x, c - x) for x in range(x0, x1 + 1) if 0 <= c - x < 16}
+
+
+def arme(type_, couleurs) -> Image.Image:
+    """Dessine une arme en diagonale : lame ou tête en métal, garde, poignée en bois, contour automatique."""
+    ombre, base, clair, reflet = [c + (255,) for c in couleurs]
+    contour_metal = (max(0, couleurs[0][0] - 45), max(0, couleurs[0][1] - 45), max(0, couleurs[0][2] - 40), 255)
+    garde_c = (0x5A, 0x48, 0x2E, 255)
+    lame_claire, lame_sombre, garde, manche, pointe = set(), set(), set(), set(), set()
+    if type_ in ("epee_courte", "epee_longue"):
+        fin = 10 if type_ == "epee_courte" else 13
+        lame_claire = diag(5, fin, 15)
+        lame_sombre = diag(6, fin, 16)
+        pointe = {(fin + 1, 14 - fin)}
+        garde = {(2, 10), (3, 11), (4, 12), (5, 13), (3, 10), (4, 11), (5, 12)} - lame_claire
+        manche = diag(1, 3, 15) - garde
+    elif type_ == "masse":
+        manche = diag(1, 8, 15)
+        tete = {(x, y) for x in range(8, 15) for y in range(1, 8) if (x - 11) ** 2 + (y - 4) ** 2 <= 7}
+        lame_claire = {(x, y) for (x, y) in tete if x + y <= 15}
+        lame_sombre = tete - lame_claire
+        pointe = {(11, 0), (15, 4), (14, 1)}
+    else:  # lance
+        manche = diag(0, 10, 15)
+        lame_claire = diag(11, 13, 15) | {(10, 3), (11, 3)}
+        lame_sombre = diag(11, 13, 16) | {(12, 5), (12, 4)}
+        pointe = {(14, 1), (15, 0)}
+        garde = {(9, 5), (10, 6)}
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    for p in manche:
+        img.putpixel(p, BOIS[2] if p[0] % 3 == 0 else BOIS[1])
+    for p in garde:
+        img.putpixel(p, garde_c)
+    for p in lame_sombre:
+        img.putpixel(p, ombre if type_ != "masse" else base)
+    for p in lame_claire:
+        img.putpixel(p, clair)
+    for p in pointe:
+        img.putpixel(p, reflet)
+    plein = manche | garde | lame_sombre | lame_claire | pointe
+    metal = lame_sombre | lame_claire | pointe
+    for y in range(16):
+        for x in range(16):
+            if (x, y) in plein:
+                continue
+            voisins = {(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)}
+            if voisins & metal:
+                img.putpixel((x, y), contour_metal)
+            elif voisins & (manche | garde):
+                img.putpixel((x, y), BOIS[0])
+    return img
+
+
+FORMES_ARMURES = {
+    "casque": [
+        "", "", "",
+        "....nnnnnnnn....",
+        "...nrcccccbbn...",
+        "..ncbbbbbbbbon..",
+        "..ncbbbbbbbbon..",
+        "..nbbnnnnnnbon..",
+        "..nbn......nbn..",
+        "..nbn......nbn..",
+        "..non......non..",
+        "...n........n...",
+    ],
+    "plastron": [
+        "",
+        "..nnnn....nnnn..",
+        ".nrccbn..nbccbn.",
+        ".ncbbbnnnnbbbbn.",
+        ".nbbbbccccbbbon.",
+        ".nnbbbbbbbbbbnn.",
+        "..nbbbbbbbbbbn..",
+        "..nbbbbccbbbon..",
+        "..nbbbbbbbbbon..",
+        "..nbbbbbbbbbon..",
+        "..nbbbbbbbbbon..",
+        "..noooooooooon..",
+        "...nnnnnnnnnn...",
+    ],
+    "jambieres": [
+        "",
+        "...nnnnnnnnnn...",
+        "...nrccccccbn...",
+        "...nbbbbbbbbn...",
+        "...nbbbnnbbbn...",
+        "...nbbn..nbbn...",
+        "...nbbn..nbbn...",
+        "...nbbn..nbbn...",
+        "...nbbn..nbbn...",
+        "...nbbn..nbbn...",
+        "...nbon..nbon...",
+        "...nnnn..nnnn...",
+    ],
+    "bottes": [
+        "", "", "", "", "",
+        "..nnnn....nnnn..",
+        "..nrcn....ncbn..",
+        "..nbbn....nbbn..",
+        "..nbbn....nbbn..",
+        ".nbbbn....nbbbn.",
+        ".nbbbon..nobbbn.",
+        ".nnnnnn..nnnnnn.",
+    ],
+}
+
+
+def icone_armure(type_, couleurs) -> Image.Image:
+    forme = [(ligne + "." * 16)[:16] for ligne in FORMES_ARMURES[type_]]
+    forme += ["." * 16] * (16 - len(forme))
+    return objet(forme, couleurs)
+
+
+def _face(img, x, y, w, h, couleurs, lignes=None, trous=()):
+    """Remplit une face de la texture d'armure : plaque avec bord sombre, liseré clair en haut, rivets."""
+    ombre, base, clair, reflet = [c + (255,) for c in couleurs]
+    for j in range(h):
+        if lignes is not None and j not in lignes:
+            continue
+        for i in range(w):
+            if (i, j) in trous:
+                continue
+            c = base
+            if i in (0, w - 1) or j == h - 1 or (lignes is not None and j == max(lignes)):
+                c = ombre
+            elif j == 0 or (lignes is not None and j == min(lignes)):
+                c = clair
+            img.putpixel((x + i, y + j), c)
+    if w >= 4 and h >= 4 and lignes is None:
+        img.putpixel((x + 1, y + 1), reflet)
+
+
+def _boite(img, u, v, w, h, d, couleurs, lignes=None, trous_avant=(), dessus=True, dessous=True):
+    """Peint les six faces d'une boîte du modèle humanoïde (disposition de texture standard de Minecraft)."""
+    if dessus:
+        _face(img, u + d, v, w, d, couleurs)
+    if dessous:
+        _face(img, u + d + w, v, w, d, couleurs)
+    _face(img, u, v + d, d, h, couleurs, lignes)
+    _face(img, u + d, v + d, w, h, couleurs, lignes, trous_avant)
+    _face(img, u + d + w, v + d, d, h, couleurs, lignes)
+    _face(img, u + d + w + d, v + d, w, h, couleurs, lignes)
+
+
+def textures_portees(couleurs):
+    """Textures 64x32 portées sur le corps : couche « humanoid » (casque, plastron, bottes) et « humanoid_leggings »."""
+    corps = Image.new("RGBA", (64, 32), (0, 0, 0, 0))
+    # Casque : tête 8x8x8, ouverture du visage avec nasal au centre
+    visage = {(i, j) for i in range(1, 7) for j in range(3, 8) if i not in (3, 4)} | {(3, 7), (4, 7)}
+    _boite(corps, 0, 0, 8, 8, 8, couleurs, trous_avant=visage, dessous=False)
+    # Plastron : torse 8x12x4 et épaulières (haut des bras 4x12x4)
+    _boite(corps, 16, 16, 8, 12, 4, couleurs)
+    _boite(corps, 40, 16, 4, 12, 4, couleurs, lignes=range(0, 5), dessous=False)
+    # Bottes : bas des jambes 4x12x4
+    _boite(corps, 0, 16, 4, 12, 4, couleurs, lignes=range(8, 12), dessus=False)
+    jambes = Image.new("RGBA", (64, 32), (0, 0, 0, 0))
+    # Jambières : ceinture (bas du torse) et jambes jusqu'aux bottes
+    _boite(jambes, 16, 16, 8, 12, 4, couleurs, lignes=range(8, 12), dessus=False)
+    _boite(jambes, 0, 16, 4, 12, 4, couleurs, lignes=range(0, 9), dessous=False)
+    return corps, jambes
+
+
+def generer_equipement(assets, data, rec, q, couleurs_par_metal, noms_metaux, lang_fr, lang_en, tags_mc_objet):
+    for n in METAUX_EQUIPEMENT:
+        coul = couleurs_par_metal[n]
+        nom_fr, nom_en = noms_metaux[n]
+        lingot = q(f"lingot_{n}")
+        for type_, (tag_mc, motif, fr, en) in ARMES.items():
+            o = f"{type_}_{n}"
+            ecrire_png(assets / "textures/item" / f"{o}.png", arme(type_, coul))
+            ecrire_json(assets / "models/item" / f"{o}.json",
+                        {"parent": "minecraft:item/handheld", "textures": {"layer0": q(f"item/{o}")}})
+            ecrire_json(assets / "items" / f"{o}.json", {"model": {"type": "minecraft:model", "model": q(f"item/{o}")}})
+            cle = {"#": lingot}
+            if any("|" in ligne for ligne in motif):
+                cle["|"] = "minecraft:stick"
+            ecrire_json(rec / f"{o}.json", {"type": "minecraft:crafting_shaped", "category": "equipment",
+                                            "pattern": motif, "key": cle, "result": {"id": q(o), "count": 1}})
+            tags_mc_objet.setdefault(tag_mc, []).append(q(o))
+            lang_fr[f"item.{MODID}.{o}"] = fr.format(m=nom_fr)
+            lang_en[f"item.{MODID}.{o}"] = en.format(M=nom_en)
+        for type_, (tag_mc, motif, fr, en) in ARMURES.items():
+            o = f"{type_}_{n}"
+            ecrire_png(assets / "textures/item" / f"{o}.png", icone_armure(type_, coul))
+            ecrire_json(assets / "models/item" / f"{o}.json",
+                        {"parent": "minecraft:item/generated", "textures": {"layer0": q(f"item/{o}")}})
+            ecrire_json(assets / "items" / f"{o}.json", {"model": {"type": "minecraft:model", "model": q(f"item/{o}")}})
+            ecrire_json(rec / f"{o}.json", {"type": "minecraft:crafting_shaped", "category": "equipment",
+                                            "pattern": motif, "key": {"#": lingot}, "result": {"id": q(o), "count": 1}})
+            tags_mc_objet.setdefault(tag_mc, []).append(q(o))
+            lang_fr[f"item.{MODID}.{o}"] = fr.format(m=nom_fr)
+            lang_en[f"item.{MODID}.{o}"] = en.format(M=nom_en)
+        corps, jambes = textures_portees(coul)
+        ecrire_png(assets / "textures/entity/equipment/humanoid" / f"{n}.png", corps)
+        ecrire_png(assets / "textures/entity/equipment/humanoid_leggings" / f"{n}.png", jambes)
+        ecrire_json(assets / "equipment" / f"{n}.json", {"layers": {
+            "humanoid": [{"texture": q(n)}], "humanoid_leggings": [{"texture": q(n)}]}})
+    lang_fr[f"itemGroup.{MODID}.equipement"] = "Terres Oubliées — Équipement"
+    lang_en[f"itemGroup.{MODID}.equipement"] = "Forgotten Lands — Equipment"
+
 # ---------------------------------------------------------------------------------------------- données
 
 def butin_minerai(id_minerai: str, id_brut: str) -> dict:
@@ -544,6 +768,10 @@ def generer(racine: Path) -> None:
             tags_mc_objet.setdefault(tag_mc, []).append(q(o))
             lang_fr[f"item.{MODID}.{o}"] = f"{nom_fr} en {m['fr']['metal']}"
             lang_en[f"item.{MODID}.{o}"] = f"{m['en']['metal']} {nom_en}"
+
+    # Armes et armures
+    noms = {m["nom"]: (m["fr"]["metal"], m["en"]["metal"]) for m in METAUX}
+    generer_equipement(assets, data, rec, q, couleurs_par_metal, noms, lang_fr, lang_en, tags_mc_objet)
 
     # Ateliers : la fonderie (bloc orientable qui s'allume pendant la fonte)
     tex = assets / "textures/block"

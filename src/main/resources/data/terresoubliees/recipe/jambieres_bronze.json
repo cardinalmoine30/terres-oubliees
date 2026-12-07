@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "###",
+    "# #",
+    "# #"
+  ],
+  "key": {
+    "#": "terresoubliees:lingot_bronze"
+  },
+  "result": {
+    "id": "terresoubliees:jambieres_bronze",
+    "count": 1
+  }
+}

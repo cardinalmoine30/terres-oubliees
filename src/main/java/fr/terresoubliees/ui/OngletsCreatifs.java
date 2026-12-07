@@ -2,6 +2,7 @@ package fr.terresoubliees.ui;
 
 import fr.terresoubliees.blocks.ModBlocs;
 import fr.terresoubliees.core.TerresOubliees;
+import fr.terresoubliees.items.Equipement;
 import fr.terresoubliees.items.ModObjets;
 import fr.terresoubliees.items.Outils;
 import fr.terresoubliees.resources.Metal;
@@ -30,6 +31,14 @@ public final class OngletsCreatifs {
                 .title(Component.translatable("itemGroup." + TerresOubliees.MODID + ".outils"))
                 .icon(() -> new ItemStack(Outils.tous().get(0).get()))
                 .displayItems((parametres, sortie) -> Outils.tous().forEach(o -> sortie.accept(o.get())))
+                .build());
+        ONGLETS.register("equipement", () -> CreativeModeTab.builder()
+                .title(Component.translatable("itemGroup." + TerresOubliees.MODID + ".equipement"))
+                .icon(() -> new ItemStack(Equipement.armes().get(1).get()))
+                .displayItems((parametres, sortie) -> {
+                    Equipement.armes().forEach(o -> sortie.accept(o.get()));
+                    Equipement.armures().forEach(o -> sortie.accept(o.get()));
+                })
                 .build());
     }
 

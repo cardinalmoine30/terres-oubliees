@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "terresoubliees:epee_courte_acier",
+    "terresoubliees:epee_courte_bronze",
+    "terresoubliees:epee_longue_acier",
+    "terresoubliees:epee_longue_bronze",
+    "terresoubliees:masse_acier",
+    "terresoubliees:masse_bronze"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "terresoubliees:bronze"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "terresoubliees:bronze"
+      }
+    ]
+  }
+}
