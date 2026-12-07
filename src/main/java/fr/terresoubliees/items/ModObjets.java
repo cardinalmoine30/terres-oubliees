@@ -12,7 +12,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * Registre des objets du mod : matériaux des métaux et objets de bloc (la version « inventaire » de chaque bloc).
+ * Registre des objets du mod : matériaux des métaux, objets de bloc (la version « inventaire » de chaque bloc)
+ * et outils ({@link Outils}).
  */
 public final class ModObjets {
     public static final DeferredRegister.Items OBJETS = DeferredRegister.createItems(TerresOubliees.MODID);
@@ -22,10 +23,13 @@ public final class ModObjets {
 
     static {
         for (Metal metal : Metal.TOUS) {
-            MATERIAUX.add(OBJETS.registerSimpleItem(metal.brut(), p -> p.rarity(metal.rarete().affichage())));
+            if (metal.naturel()) {
+                MATERIAUX.add(OBJETS.registerSimpleItem(metal.brut(), p -> p.rarity(metal.rarete().affichage())));
+            }
             MATERIAUX.add(OBJETS.registerSimpleItem(metal.lingot(), p -> p.rarity(metal.rarete().affichage())));
         }
         ModBlocs.tous().values().forEach(bloc -> OBJETS.registerSimpleBlockItem(bloc));
+        Outils.enregistrer();
     }
 
     private ModObjets() {}

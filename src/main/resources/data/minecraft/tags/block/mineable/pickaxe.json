@@ -1,8 +1,13 @@
 {
   "replace": false,
   "values": [
+    "terresoubliees:bloc_argent",
+    "terresoubliees:bloc_argent_brut",
+    "terresoubliees:bloc_bronze",
     "terresoubliees:bloc_etain",
     "terresoubliees:bloc_etain_brut",
+    "terresoubliees:minerai_argent",
+    "terresoubliees:minerai_argent_profond",
     "terresoubliees:minerai_etain",
     "terresoubliees:minerai_etain_profond"
   ]

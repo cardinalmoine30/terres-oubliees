@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "terresoubliees:lingot_argent"
+  },
+  "result": {
+    "id": "terresoubliees:bloc_argent",
+    "count": 1
+  }
+}

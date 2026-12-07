@@ -6,7 +6,8 @@ définitions d'objets, tables de butin, recettes, tags, traductions et générat
 
 Usage :  python3 outils/generer_ressources.py <racine du dépôt>
 
-Pour ajouter un métal : ajouter une entrée dans METAUX (et la même dans resources/Metal.java), puis relancer.
+Pour ajouter un métal : une entrée dans METAUX (et la même dans resources/Metal.java), puis relancer.
+Pour ajouter des outils d'un métal : son nom dans METAUX_OUTILS (et un matériau dans items/Outils.java).
 """
 import json
 import random
@@ -17,21 +18,44 @@ from PIL import Image
 
 MODID = "terresoubliees"
 
-# nom : identifiant (identique à Metal.java)
-# c   : nom anglais pour les tags communs « c: » (compatibilité avec les autres mods)
+# nom      : identifiant (identique à Metal.java)
+# c        : nom anglais pour les tags communs « c: » (compatibilité avec les autres mods)
 # couleurs : (ombre, base, clair, reflet) du métal
-# filon : taille du filon, nombre de filons par chunk, hauteur min et max (forme trapèze)
+# minerai  : None pour un alliage ; sinon le niveau d'outil requis (stone, iron, diamond) et le filon
+#            (taille, nombre de filons par chunk, hauteur min et max en forme de trapèze, expérience à la fonte)
 METAUX = [
     {
-        "nom": "etain",
-        "c": "tin",
-        "fr": {"metal": "étain", "de": "d'étain"},
-        "en": {"metal": "Tin"},
-        "couleurs": ((0x6E, 0x7A, 0x88), (0xA9, 0xB4, 0xBF), (0xCF, 0xD7, 0xDE), (0xF0, 0xF4, 0xF7)),
-        "filon": {"taille": 9, "nombre": 12, "min": -16, "max": 112},
-        "xp": 0.7,
+        "nom": "etain", "c": "tin",
+        "fr": {"metal": "étain", "de": "d'étain"}, "en": {"metal": "Tin"},
+        "couleurs": ((0x55, 0x60, 0x6A), (0x8C, 0x98, 0xA2), (0xB2, 0xBC, 0xC4), (0xD6, 0xDD, 0xE2)),
+        "minerai": {"outil": "stone", "taille": 9, "nombre": 12, "min": -16, "max": 112, "xp": 0.7},
+    },
+    {
+        "nom": "argent", "c": "silver",
+        "fr": {"metal": "argent", "de": "d'argent"}, "en": {"metal": "Silver"},
+        "couleurs": ((0x7C, 0x82, 0x90), (0xC9, 0xCE, 0xD8), (0xE8, 0xEC, 0xF2), (0xFF, 0xFF, 0xFF)),
+        "minerai": {"outil": "iron", "taille": 7, "nombre": 5, "min": -64, "max": 32, "xp": 1.0},
+    },
+    {
+        "nom": "bronze", "c": "bronze",
+        "fr": {"metal": "bronze", "de": "de bronze"}, "en": {"metal": "Bronze"},
+        "couleurs": ((0x6B, 0x3F, 0x1E), (0xA8, 0x6A, 0x32), (0xCF, 0x93, 0x52), (0xF0, 0xC4, 0x86)),
+        "minerai": None,
+        # 3 lingots de cuivre + 1 lingot d'étain = 4 lingots de bronze
+        "alliage": {"ingredients": ["minecraft:copper_ingot"] * 3 + [f"{MODID}:lingot_etain"], "quantite": 4},
     },
 ]
+
+# Outils fabriqués pour ces métaux (doit correspondre à items/Outils.java)
+METAUX_OUTILS = ["bronze"]
+
+# type : (tag Minecraft, motif de fabrication, nom FR, nom EN)
+OUTILS = {
+    "pioche": ("pickaxes", ["###", " | ", " | "], "Pioche", "Pickaxe"),
+    "hache": ("axes", ["##", "#|", " |"], "Hache", "Axe"),
+    "pelle": ("shovels", ["#", "|", "|"], "Pelle", "Shovel"),
+    "houe": ("hoes", ["##", " |", " |"], "Houe", "Hoe"),
+}
 
 
 # ---------------------------------------------------------------------------------------------- outils
@@ -120,7 +144,7 @@ def bloc_metal(couleurs, graine: int) -> Image.Image:
     return img
 
 
-def bloc_brut(couleurs, graine: int) -> Image.Image:
+def bloc_brut_texture(couleurs, graine: int) -> Image.Image:
     """Bloc de métal brut : masse irrégulière de pépites."""
     ombre, base, clair, reflet = [c + (255,) for c in couleurs]
     r = random.Random(graine)
@@ -187,6 +211,50 @@ def objet(forme, couleurs) -> Image.Image:
     return img
 
 
+
+# Têtes d'outils : pour chaque ligne y, les colonnes x occupées. Le manche part en diagonale du coin bas-gauche.
+TETES = {
+    "pioche": {1: range(3, 8), 2: range(6, 11), 3: range(9, 12), 4: range(10, 13), 5: range(11, 13),
+               6: range(12, 14), 7: range(12, 14), 8: range(13, 14)},
+    "hache": {0: range(8, 11), 1: range(7, 12), 2: range(6, 12), 3: range(6, 12), 4: range(7, 11), 5: range(8, 10)},
+    "pelle": {1: range(11, 13), 2: range(10, 14), 3: range(9, 14), 4: range(9, 13), 5: range(10, 12)},
+    "houe": {1: range(7, 14), 2: [6, 7, 8, 12, 13], 3: [6, 7]},
+}
+FIN_MANCHE = {"pioche": 10, "hache": 13, "pelle": 9, "houe": 12}
+BOIS = ((0x3B, 0x27, 0x14, 255), (0x6B, 0x47, 0x24, 255), (0x92, 0x66, 0x38, 255))
+
+
+def outil(type_, couleurs) -> Image.Image:
+    """Dessine un outil : manche en bois en diagonale, tête de métal ombrée, contour sombre automatique."""
+    ombre, base, clair, reflet = [c + (255,) for c in couleurs]
+    contour_metal = (max(0, couleurs[0][0] - 45), max(0, couleurs[0][1] - 45), max(0, couleurs[0][2] - 40), 255)
+    tete = {(x, y) for y, xs in TETES[type_].items() for x in xs}
+    manche = {(x, 15 - x) for x in range(1, FIN_MANCHE[type_] + 1)} - tete
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    for (x, y) in manche:
+        img.putpixel((x, y), BOIS[2] if x % 3 == 0 else BOIS[1])
+    for (x, y) in tete:
+        if (x, y - 1) not in tete or (x - 1, y) not in tete:
+            c = clair
+        elif (x, y + 1) not in tete or (x + 1, y) not in tete:
+            c = ombre
+        else:
+            c = base
+        img.putpixel((x, y), c)
+    x0, y0 = min(tete, key=lambda q: (q[1], q[0]))
+    img.putpixel((x0 + 1, y0) if (x0 + 1, y0) in tete else (x0, y0), reflet)
+    plein = tete | manche
+    for y in range(16):
+        for x in range(16):
+            if (x, y) in plein:
+                continue
+            voisins = {(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)}
+            if voisins & tete:
+                img.putpixel((x, y), contour_metal)
+            elif voisins & manche:
+                img.putpixel((x, y), BOIS[0])
+    return img
+
 # ---------------------------------------------------------------------------------------------- données
 
 def butin_minerai(id_minerai: str, id_brut: str) -> dict:
@@ -251,134 +319,165 @@ def generer(racine: Path) -> None:
     res = racine / "src/main/resources"
     assets = res / "assets" / MODID
     data = res / "data" / MODID
-    lang_fr = {f"itemGroup.{MODID}.ressources": "Terres Oubliées — Ressources"}
-    lang_en = {f"itemGroup.{MODID}.ressources": "Forgotten Lands — Resources"}
-    pioche, outil_pierre = [], []
-    tags_c_bloc, tags_c_objet = {}, {}
+    rec = data / "recipe"
+    q = lambda s: f"{MODID}:{s}"  # noqa: E731
+    lang_fr = {f"itemGroup.{MODID}.ressources": "Terres Oubliées — Ressources",
+               f"itemGroup.{MODID}.outils": "Terres Oubliées — Outils"}
+    lang_en = {f"itemGroup.{MODID}.ressources": "Forgotten Lands — Resources",
+               f"itemGroup.{MODID}.outils": "Forgotten Lands — Tools"}
+    pioche, niveau_outil = [], {}
+    tags_c_bloc, tags_c_objet, tags_mc_objet, tags_mod_objet = {}, {}, {}, {}
 
+    def bloc_cube(b):
+        ecrire_json(assets / "blockstates" / f"{b}.json", {"variants": {"": {"model": f"{MODID}:block/{b}"}}})
+        ecrire_json(assets / "models/block" / f"{b}.json",
+                    {"parent": "minecraft:block/cube_all", "textures": {"all": f"{MODID}:block/{b}"}})
+        ecrire_json(assets / "items" / f"{b}.json",
+                    {"model": {"type": "minecraft:model", "model": f"{MODID}:block/{b}"}})
+
+    def objet_plat(o, parent="minecraft:item/generated"):
+        ecrire_json(assets / "models/item" / f"{o}.json", {"parent": parent, "textures": {"layer0": f"{MODID}:item/{o}"}})
+        ecrire_json(assets / "items" / f"{o}.json", {"model": {"type": "minecraft:model", "model": f"{MODID}:item/{o}"}})
+
+    couleurs_par_metal = {}
     for i, m in enumerate(METAUX):
-        n, c, coul = m["nom"], m["c"], m["couleurs"]
-        ids = {
-            "minerai": f"minerai_{n}", "profond": f"minerai_{n}_profond",
-            "bloc": f"bloc_{n}", "bloc_brut": f"bloc_{n}_brut",
-            "brut": f"{n}_brut", "lingot": f"lingot_{n}",
-        }
+        n, c, coul, mi = m["nom"], m["c"], m["couleurs"], m["minerai"]
+        couleurs_par_metal[n] = coul
+        de, met, en = m["fr"]["de"], m["fr"]["metal"], m["en"]["metal"]
         g = 1000 * (i + 1)
-
-        # Textures
         tex = assets / "textures"
-        ecrire_png(tex / "block" / f"{ids['minerai']}.png", ajouter_filon(fond_pierre(g, False), coul, g + 1))
-        ecrire_png(tex / "block" / f"{ids['profond']}.png", ajouter_filon(fond_pierre(g + 2, True), coul, g + 1))
-        ecrire_png(tex / "block" / f"{ids['bloc']}.png", bloc_metal(coul, g + 3))
-        ecrire_png(tex / "block" / f"{ids['bloc_brut']}.png", bloc_brut(coul, g + 4))
-        ecrire_png(tex / "item" / f"{ids['brut']}.png", objet(FORME_BRUT, coul))
-        ecrire_png(tex / "item" / f"{ids['lingot']}.png", objet(FORME_LINGOT, coul))
+        lingot, bloc = f"lingot_{n}", f"bloc_{n}"
 
-        # Blocs : état, modèle, objet, butin
-        blocs = [ids["minerai"], ids["profond"], ids["bloc"], ids["bloc_brut"]]
-        for b in blocs:
-            ecrire_json(assets / "blockstates" / f"{b}.json", {"variants": {"": {"model": f"{MODID}:block/{b}"}}})
-            ecrire_json(assets / "models/block" / f"{b}.json",
-                        {"parent": "minecraft:block/cube_all", "textures": {"all": f"{MODID}:block/{b}"}})
-            ecrire_json(assets / "items" / f"{b}.json",
-                        {"model": {"type": "minecraft:model", "model": f"{MODID}:block/{b}"}})
-        ecrire_json(data / "loot_table/blocks" / f"{ids['minerai']}.json", butin_minerai(ids["minerai"], ids["brut"]))
-        ecrire_json(data / "loot_table/blocks" / f"{ids['profond']}.json", butin_minerai(ids["profond"], ids["brut"]))
-        ecrire_json(data / "loot_table/blocks" / f"{ids['bloc']}.json", butin_simple(ids["bloc"]))
-        ecrire_json(data / "loot_table/blocks" / f"{ids['bloc_brut']}.json", butin_simple(ids["bloc_brut"]))
-        pioche += blocs
-        outil_pierre += blocs
+        # Lingot et bloc de stockage (tous les métaux)
+        ecrire_png(tex / "item" / f"{lingot}.png", objet(FORME_LINGOT, coul))
+        ecrire_png(tex / "block" / f"{bloc}.png", bloc_metal(coul, g + 3))
+        objet_plat(lingot)
+        bloc_cube(bloc)
+        ecrire_json(data / "loot_table/blocks" / f"{bloc}.json", butin_simple(bloc))
+        ecrire_json(rec / f"{bloc}.json", compacter(q(lingot), q(bloc)))
+        ecrire_json(rec / f"{lingot}_depuis_bloc.json", decompacter(q(bloc), q(lingot)))
+        pioche.append(bloc)
+        niveau_outil[bloc] = mi["outil"] if mi else "stone"
+        for d in (tags_c_bloc, tags_c_objet):
+            d.setdefault(f"storage_blocks/{c}", []).append(q(bloc))
+        tags_c_objet.setdefault(f"ingots/{c}", []).append(q(lingot))
+        lang_fr.update({f"block.{MODID}.{bloc}": f"Bloc {de}", f"item.{MODID}.{lingot}": f"Lingot {de}"})
+        lang_en.update({f"block.{MODID}.{bloc}": f"Block of {en}", f"item.{MODID}.{lingot}": f"{en} Ingot"})
 
-        # Objets simples
-        for o in (ids["brut"], ids["lingot"]):
-            ecrire_json(assets / "models/item" / f"{o}.json",
-                        {"parent": "minecraft:item/generated", "textures": {"layer0": f"{MODID}:item/{o}"}})
-            ecrire_json(assets / "items" / f"{o}.json",
-                        {"model": {"type": "minecraft:model", "model": f"{MODID}:item/{o}"}})
+        if mi is None:
+            # Alliage : recette de mélange
+            a = m["alliage"]
+            ecrire_json(rec / f"{lingot}_alliage.json", {
+                "type": "minecraft:crafting_shapeless", "category": "misc",
+                "ingredients": a["ingredients"], "result": {"id": q(lingot), "count": a["quantite"]}})
+            continue
 
-        # Recettes
-        rec = data / "recipe"
-        q = lambda s: f"{MODID}:{s}"  # noqa: E731
-        minerais = [q(ids["minerai"]), q(ids["profond"])]
-        ecrire_json(rec / f"{ids['lingot']}_four_brut.json",
-                    cuisson("minecraft:smelting", q(ids["brut"]), q(ids["lingot"]), m["xp"], 200))
-        ecrire_json(rec / f"{ids['lingot']}_haut_fourneau_brut.json",
-                    cuisson("minecraft:blasting", q(ids["brut"]), q(ids["lingot"]), m["xp"], 100))
-        ecrire_json(rec / f"{ids['lingot']}_four_minerai.json",
-                    cuisson("minecraft:smelting", minerais, q(ids["lingot"]), m["xp"], 200))
-        ecrire_json(rec / f"{ids['lingot']}_haut_fourneau_minerai.json",
-                    cuisson("minecraft:blasting", minerais, q(ids["lingot"]), m["xp"], 100))
-        ecrire_json(rec / f"{ids['bloc']}.json", compacter(q(ids["lingot"]), q(ids["bloc"])))
-        ecrire_json(rec / f"{ids['lingot']}_depuis_bloc.json", decompacter(q(ids["bloc"]), q(ids["lingot"])))
-        ecrire_json(rec / f"{ids['bloc_brut']}.json", compacter(q(ids["brut"]), q(ids["bloc_brut"])))
-        ecrire_json(rec / f"{ids['brut']}_depuis_bloc.json", decompacter(q(ids["bloc_brut"]), q(ids["brut"])))
+        # Métal naturel : minerais, brut, bloc brut, fonte, génération
+        minerai, profond, brut, bloc_brut = f"minerai_{n}", f"minerai_{n}_profond", f"{n}_brut", f"bloc_{n}_brut"
+        ecrire_png(tex / "block" / f"{minerai}.png", ajouter_filon(fond_pierre(g, False), coul, g + 1))
+        ecrire_png(tex / "block" / f"{profond}.png", ajouter_filon(fond_pierre(g + 2, True), coul, g + 1))
+        ecrire_png(tex / "block" / f"{bloc_brut}.png", bloc_brut_texture(coul, g + 4))
+        ecrire_png(tex / "item" / f"{brut}.png", objet(FORME_BRUT, coul))
+        for b in (minerai, profond, bloc_brut):
+            bloc_cube(b)
+            pioche.append(b)
+            niveau_outil[b] = mi["outil"]
+        niveau_outil[bloc_brut] = mi["outil"]
+        objet_plat(brut)
+        ecrire_json(data / "loot_table/blocks" / f"{minerai}.json", butin_minerai(minerai, brut))
+        ecrire_json(data / "loot_table/blocks" / f"{profond}.json", butin_minerai(profond, brut))
+        ecrire_json(data / "loot_table/blocks" / f"{bloc_brut}.json", butin_simple(bloc_brut))
 
-        # Génération : minerai dans l'Overworld en attendant l'île d'Eldoria (phase 2)
-        f = m["filon"]
-        ecrire_json(data / "worldgen/feature" / f"{ids['minerai']}.json", {
-            "type": "minecraft:ore", "size": f["taille"], "discard_chance_on_air_exposure": 0.0,
+        minerais = [q(minerai), q(profond)]
+        ecrire_json(rec / f"{lingot}_four_brut.json", cuisson("minecraft:smelting", q(brut), q(lingot), mi["xp"], 200))
+        ecrire_json(rec / f"{lingot}_haut_fourneau_brut.json",
+                    cuisson("minecraft:blasting", q(brut), q(lingot), mi["xp"], 100))
+        ecrire_json(rec / f"{lingot}_four_minerai.json", cuisson("minecraft:smelting", minerais, q(lingot), mi["xp"], 200))
+        ecrire_json(rec / f"{lingot}_haut_fourneau_minerai.json",
+                    cuisson("minecraft:blasting", minerais, q(lingot), mi["xp"], 100))
+        ecrire_json(rec / f"{bloc_brut}.json", compacter(q(brut), q(bloc_brut)))
+        ecrire_json(rec / f"{brut}_depuis_bloc.json", decompacter(q(bloc_brut), q(brut)))
+
+        # Génération : dans l'Overworld en attendant l'île d'Eldoria (phase 2)
+        ecrire_json(data / "worldgen/feature" / f"{minerai}.json", {
+            "type": "minecraft:ore", "size": mi["taille"], "discard_chance_on_air_exposure": 0.0,
             "targets": [
                 {"target": {"predicate_type": "minecraft:tag_match", "tag": "minecraft:stone_ore_replaceables"},
-                 "state": q(ids["minerai"])},
+                 "state": q(minerai)},
                 {"target": {"predicate_type": "minecraft:tag_match", "tag": "minecraft:deepslate_ore_replaceables"},
-                 "state": q(ids["profond"])},
+                 "state": q(profond)},
             ],
         })
-        ecrire_json(data / "worldgen/placed_feature" / f"{ids['minerai']}.json", {
-            "feature": q(ids["minerai"]),
+        ecrire_json(data / "worldgen/placed_feature" / f"{minerai}.json", {
+            "feature": q(minerai),
             "placement": [
-                {"type": "minecraft:count", "count": f["nombre"]},
+                {"type": "minecraft:count", "count": mi["nombre"]},
                 {"type": "minecraft:in_square"},
                 {"type": "minecraft:height_range", "height": {
                     "type": "minecraft:trapezoid",
-                    "min_inclusive": {"absolute": f["min"]}, "max_inclusive": {"absolute": f["max"]}}},
+                    "min_inclusive": {"absolute": mi["min"]}, "max_inclusive": {"absolute": mi["max"]}}},
                 {"type": "minecraft:biome"},
             ],
         })
-        ecrire_json(data / "neoforge/biome_modifier" / f"{ids['minerai']}.json", {
+        ecrire_json(data / "neoforge/biome_modifier" / f"{minerai}.json", {
             "type": "neoforge:add_features", "biomes": "#minecraft:is_overworld",
-            "features": q(ids["minerai"]), "step": "underground_ores",
+            "features": q(minerai), "step": "underground_ores",
         })
 
-        # Tags communs (c:) pour la compatibilité avec les autres mods
         for d in (tags_c_bloc, tags_c_objet):
             d.setdefault(f"ores/{c}", []).extend(minerais)
-            d.setdefault(f"storage_blocks/{c}", []).append(q(ids["bloc"]))
-            d.setdefault(f"storage_blocks/raw_{c}", []).append(q(ids["bloc_brut"]))
-        tags_c_objet.setdefault(f"ingots/{c}", []).append(q(ids["lingot"]))
-        tags_c_objet.setdefault(f"raw_materials/{c}", []).append(q(ids["brut"]))
-
-        # Traductions
-        de, en = m["fr"]["de"], m["en"]["metal"]
-        met = m["fr"]["metal"]
+            d.setdefault(f"storage_blocks/raw_{c}", []).append(q(bloc_brut))
+        tags_c_objet.setdefault(f"raw_materials/{c}", []).append(q(brut))
         lang_fr.update({
-            f"block.{MODID}.{ids['minerai']}": f"Minerai {de}",
-            f"block.{MODID}.{ids['profond']}": f"Minerai {de} des abîmes",
-            f"block.{MODID}.{ids['bloc']}": f"Bloc {de}",
-            f"block.{MODID}.{ids['bloc_brut']}": f"Bloc {de} brut",
-            f"item.{MODID}.{ids['brut']}": f"{met[0].upper()}{met[1:]} brut",
-            f"item.{MODID}.{ids['lingot']}": f"Lingot {de}",
+            f"block.{MODID}.{minerai}": f"Minerai {de}",
+            f"block.{MODID}.{profond}": f"Minerai {de} des abîmes",
+            f"block.{MODID}.{bloc_brut}": f"Bloc {de} brut",
+            f"item.{MODID}.{brut}": f"{met[0].upper()}{met[1:]} brut",
         })
         lang_en.update({
-            f"block.{MODID}.{ids['minerai']}": f"{en} Ore",
-            f"block.{MODID}.{ids['profond']}": f"Deepslate {en} Ore",
-            f"block.{MODID}.{ids['bloc']}": f"Block of {en}",
-            f"block.{MODID}.{ids['bloc_brut']}": f"Block of Raw {en}",
-            f"item.{MODID}.{ids['brut']}": f"Raw {en}",
-            f"item.{MODID}.{ids['lingot']}": f"{en} Ingot",
+            f"block.{MODID}.{minerai}": f"{en} Ore",
+            f"block.{MODID}.{profond}": f"Deepslate {en} Ore",
+            f"block.{MODID}.{bloc_brut}": f"Block of Raw {en}",
+            f"item.{MODID}.{brut}": f"Raw {en}",
         })
 
-    q = lambda s: f"{MODID}:{s}"  # noqa: E731
+    # Outils
+    for n in METAUX_OUTILS:
+        m = next(x for x in METAUX if x["nom"] == n)
+        coul = couleurs_par_metal[n]
+        tags_mod_objet.setdefault(f"materiaux_outils_{n}", []).append(q(f"lingot_{n}"))
+        for type_, (tag_mc, motif, nom_fr, nom_en) in OUTILS.items():
+            o = f"{type_}_{n}"
+            ecrire_png(assets / "textures/item" / f"{o}.png", outil(type_, coul))
+            objet_plat(o, "minecraft:item/handheld")
+            ecrire_json(rec / f"{o}.json", {
+                "type": "minecraft:crafting_shaped", "category": "equipment", "pattern": motif,
+                "key": {"#": q(f"lingot_{n}"), "|": "minecraft:stick"}, "result": {"id": q(o), "count": 1}})
+            tags_mc_objet.setdefault(tag_mc, []).append(q(o))
+            lang_fr[f"item.{MODID}.{o}"] = f"{nom_fr} en {m['fr']['metal']}"
+            lang_en[f"item.{MODID}.{o}"] = f"{m['en']['metal']} {nom_en}"
+
+    # Tags
     mc = res / "data/minecraft/tags/block"
     ecrire_json(mc / "mineable/pickaxe.json", tag(q(b) for b in pioche))
-    ecrire_json(mc / "needs_stone_tool.json", tag(q(b) for b in outil_pierre))
+    for niveau in ("stone", "iron", "diamond"):
+        blocs = [q(b) for b, v in niveau_outil.items() if v == niveau]
+        chemin = mc / f"needs_{niveau}_tool.json"
+        if blocs:
+            ecrire_json(chemin, tag(blocs))
+        elif chemin.exists():
+            chemin.unlink()
     for chemin, valeurs in tags_c_bloc.items():
         ecrire_json(res / "data/c/tags/block" / f"{chemin}.json", tag(valeurs))
     for chemin, valeurs in tags_c_objet.items():
         ecrire_json(res / "data/c/tags/item" / f"{chemin}.json", tag(valeurs))
+    for chemin, valeurs in tags_mc_objet.items():
+        ecrire_json(res / "data/minecraft/tags/item" / f"{chemin}.json", tag(valeurs))
+    for chemin, valeurs in tags_mod_objet.items():
+        ecrire_json(data / "tags/item" / f"{chemin}.json", tag(valeurs))
     ecrire_json(assets / "lang/fr_fr.json", dict(sorted(lang_fr.items())))
     ecrire_json(assets / "lang/en_us.json", dict(sorted(lang_en.items())))
-    print(f"{len(METAUX)} métal(aux) généré(s) dans {res}")
+    print(f"{len(METAUX)} métaux et {len(METAUX_OUTILS) * len(OUTILS)} outils générés dans {res}")
 
 
 if __name__ == "__main__":

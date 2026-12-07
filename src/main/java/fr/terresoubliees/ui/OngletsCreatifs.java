@@ -3,6 +3,7 @@ package fr.terresoubliees.ui;
 import fr.terresoubliees.blocks.ModBlocs;
 import fr.terresoubliees.core.TerresOubliees;
 import fr.terresoubliees.items.ModObjets;
+import fr.terresoubliees.items.Outils;
 import fr.terresoubliees.resources.Metal;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -11,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** Onglets du menu créatif. Un seul pour l'instant ; d'autres viendront par thème (armes, village…). */
+/** Onglets du menu créatif, par thème. D'autres viendront (armes, village…). */
 public final class OngletsCreatifs {
     public static final DeferredRegister<CreativeModeTab> ONGLETS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, TerresOubliees.MODID);
@@ -24,6 +25,11 @@ public final class OngletsCreatifs {
                     ModObjets.materiaux().forEach(o -> sortie.accept(o.get()));
                     ModBlocs.tous().values().forEach(b -> sortie.accept(b.get()));
                 })
+                .build());
+        ONGLETS.register("outils", () -> CreativeModeTab.builder()
+                .title(Component.translatable("itemGroup." + TerresOubliees.MODID + ".outils"))
+                .icon(() -> new ItemStack(Outils.tous().get(0).get()))
+                .displayItems((parametres, sortie) -> Outils.tous().forEach(o -> sortie.accept(o.get())))
                 .build());
     }
 

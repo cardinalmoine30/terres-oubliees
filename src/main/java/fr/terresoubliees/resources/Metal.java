@@ -4,23 +4,30 @@ package fr.terresoubliees.resources;
  * Définition d'un métal du mod. Pour chaque métal, {@code ModBlocs} et {@code ModObjets} créent
  * automatiquement la même famille d'éléments :
  * <ul>
- *   <li>blocs : minerai_X, minerai_X_profond (variante ardoise des abîmes), bloc_X, bloc_X_brut ;</li>
- *   <li>objets : X_brut, lingot_X.</li>
+ *   <li>toujours : lingot_X (objet) et bloc_X (bloc) ;</li>
+ *   <li>si le métal se trouve dans la nature : minerai_X, minerai_X_profond (ardoise des abîmes),
+ *       bloc_X_brut (blocs) et X_brut (objet).</li>
  * </ul>
- * Les textures, recettes, tables de butin et la génération restent des fichiers JSON/PNG
- * (voir outils/ et src/main/resources/data).
+ * Les alliages (bronze, acier…) n'ont pas de minerai : ils se fabriquent.
+ * Les textures, recettes, butins, tags et la génération sont des fichiers JSON/PNG produits par
+ * {@code outils/generer_ressources.py}, qui doit déclarer les mêmes métaux.
  *
- * @param nom     identifiant court, en minuscules (ex. « etain ») ; ne doit plus changer une fois publié
- * @param rarete  catégorie de rareté du GDD
- * @param durete  dureté du minerai (pierre = 1.5, fer = 3.0)
+ * @param nom      identifiant court, en minuscules (ex. « etain ») ; ne doit plus changer une fois publié
+ * @param rarete   catégorie de rareté du GDD
+ * @param durete   dureté du minerai (pierre = 1.5, fer = 3.0) ; sans effet pour un alliage
+ * @param naturel  vrai si le métal existe à l'état naturel
  */
-public record Metal(String nom, Rarete rarete, float durete) {
+public record Metal(String nom, Rarete rarete, float durete, boolean naturel) {
 
-    /** Métal commun des Hautes Terres, base du bronze. */
-    public static final Metal ETAIN = new Metal("etain", Rarete.COMMUN, 3.0F);
+    /** Métal commun des Hautes Terres, base du bronze. Se mine avec une pioche en pierre. */
+    public static final Metal ETAIN = new Metal("etain", Rarete.COMMUN, 3.0F, true);
+    /** Métal précieux des profondeurs : monnaie (phase 6) et armes contre les créatures spectrales (phase 5). */
+    public static final Metal ARGENT = new Metal("argent", Rarete.INTERMEDIAIRE, 3.5F, true);
+    /** Alliage cuivre + étain : premier métal d'outillage du joueur. */
+    public static final Metal BRONZE = new Metal("bronze", Rarete.COMMUN, 0.0F, false);
 
     /** Tous les métaux déclarés, dans l'ordre d'affichage. Ajouter les nouveaux métaux ici. */
-    public static final Metal[] TOUS = {ETAIN};
+    public static final Metal[] TOUS = {ETAIN, ARGENT, BRONZE};
 
     public String minerai() {
         return "minerai_" + nom;

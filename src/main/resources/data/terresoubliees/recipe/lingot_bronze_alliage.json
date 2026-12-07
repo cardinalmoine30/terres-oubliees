@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:copper_ingot",
+    "minecraft:copper_ingot",
+    "minecraft:copper_ingot",
+    "terresoubliees:lingot_etain"
+  ],
+  "result": {
+    "id": "terresoubliees:lingot_bronze",
+    "count": 4
+  }
+}

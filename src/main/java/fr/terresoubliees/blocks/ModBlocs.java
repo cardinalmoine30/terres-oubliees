@@ -25,16 +25,23 @@ public final class ModBlocs {
     private static final Map<String, DeferredBlock<Block>> PAR_ID = new LinkedHashMap<>();
 
     static {
+        // Minerais d'abord (ordre d'affichage dans le menu créatif), puis les blocs de stockage.
         for (Metal metal : Metal.TOUS) {
-            float durete = metal.durete();
-            ajouter(metal.minerai(), p -> p.mapColor(MapColor.STONE).strength(durete, 3.0F)
-                    .requiresCorrectToolForDrops().sound(SoundType.STONE));
-            ajouter(metal.mineraiProfond(), p -> p.mapColor(MapColor.DEEPSLATE).strength(durete + 1.5F, 3.0F)
-                    .requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE));
+            if (metal.naturel()) {
+                float durete = metal.durete();
+                ajouter(metal.minerai(), p -> p.mapColor(MapColor.STONE).strength(durete, 3.0F)
+                        .requiresCorrectToolForDrops().sound(SoundType.STONE));
+                ajouter(metal.mineraiProfond(), p -> p.mapColor(MapColor.DEEPSLATE).strength(durete + 1.5F, 3.0F)
+                        .requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE));
+            }
+        }
+        for (Metal metal : Metal.TOUS) {
             ajouter(metal.bloc(), p -> p.mapColor(MapColor.METAL).strength(5.0F, 6.0F)
                     .requiresCorrectToolForDrops().sound(SoundType.METAL));
-            ajouter(metal.blocBrut(), p -> p.mapColor(MapColor.METAL).strength(5.0F, 6.0F)
-                    .requiresCorrectToolForDrops());
+            if (metal.naturel()) {
+                ajouter(metal.blocBrut(), p -> p.mapColor(MapColor.METAL).strength(5.0F, 6.0F)
+                        .requiresCorrectToolForDrops());
+            }
         }
     }
 

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "#",
+    "|",
+    "|"
+  ],
+  "key": {
+    "#": "terresoubliees:lingot_bronze",
+    "|": "minecraft:stick"
+  },
+  "result": {
+    "id": "terresoubliees:pelle_bronze",
+    "count": 1
+  }
+}

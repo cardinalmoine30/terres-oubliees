@@ -1,9 +1,22 @@
 {
+  "block.terresoubliees.bloc_argent": "Block of Silver",
+  "block.terresoubliees.bloc_argent_brut": "Block of Raw Silver",
+  "block.terresoubliees.bloc_bronze": "Block of Bronze",
   "block.terresoubliees.bloc_etain": "Block of Tin",
   "block.terresoubliees.bloc_etain_brut": "Block of Raw Tin",
+  "block.terresoubliees.minerai_argent": "Silver Ore",
+  "block.terresoubliees.minerai_argent_profond": "Deepslate Silver Ore",
   "block.terresoubliees.minerai_etain": "Tin Ore",
   "block.terresoubliees.minerai_etain_profond": "Deepslate Tin Ore",
+  "item.terresoubliees.argent_brut": "Raw Silver",
   "item.terresoubliees.etain_brut": "Raw Tin",
+  "item.terresoubliees.hache_bronze": "Bronze Axe",
+  "item.terresoubliees.houe_bronze": "Bronze Hoe",
+  "item.terresoubliees.lingot_argent": "Silver Ingot",
+  "item.terresoubliees.lingot_bronze": "Bronze Ingot",
   "item.terresoubliees.lingot_etain": "Tin Ingot",
+  "item.terresoubliees.pelle_bronze": "Bronze Shovel",
+  "item.terresoubliees.pioche_bronze": "Bronze Pickaxe",
+  "itemGroup.terresoubliees.outils": "Forgotten Lands — Tools",
   "itemGroup.terresoubliees.ressources": "Forgotten Lands — Resources"
 }

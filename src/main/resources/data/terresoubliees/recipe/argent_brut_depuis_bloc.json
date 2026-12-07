@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "terresoubliees:bloc_argent_brut"
+  ],
+  "result": {
+    "id": "terresoubliees:argent_brut",
+    "count": 9
+  }
+}

@@ -10,11 +10,26 @@ setblock 3 100 3 terresoubliees:bloc_etain
 setblock 4 100 4 terresoubliees:bloc_etain_brut
 execute if block 1 -40 1 terresoubliees:minerai_etain_profond if block 2 20 2 terresoubliees:minerai_etain if block 3 100 3 terresoubliees:bloc_etain if block 4 100 4 terresoubliees:bloc_etain_brut run say Blocs etain OK
 
+# Argent et bronze.
+setblock 6 -40 6 terresoubliees:minerai_argent_profond
+setblock 7 10 7 terresoubliees:minerai_argent
+setblock 8 100 8 terresoubliees:bloc_argent
+setblock 9 100 9 terresoubliees:bloc_argent_brut
+setblock 10 100 10 terresoubliees:bloc_bronze
+execute if block 6 -40 6 terresoubliees:minerai_argent_profond if block 7 10 7 terresoubliees:minerai_argent if block 8 100 8 terresoubliees:bloc_argent if block 9 100 9 terresoubliees:bloc_argent_brut if block 10 100 10 terresoubliees:bloc_bronze run say Blocs argent bronze OK
+
 # Les objets existent (un coffre reçoit un lingot et de l'étain brut).
 setblock 5 100 5 minecraft:chest
 item replace block 5 100 5 container.0 with terresoubliees:lingot_etain 64
 item replace block 5 100 5 container.1 with terresoubliees:etain_brut 64
 execute if items block 5 100 5 container.0 terresoubliees:lingot_etain if items block 5 100 5 container.1 terresoubliees:etain_brut run say Objets etain OK
+
+# Outils en bronze : ils existent et sont bien reconnus comme pioche / hache / pelle / houe par Minecraft.
+item replace block 5 100 5 container.2 with terresoubliees:pioche_bronze
+item replace block 5 100 5 container.3 with terresoubliees:hache_bronze
+item replace block 5 100 5 container.4 with terresoubliees:pelle_bronze
+item replace block 5 100 5 container.5 with terresoubliees:houe_bronze
+execute if items block 5 100 5 container.2 #minecraft:pickaxes if items block 5 100 5 container.3 #minecraft:axes if items block 5 100 5 container.4 #minecraft:shovels if items block 5 100 5 container.5 #minecraft:hoes run say Outils bronze OK
 
 # Génération naturelle : un chunk neuf (jamais modifié par les tests) contient-il de l'étain ?
 scoreboard objectives add test dummy
@@ -24,6 +39,8 @@ execute store success score #naturel test run fill 32 -16 32 47 48 47 minecraft:
 execute store success score #naturel_haut test run fill 32 49 32 47 112 47 minecraft:air replace #c:ores/tin
 execute if score #naturel test matches 1 run say Filon naturel OK
 execute unless score #naturel test matches 1 if score #naturel_haut test matches 1 run say Filon naturel OK
+execute store success score #argent test run fill 32 -64 32 47 32 47 minecraft:air replace #c:ores/silver
+execute if score #argent test matches 1 run say Filon argent OK
 
 # Placement direct d'un filon dans un cube de pierre.
 forceload add 64 64 79 79

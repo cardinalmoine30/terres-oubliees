@@ -1,9 +1,22 @@
 {
+  "block.terresoubliees.bloc_argent": "Bloc d'argent",
+  "block.terresoubliees.bloc_argent_brut": "Bloc d'argent brut",
+  "block.terresoubliees.bloc_bronze": "Bloc de bronze",
   "block.terresoubliees.bloc_etain": "Bloc d'étain",
   "block.terresoubliees.bloc_etain_brut": "Bloc d'étain brut",
+  "block.terresoubliees.minerai_argent": "Minerai d'argent",
+  "block.terresoubliees.minerai_argent_profond": "Minerai d'argent des abîmes",
   "block.terresoubliees.minerai_etain": "Minerai d'étain",
   "block.terresoubliees.minerai_etain_profond": "Minerai d'étain des abîmes",
+  "item.terresoubliees.argent_brut": "Argent brut",
   "item.terresoubliees.etain_brut": "Étain brut",
+  "item.terresoubliees.hache_bronze": "Hache en bronze",
+  "item.terresoubliees.houe_bronze": "Houe en bronze",
+  "item.terresoubliees.lingot_argent": "Lingot d'argent",
+  "item.terresoubliees.lingot_bronze": "Lingot de bronze",
   "item.terresoubliees.lingot_etain": "Lingot d'étain",
+  "item.terresoubliees.pelle_bronze": "Pelle en bronze",
+  "item.terresoubliees.pioche_bronze": "Pioche en bronze",
+  "itemGroup.terresoubliees.outils": "Terres Oubliées — Outils",
   "itemGroup.terresoubliees.ressources": "Terres Oubliées — Ressources"
 }

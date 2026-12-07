@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": [
+    "terresoubliees:minerai_argent",
+    "terresoubliees:minerai_argent_profond"
+  ],
+  "result": {
+    "id": "terresoubliees:lingot_argent"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}
