@@ -176,7 +176,9 @@ def generer(racine: Path, vanilla: Path):
         d.setdefault("attributes", {})["minecraft:visual/sky_color"] = b["ciel"]
         d.setdefault("effects", {})["water_color"] = b["eau"]
         minerais = d["features"][6] if len(d["features"]) > 6 else []
-        for m in b["minerais"]:
+        # Ordre alphabétique obligatoire : les modificateurs de biomes de NeoForge ajoutent ces minerais aux biomes
+        # de Minecraft dans cet ordre, et un même couple de caractéristiques doit garder le même ordre partout.
+        for m in sorted(b["minerais"]):
             if f"{MODID}:{m}" not in minerais:
                 minerais.append(f"{MODID}:{m}")
         if id_ == "terres_calcinees":
