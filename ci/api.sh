@@ -14,3 +14,7 @@ for f in $(echo "$CP" | tr ':' '\n' | grep -E 'neoforge|minecraft' ); do
   unzip -l "$f" 2>/dev/null | grep -oE '[a-z/]+/(AxeItem|ShovelItem|HoeItem|PickaxeItem|DiggerItem|AbstractVillager|DimensionDataStorage|MenuProvider|AbstractContainerMenu|AbstractContainerScreen|MenuType)\.class' ;
 done | sort -u > ci-out/classes_trouvees.txt
 ls -la "$OUT"
+# Classes d'objets et de capacités d'outils (26.3 a retiré AxeItem, ShovelItem, HoeItem)
+for f in $(echo "$CP" | tr ':' '\n' | grep -E 'neoforge|minecraft' ); do
+  unzip -l "$f" 2>/dev/null | grep -oE '[A-Za-z/]+/[A-Za-z$]*(Strip|Till|Flatten|Abilit|Axe|Hoe|Shovel|Tool)[A-Za-z$]*\.class' ;
+done | sort -u > ci-out/classes_outils.txt
