@@ -57,6 +57,7 @@ kill -9 $PID 2>/dev/null || true
 
 cp logs/latest.log "$SORTIE/latest.log" 2>/dev/null || true
 cp -r crash-reports "$SORTIE/" 2>/dev/null || true
+cp -r config "$SORTIE/config" 2>/dev/null || true
 cp -r world/serverconfig "$SORTIE/serverconfig" 2>/dev/null || true
 
 # Résumé : erreurs, avertissements et tout ce qui concerne le mod
