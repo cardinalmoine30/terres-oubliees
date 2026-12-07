@@ -141,7 +141,7 @@ def generer(racine: Path, vanilla: Path):
         return {"type": "minecraft:condition", "if_true": {"type": "minecraft:biome", "biome_is": f"{MODID}:{biome}"},
                 "then_run": regle}
     def bloc(nom):
-        return {"type": "minecraft:block", "result_state": {"Name": nom}}
+        return {"type": "minecraft:block", "result_state": nom}
     surface_calcinee = {"type": "minecraft:sequence", "sequence": [
         {"type": "minecraft:condition", "if_true": "minecraft:on_floor", "then_run": {"type": "minecraft:sequence", "sequence": [
             {"type": "minecraft:condition", "if_true": {"type": "minecraft:noise_threshold", "noise": "minecraft:surface",

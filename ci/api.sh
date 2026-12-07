@@ -26,7 +26,8 @@ done | sort -u > ci-out/classes_donnees.txt
 MC=$(echo "$CP" | tr ':' '\n' | grep -E 'minecraft' | head -50 | tr '\n' ':')
 javap -c -p -cp "$CP" net.minecraft.world.item.Items 2>/dev/null | grep -B40 'Item\$Properties.spear' | grep -E 'ldc|fconst|getstatic|spear|bipush|sipush|SPEAR' > ci-out/lances.txt || true
 javap -c -p -cp "$CP" net.minecraft.world.item.Items 2>/dev/null | grep -B6 -A3 'sword:' | head -60 > ci-out/epees.txt || true
-# Données de génération du monde de Minecraft (base de l'île d'Eldoria)
+# Données de génération du monde de Minecraft (base de l'île d'Eldoria) : seulement sur demande (EXTRAIRE_VANILLA=1)
+if [ "${EXTRAIRE_VANILLA:-0}" = "1" ]; then
 mkdir -p ci-out/vanilla
 for f in $(echo "$CP" | tr ':' '\n' | grep -E 'minecraft|neoforge|client|server' ); do
   if unzip -l "$f" 2>/dev/null | grep -q 'data/minecraft/worldgen/noise_settings/overworld.json'; then
@@ -36,6 +37,7 @@ for f in $(echo "$CP" | tr ':' '\n' | grep -E 'minecraft|neoforge|client|server'
   fi
 done
 (cd ci-out/vanilla && find . -type f | wc -l > nombre.txt)
+fi
 # Champs JSON des paramètres de climat (format de la liste explicite de biomes)
 for f in $(echo "$CP" | tr ':' '\n' | grep -E 'minecraft' ); do
   unzip -l "$f" 2>/dev/null | grep -oE 'net/minecraft/[A-Za-z/]+/(Climate|MultiNoiseBiomeSource|NoiseRouter|MultiNoiseBiomeSourceParameterList)[A-Za-z$]*\.class' ;

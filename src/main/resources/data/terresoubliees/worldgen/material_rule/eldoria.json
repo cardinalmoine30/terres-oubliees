@@ -35,9 +35,7 @@
                         },
                         "then_run": {
                           "type": "minecraft:block",
-                          "result_state": {
-                            "Name": "minecraft:magma_block"
-                          }
+                          "result_state": "minecraft:magma_block"
                         }
                       },
                       {
@@ -50,16 +48,12 @@
                         },
                         "then_run": {
                           "type": "minecraft:block",
-                          "result_state": {
-                            "Name": "minecraft:basalt"
-                          }
+                          "result_state": "minecraft:basalt"
                         }
                       },
                       {
                         "type": "minecraft:block",
-                        "result_state": {
-                          "Name": "minecraft:blackstone"
-                        }
+                        "result_state": "minecraft:blackstone"
                       }
                     ]
                   }
@@ -69,9 +63,7 @@
                   "if_true": "minecraft:under_floor",
                   "then_run": {
                     "type": "minecraft:block",
-                    "result_state": {
-                      "Name": "minecraft:blackstone"
-                    }
+                    "result_state": "minecraft:blackstone"
                   }
                 }
               ]
@@ -102,16 +94,12 @@
                         },
                         "then_run": {
                           "type": "minecraft:block",
-                          "result_state": {
-                            "Name": "minecraft:packed_ice"
-                          }
+                          "result_state": "minecraft:packed_ice"
                         }
                       },
                       {
                         "type": "minecraft:block",
-                        "result_state": {
-                          "Name": "minecraft:snow_block"
-                        }
+                        "result_state": "minecraft:snow_block"
                       }
                     ]
                   }
@@ -121,9 +109,7 @@
                   "if_true": "minecraft:under_floor",
                   "then_run": {
                     "type": "minecraft:block",
-                    "result_state": {
-                      "Name": "minecraft:snow_block"
-                    }
+                    "result_state": "minecraft:snow_block"
                   }
                 }
               ]
