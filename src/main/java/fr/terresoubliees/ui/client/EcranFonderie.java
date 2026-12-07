@@ -57,7 +57,7 @@ public class EcranFonderie extends AbstractContainerScreen<MenuFonderie> {
 
         // Flamme : hauteur = chaleur restante
         int fx = l + MenuFonderie.X_COMBUSTIBLE + 1;
-        int fy = t + MenuFonderie.Y_COMBUSTIBLE - 17;
+        int fy = t + MenuFonderie.Y_COMBUSTIBLE - 15;
         g.fill(fx, fy, fx + 14, fy + 14, CASE);
         int h = this.menu.chaleur(14);
         if (h > 0) {
@@ -78,7 +78,8 @@ public class EcranFonderie extends AbstractContainerScreen<MenuFonderie> {
             }
         }
         // Creuset sous les ingrédients
-        g.fill(l + 40, t + 37, l + 78, t + 41, this.menu.chauffe() ? BRAISE : BORD_SOMBRE);
+        // Creuset : fine barre sous les ingrédients, au-dessus de la flamme
+        g.fill(l + 38, t + 35, l + 80, t + 37, this.menu.chauffe() ? BRAISE : BORD_SOMBRE);
 
         carnet(g, l + this.imageWidth + 4, t);
     }

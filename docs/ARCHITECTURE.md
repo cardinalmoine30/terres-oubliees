@@ -52,6 +52,26 @@ Pour ajouter un métal : une ligne dans `outils/generer_ressources.py` **et** da
 Les textures sont dessinées par le script (aucune texture de Mojang n'est copiée) ; tu peux les remplacer par les tiennes
 dans `src/main/resources/assets/terresoubliees/textures/` (pense alors à retirer le métal du script pour ne pas les écraser).
 
+## Textures HD en pixel art
+
+Toutes les textures du mod sont en **pixel art haute définition** : objets et blocs en **128×128**, habitant et armures
+portées en ×4 (256×256 et 256×128). Elles sont produites par `outils/hd/` :
+
+- `moteur.py` : chaque objet est une pile de pièces (forme, relief en biseau / bombé / facette, matière) éclairées
+  (lumière en haut à gauche, reflets, reflet d'environnement des métaux, ombres de contact), puis une passe
+  **pixel art** donne à chaque pixel une couleur exacte de la palette de sa matière et un contour d'un pixel ;
+- `objets.py` : dessins des objets et palettes à décalage de teinte (ombres froides, lumières chaudes) ;
+- `blocs.py` : blocs raccordables (roche, minerais, plaques rivetées, cristaux facettés, briques, fonderie…) ;
+- `portes.py` : armures portées et habitant (disposition « box UV » de Minecraft, ×4).
+
+```
+python3 outils/generer_ressources.py .                         # modèles, recettes, textures de base
+python3 outils/generer_monde.py . <données de Minecraft>      # monde d'Eldoria
+python3 outils/hd/generer_hd.py .                             # remplace toutes les textures par les versions HD
+```
+
+`generer_hd.py` s'arrête en erreur si une texture du mod n'a pas de version HD.
+
 ## Monde d'Eldoria (phase 2)
 
 Le type de monde « Eldoria » est entièrement en données, produit par `outils/generer_monde.py` à partir des fichiers

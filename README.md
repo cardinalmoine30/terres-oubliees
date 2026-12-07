@@ -9,7 +9,7 @@ Mod Minecraft médiéval-fantastique : explorez une île immense, fondez un vill
 | Minecraft | Java Edition **26.3** |
 | Chargeur | **NeoForge** 26.3.0.115 |
 | Dépendance | GeckoLib (déjà incluse dans le .jar) |
-| Version | 0.2.1 — phase 2, lot 1 |
+| Version | 0.1.1 — version de test (pixel art HD) |
 
 ## Jouer à la version de développement
 

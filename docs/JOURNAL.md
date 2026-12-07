@@ -175,3 +175,20 @@ centre tempéré, mer profonde à 9 000 blocs.
 - Minerais du GDD : fer gelé, cristal d'éther, minerai de nuit, fer volcanique, soufre.
 - Puis le lot 3 : premières structures (ruines, tours de guet, forges abandonnées) et grottes spéciales.
 
+---
+
+## 0.1.1 (version de test) — Phase 2, lot 2 et refonte visuelle HD
+
+Numérotation remise à 0.1.1 à la demande du joueur pour la première version de test publique.
+
+**Travail effectué**
+- **Refonte visuelle complète en pixel art HD** : objets et blocs en 128×128, habitant et armures portées ×4 ;
+  moteur de rendu (relief, éclairage, matières) suivi d'une passe pixel art à palettes à décalage de teinte.
+- **Ressources des biomes d'Eldoria** : fer gelé, nocturnite (minerai de nuit), fer volcanique ; cristal de givre,
+  éclat d'éther, soufre ; pierre de givre, mycélium luminescent, roche calcinée (surfaces et sols de grottes).
+- **Carte du monde** : commande de développement `/terresoubliees carte` (console), dessinée par le générateur.
+- Écran de la fonderie : la barre du creuset ne chevauche plus la flamme.
+
+**Tests** : serveur de test dans un monde Eldoria, tous les tests verts (blocs, objets, fonderie, équipement,
+bûcheron, géographie, fer gelé naturel au nord, carte écrite).
+
