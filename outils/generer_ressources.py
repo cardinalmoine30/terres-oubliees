@@ -573,9 +573,9 @@ def butin_dalle(id_bloc: str) -> dict:
             "entries": [{
                 "type": "minecraft:item", "name": f"{MODID}:{id_bloc}",
                 "modifier": [
-                    {"type": "minecraft:set_count", "count": 2, "add": False,
-                     "condition": {"type": "minecraft:block_state_property", "block": f"{MODID}:{id_bloc}",
-                                   "properties": {"type": "double"}}},
+                    {"type": "minecraft:set_count", "count": 2,
+                     "condition": {"type": "minecraft:match_block", "blocks": f"{MODID}:{id_bloc}",
+                                   "state": {"type": "double"}}},
                     {"type": "minecraft:explosion_decay"},
                 ],
             }],

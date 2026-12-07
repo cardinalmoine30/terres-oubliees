@@ -11,11 +11,10 @@
             {
               "type": "minecraft:set_count",
               "count": 2,
-              "add": false,
               "condition": {
-                "type": "minecraft:block_state_property",
-                "block": "terresoubliees:moellons_moussus_dalle",
-                "properties": {
+                "type": "minecraft:match_block",
+                "blocks": "terresoubliees:moellons_moussus_dalle",
+                "state": {
                   "type": "double"
                 }
               }
