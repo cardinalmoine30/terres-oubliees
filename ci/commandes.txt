@@ -16,6 +16,20 @@ item replace block 5 100 5 container.0 with terresoubliees:lingot_etain 64
 item replace block 5 100 5 container.1 with terresoubliees:etain_brut 64
 execute if items block 5 100 5 container.0 terresoubliees:lingot_etain if items block 5 100 5 container.1 terresoubliees:etain_brut run say Objets etain OK
 
-# La génération du filon fonctionne (le placement peut échouer s'il n'y a pas de pierre : seul le chargement compte).
-place feature terresoubliees:minerai_etain 8 10 8
+# Génération naturelle : un chunk neuf (jamais modifié par les tests) contient-il de l'étain ?
+scoreboard objectives add test dummy
+forceload add 32 32 47 47
+attendre 5
+execute store success score #naturel test run fill 32 -16 32 47 48 47 minecraft:air replace #c:ores/tin
+execute store success score #naturel_haut test run fill 32 49 32 47 112 47 minecraft:air replace #c:ores/tin
+execute if score #naturel test matches 1 run say Filon naturel OK
+execute unless score #naturel test matches 1 if score #naturel_haut test matches 1 run say Filon naturel OK
+
+# Placement direct d'un filon dans un cube de pierre.
+forceload add 64 64 79 79
+attendre 3
+fill 64 150 64 79 165 79 minecraft:stone
+place feature terresoubliees:minerai_etain 72 157 72
+execute store success score #place test run fill 64 150 64 79 165 79 minecraft:air replace terresoubliees:minerai_etain
+execute if score #place test matches 1 run say Filon place OK
 say Fin des tests

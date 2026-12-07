@@ -78,5 +78,7 @@ if grep -E 'WARN|ERROR' "$SORTIE/console.log" | grep -q 'terresoubliees'; then
 fi
 grep -q 'Blocs etain OK' "$SORTIE/console.log" || echec "les blocs d'étain ne se posent pas"
 grep -q 'Objets etain OK' "$SORTIE/console.log" || echec "les objets d'étain n'existent pas"
+grep -q 'Filon naturel OK' "$SORTIE/console.log" || echec "aucun minerai d'étain généré naturellement"
+grep -q 'Filon place OK' "$SORTIE/console.log" || echec "le filon d'étain ne se place pas dans la pierre"
 grep -q 'Fin des tests' "$SORTIE/console.log" || echec "les commandes de test ne sont pas allées au bout"
 echo "Serveur de test OK"

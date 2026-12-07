@@ -23,7 +23,7 @@ Le fichier `TerresOubliees.mrpack` de la même release s'importe directement dan
 
 | Phase | Contenu | État |
 |---|---|---|
-| 0 | Préparation technique | ✅ (en attente de la première compilation) |
+| 0 | Préparation technique | ✅ |
 | 1 | Fondations : ressources, outils, équipement | 🟡 commencée (étain) |
 | 2 | L'île et les 5 premiers biomes | ⬜ |
 | 3 | Villages, habitants, production | ⬜ |

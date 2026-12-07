@@ -23,11 +23,12 @@ Comptes rendus au format défini par le GDD (section 32).
 
 **Tests**
 - Compilation : deux échecs (`ModConfig.Type.COMMON` puis `SERVER` n'existent plus en 26.3), corrigé avec `SYNCED`.
-- Tests serveur prévus : blocs, objets, filon, absence d'erreur liée au mod.
+- Serveur de test 26.3 : blocs posés, objets créés, minerai présent dans un chunk généré naturellement,
+  filon placé dans la pierre, aucun avertissement ni erreur lié au mod.
 
 **État du projet**
-- Terminé : structure, configuration, étain (sous réserve de la CI).
-- En cours : validation par la CI, puis test en jeu par le joueur.
+- Terminé : structure, configuration, étain — compilés et testés sur serveur.
+- En cours : test en jeu (client) par le joueur.
 - Restant : tout le reste de la phase 1, puis phases 2 à 8.
 
 **Prochaine étape — Phase 1 : fondations**
