@@ -2,7 +2,7 @@
   "type": "minecraft:add",
   "left": {
     "type": "minecraft:mul",
-    "left": 0.9,
+    "left": 0.7,
     "right": {
       "type": "minecraft:gradient",
       "axis": "z",
@@ -14,7 +14,7 @@
   },
   "right": {
     "type": "minecraft:mul",
-    "left": 0.3,
+    "left": 0.55,
     "right": {
       "type": "minecraft:noise",
       "noise": "minecraft:temperature",
