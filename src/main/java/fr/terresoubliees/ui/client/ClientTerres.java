@@ -1,10 +1,15 @@
 package fr.terresoubliees.ui.client;
 
+import com.geckolib.renderer.GeoEntityRenderer;
+import fr.terresoubliees.citizens.Habitant;
+import fr.terresoubliees.citizens.ModHabitants;
 import fr.terresoubliees.core.TerresOubliees;
 import fr.terresoubliees.ui.ModMenus;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 /** Partie client uniquement (jamais chargée sur un serveur) : écrans des menus, puis rendus des créatures. */
@@ -15,5 +20,12 @@ public final class ClientTerres {
     @SubscribeEvent
     static void ecrans(RegisterMenuScreensEvent evenement) {
         evenement.register(ModMenus.FONDERIE.get(), EcranFonderie::new);
+    }
+
+    /** Rendu GeckoLib des habitants : modèle, texture et animations dans assets/terresoubliees/geckolib et textures/entity. */
+    @SubscribeEvent
+    static void rendus(EntityRenderersEvent.RegisterRenderers evenement) {
+        evenement.registerEntityRenderer(ModHabitants.HABITANT.get(),
+                ctx -> new GeoEntityRenderer<Habitant, LivingEntityRenderState>(ctx, ModHabitants.HABITANT.get()));
     }
 }

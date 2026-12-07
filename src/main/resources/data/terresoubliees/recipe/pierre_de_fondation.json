@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#B#",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:stone_bricks",
+    "B": "#minecraft:banners"
+  },
+  "result": {
+    "id": "terresoubliees:pierre_de_fondation",
+    "count": 1
+  }
+}

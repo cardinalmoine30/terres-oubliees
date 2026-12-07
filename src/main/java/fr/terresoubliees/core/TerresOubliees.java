@@ -3,6 +3,7 @@ package fr.terresoubliees.core;
 import com.mojang.logging.LogUtils;
 import fr.terresoubliees.blocks.ModBlocs;
 import fr.terresoubliees.blocks.ModEntitesBloc;
+import fr.terresoubliees.citizens.ModHabitants;
 import fr.terresoubliees.config.Configuration;
 import fr.terresoubliees.items.ModObjets;
 import fr.terresoubliees.ui.ModMenus;
@@ -34,6 +35,7 @@ public final class TerresOubliees {
         ModObjets.enregistrer(busMod);
         ModEntitesBloc.enregistrer(busMod);
         ModMenus.enregistrer(busMod);
+        ModHabitants.enregistrer(busMod);
         OngletsCreatifs.enregistrer(busMod);
 
         busMod.addListener(this::preparationCommune);

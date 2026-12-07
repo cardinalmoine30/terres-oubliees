@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "terresoubliees:block/pierre_de_fondation_dessus",
+    "bottom": "terresoubliees:block/pierre_de_fondation",
+    "side": "terresoubliees:block/pierre_de_fondation"
+  }
+}

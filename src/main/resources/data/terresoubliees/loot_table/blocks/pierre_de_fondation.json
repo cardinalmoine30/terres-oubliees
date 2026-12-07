@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "terresoubliees:pierre_de_fondation"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "terresoubliees:blocks/pierre_de_fondation"
+}

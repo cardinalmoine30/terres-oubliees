@@ -62,6 +62,23 @@ execute if items block 12 100 12 container.3 terresoubliees:lingot_bronze run sa
 execute if items block 14 100 14 container.3 terresoubliees:lingot_acier run say Fonderie acier OK
 execute unless items block 12 100 12 container.0 * unless items block 12 100 12 container.1 * run say Fonderie consomme OK
 
+# Village : pierre de fondation + coffre, un arbre à 6 blocs, un habitant bûcheron rattaché au village.
+forceload add 96 96 111 111
+attendre 3
+fill 94 99 94 113 99 113 minecraft:grass_block
+fill 94 100 94 113 112 113 minecraft:air
+setblock 100 100 100 terresoubliees:pierre_de_fondation
+setblock 101 100 100 minecraft:chest
+fill 105 103 105 107 105 107 minecraft:oak_leaves[persistent=true]
+fill 106 100 106 106 104 106 minecraft:oak_log
+summon terresoubliees:habitant 100.5 100 102.5 {Nom:"Testeur",Metier:"bucheron",Village:[I;100,100,100]}
+attendre 2
+execute if entity @e[type=terresoubliees:habitant,name=Testeur] run say Habitant OK
+summon terresoubliees:habitant 97.5 100 97.5
+attendre 70
+execute if items block 101 100 100 container.* minecraft:oak_log run say Bucheron OK
+execute unless block 106 100 106 minecraft:oak_log run say Arbre coupe OK
+
 # Génération naturelle : un chunk neuf (jamais modifié par les tests) contient-il de l'étain ?
 scoreboard objectives add test dummy
 forceload add 32 32 47 47

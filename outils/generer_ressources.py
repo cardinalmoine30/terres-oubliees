@@ -566,6 +566,199 @@ def generer_equipement(assets, data, rec, q, couleurs_par_metal, noms_metaux, la
     lang_fr[f"itemGroup.{MODID}.equipement"] = "Terres Oubliées — Équipement"
     lang_en[f"itemGroup.{MODID}.equipement"] = "Forgotten Lands — Equipment"
 
+
+# ---------------------------------------------------------------------------------------------- village
+
+PEAU = ((0xB0, 0x7A, 0x56, 255), (0xC8, 0x92, 0x6A, 255))
+CHEVEUX = ((0x3A, 0x26, 0x16, 255), (0x52, 0x36, 0x20, 255))
+TUNIQUE = ((0x3E, 0x52, 0x2E, 255), (0x56, 0x6E, 0x3C, 255))
+CEINTURE = (0x4A, 0x30, 0x1A, 255)
+BOUCLE = (0xC8, 0xA0, 0x40, 255)
+CHAUSSES = ((0x5A, 0x48, 0x36, 255), (0x6E, 0x5A, 0x44, 255))
+BOTTES = ((0x2E, 0x22, 0x18, 255), (0x40, 0x30, 0x22, 255))
+
+
+def _peindre(img, x, y, w, h, couleur_par_ligne, graine):
+    r = random.Random(graine)
+    for j in range(h):
+        c = couleur_par_ligne(j)
+        if c is None:
+            continue
+        sombre, clair = c
+        for i in range(w):
+            img.putpixel((x + i, y + j), clair if r.random() < 0.3 else sombre)
+
+
+def _boite_couleurs(img, u, v, w, h, d, couleur_par_ligne, graine, dessus=None, dessous=None):
+    """Peint les six faces d'une boîte (disposition « box UV » standard) avec une couleur par ligne."""
+    _peindre(img, u + d, v, w, d, lambda j: dessus or couleur_par_ligne(0), graine)
+    _peindre(img, u + d + w, v, w, d, lambda j: dessous or couleur_par_ligne(h - 1), graine + 1)
+    for k, (fx, fw) in enumerate(((u, d), (u + d, w), (u + d + w, d), (u + d + w + d, w))):
+        _peindre(img, fx, v + d, fw, h, couleur_par_ligne, graine + 2 + k)
+
+
+def texture_habitant() -> Image.Image:
+    """Texture 64x64 de l'habitant : villageois en tunique verte, ceinture de cuir, chausses et bottes."""
+    img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    # Tête (0,0) 8x8x8 : cheveux sur le dessus et l'arrière, visage devant
+    _boite_couleurs(img, 0, 0, 8, 8, 8, lambda j: CHEVEUX if j < 2 else PEAU, 11, dessus=CHEVEUX)
+    _peindre(img, 24, 8, 8, 8, lambda j: CHEVEUX if j < 6 else PEAU, 12)  # arrière de la tête
+    for x, y, c in [(10, 12, (0x24, 0x34, 0x52, 255)), (13, 12, (0x24, 0x34, 0x52, 255)),
+                    (11, 14, (0x8A, 0x56, 0x3A, 255)), (12, 14, (0x8A, 0x56, 0x3A, 255))]:
+        img.putpixel((x, y), c)  # yeux et bouche
+    # Torse (16,16) 8x12x4 : tunique, ceinture à la ligne 8
+    _boite_couleurs(img, 16, 16, 8, 12, 4, lambda j: ((CEINTURE, CEINTURE) if j == 8 else TUNIQUE), 21)
+    img.putpixel((23, 28), BOUCLE)
+    img.putpixel((24, 28), BOUCLE)
+    # Bras (40,16) et (32,48) 4x12x4 : manches de tunique puis mains
+    for u, v, g in ((40, 16, 31), (32, 48, 32)):
+        _boite_couleurs(img, u, v, 4, 12, 4, lambda j: PEAU if j >= 9 else TUNIQUE, g)
+    # Jambes (0,16) et (16,48) 4x12x4 : chausses puis bottes
+    for u, v, g in ((0, 16, 41), (16, 48, 42)):
+        _boite_couleurs(img, u, v, 4, 12, 4, lambda j: BOTTES if j >= 8 else CHAUSSES, g, dessous=BOTTES)
+    return img
+
+
+def modele_habitant() -> dict:
+    """Modèle GeckoLib (géométrie Bedrock 1.12) d'un humanoïde, en « box UV » sur une texture 64x64."""
+    def os(nom, parent, pivot, origine, taille, uv):
+        return {"name": nom, "parent": parent, "pivot": pivot,
+                "cubes": [{"origin": origine, "size": taille, "uv": uv}]}
+    return {
+        "format_version": "1.12.0",
+        "minecraft:geometry": [{
+            "description": {"identifier": "geometry.habitant", "texture_width": 64, "texture_height": 64,
+                            "visible_bounds_width": 2, "visible_bounds_height": 3, "visible_bounds_offset": [0, 1.5, 0]},
+            "bones": [
+                {"name": "root", "pivot": [0, 0, 0]},
+                os("body", "root", [0, 24, 0], [-4, 12, -2], [8, 12, 4], [16, 16]),
+                os("head", "body", [0, 24, 0], [-4, 24, -4], [8, 8, 8], [0, 0]),
+                os("right_arm", "body", [-5, 22, 0], [-8, 12, -2], [4, 12, 4], [40, 16]),
+                os("left_arm", "body", [5, 22, 0], [4, 12, -2], [4, 12, 4], [32, 48]),
+                os("right_leg", "root", [-2, 12, 0], [-4, 0, -2], [4, 12, 4], [0, 16]),
+                os("left_leg", "root", [2, 12, 0], [0, 0, -2], [4, 12, 4], [16, 48]),
+            ],
+        }],
+    }
+
+
+def animations_habitant() -> dict:
+    """Animations : repos (léger balancement), marche (bras et jambes opposés), coupe (coup de hache du bras droit)."""
+    def rot(*cles):
+        return {"rotation": {f"{t:.2f}": [a, 0, 0] for t, a in cles}}
+    return {
+        "format_version": "1.8.0",
+        "animations": {
+            "misc.idle": {"loop": True, "animation_length": 3.0, "bones": {
+                "right_arm": rot((0, 0), (1.5, -3), (3, 0)), "left_arm": rot((0, 0), (1.5, 3), (3, 0)),
+                "head": rot((0, 0), (1.5, 2), (3, 0))}},
+            "move.walk": {"loop": True, "animation_length": 1.0, "bones": {
+                "right_leg": rot((0, 30), (0.5, -30), (1, 30)), "left_leg": rot((0, -30), (0.5, 30), (1, -30)),
+                "right_arm": rot((0, -25), (0.5, 25), (1, -25)), "left_arm": rot((0, 25), (0.5, -25), (1, 25))}},
+            "attack.swing": {"loop": False, "animation_length": 0.5, "bones": {
+                "right_arm": rot((0, 0), (0.15, -110), (0.35, 10), (0.5, 0)),
+                "body": {"rotation": {"0.00": [0, 0, 0], "0.20": [0, 12, 0], "0.50": [0, 0, 0]}}}},
+        },
+    }
+
+
+def faces_fondation(graine):
+    """Pierre de fondation : pierre taillée ; dessus gravé d'un écu doré, côtés avec une plaque."""
+    r = random.Random(graine)
+    cote = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            c = r.choice(PIERRE[1:])
+            if y in (0, 15) or x in (0, 15):
+                c = PIERRE[0] if (y == 15 or x == 15) else PIERRE[2]
+            cote.putpixel((x, y), c)
+    for x in range(4, 12):
+        for y in range(5, 11):
+            cote.putpixel((x, y), (0x5A, 0x5A, 0x60, 255) if x in (4, 11) or y in (5, 10) else (0x7A, 0x7A, 0x80, 255))
+    for x in range(6, 10):
+        cote.putpixel((x, 7), BOUCLE)
+        cote.putpixel((x, 8), (0x9A, 0x78, 0x30, 255))
+    dessus = cote.copy()
+    for y in range(3, 13):
+        for x in range(3, 13):
+            dessus.putpixel((x, y), r.choice(PIERRE[1:]))
+    ecu = {(x, y) for y in range(4, 12) for x in range(5, 11) if not (y >= 9 and abs(x - 7.5) > 12 - y)}
+    for (x, y) in ecu:
+        bord = any((x + dx, y + dy) not in ecu for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+        dessus.putpixel((x, y), BOUCLE if bord else (0x2E, 0x46, 0x6A, 255))
+    for (x, y) in [(7, 6), (8, 6), (7, 7), (8, 7), (6, 7), (9, 7), (7, 8), (8, 8)]:
+        dessus.putpixel((x, y), (0xE8, 0xD6, 0xB0, 255))
+    return cote, dessus
+
+
+def generer_village(assets, data, rec, q, lang_fr, lang_en, pioche):
+    # Habitant : modèle, animations et texture GeckoLib
+    ecrire_json(assets / "geckolib/models/entity/habitant.geo.json", modele_habitant())
+    ecrire_json(assets / "geckolib/animations/entity/habitant.animation.json", animations_habitant())
+    ecrire_png(assets / "textures/entity/habitant.png", texture_habitant())
+
+    # Pierre de fondation
+    cote, dessus = faces_fondation(8001)
+    ecrire_png(assets / "textures/block/pierre_de_fondation.png", cote)
+    ecrire_png(assets / "textures/block/pierre_de_fondation_dessus.png", dessus)
+    ecrire_json(assets / "models/block/pierre_de_fondation.json", {
+        "parent": "minecraft:block/cube_bottom_top",
+        "textures": {"top": q("block/pierre_de_fondation_dessus"), "bottom": q("block/pierre_de_fondation"),
+                     "side": q("block/pierre_de_fondation")}})
+    ecrire_json(assets / "blockstates/pierre_de_fondation.json",
+                {"variants": {"": {"model": q("block/pierre_de_fondation")}}})
+    ecrire_json(assets / "items/pierre_de_fondation.json",
+                {"model": {"type": "minecraft:model", "model": q("block/pierre_de_fondation")}})
+    ecrire_json(data / "loot_table/blocks/pierre_de_fondation.json", butin_simple("pierre_de_fondation"))
+    ecrire_json(rec / "pierre_de_fondation.json", {
+        "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["#B#", "###"],
+        "key": {"#": "minecraft:stone_bricks", "B": "#minecraft:banners"},
+        "result": {"id": q("pierre_de_fondation"), "count": 1}})
+    pioche.append("pierre_de_fondation")
+
+    lang_fr.update({
+        f"block.{MODID}.pierre_de_fondation": "Pierre de fondation",
+        f"entity.{MODID}.habitant": "Habitant",
+        f"metier.{MODID}.sans_metier": "Sans métier",
+        f"metier.{MODID}.bucheron": "Bûcheron",
+        f"niveau.{MODID}.1": "Campement", f"niveau.{MODID}.2": "Hameau", f"niveau.{MODID}.3": "Village",
+        f"niveau.{MODID}.4": "Bourg fortifié", f"niveau.{MODID}.5": "Cité",
+        f"message.{MODID}.village.fonde": "⚑ Vous fondez le campement de %s.",
+        f"message.{MODID}.village.aide": "Posez un coffre contre la pierre (stockage) ; clic droit avec %s pains pour recruter un habitant.",
+        f"message.{MODID}.village.titre": "⚑ %s",
+        f"message.{MODID}.village.niveau": "Niveau : %s",
+        f"message.{MODID}.village.population": "Habitants : %s / %s",
+        f"message.{MODID}.village.stock": "Bois en stock : %s bûches",
+        f"message.{MODID}.village.sans_stockage": "Aucun stockage : posez un coffre contre la pierre de fondation.",
+        f"message.{MODID}.village.plein": "Le campement est complet (%s habitants). Il faudra l'agrandir.",
+        f"message.{MODID}.village.prix": "Il faut %s pains pour convaincre un habitant de rester.",
+        f"message.{MODID}.village.recrue": "%s rejoint %s comme %s.",
+        f"message.{MODID}.habitant.fiche": "%s, %s — %s — porte %s bûches.",
+        f"message.{MODID}.habitant.vagabond": "sans village",
+        f"message.{MODID}.habitant.village": "village en %s, %s, %s",
+    })
+    lang_en.update({
+        f"block.{MODID}.pierre_de_fondation": "Foundation Stone",
+        f"entity.{MODID}.habitant": "Villager",
+        f"metier.{MODID}.sans_metier": "Jobless",
+        f"metier.{MODID}.bucheron": "Woodcutter",
+        f"niveau.{MODID}.1": "Camp", f"niveau.{MODID}.2": "Hamlet", f"niveau.{MODID}.3": "Village",
+        f"niveau.{MODID}.4": "Fortified Town", f"niveau.{MODID}.5": "City",
+        f"message.{MODID}.village.fonde": "⚑ You found the camp of %s.",
+        f"message.{MODID}.village.aide": "Place a chest against the stone (storage); right-click with %s bread to recruit a villager.",
+        f"message.{MODID}.village.titre": "⚑ %s",
+        f"message.{MODID}.village.niveau": "Level: %s",
+        f"message.{MODID}.village.population": "Villagers: %s / %s",
+        f"message.{MODID}.village.stock": "Wood in storage: %s logs",
+        f"message.{MODID}.village.sans_stockage": "No storage: place a chest against the foundation stone.",
+        f"message.{MODID}.village.plein": "The camp is full (%s villagers). It will need to grow.",
+        f"message.{MODID}.village.prix": "It takes %s bread to convince a villager to stay.",
+        f"message.{MODID}.village.recrue": "%s joins %s as a %s.",
+        f"message.{MODID}.habitant.fiche": "%s, %s — %s — carrying %s logs.",
+        f"message.{MODID}.habitant.vagabond": "no village",
+        f"message.{MODID}.habitant.village": "village at %s, %s, %s",
+    })
+
 # ---------------------------------------------------------------------------------------------- données
 
 def butin_minerai(id_minerai: str, id_brut: str) -> dict:
@@ -772,6 +965,9 @@ def generer(racine: Path) -> None:
     # Armes et armures
     noms = {m["nom"]: (m["fr"]["metal"], m["en"]["metal"]) for m in METAUX}
     generer_equipement(assets, data, rec, q, couleurs_par_metal, noms, lang_fr, lang_en, tags_mc_objet)
+
+    # Village : pierre de fondation et habitant
+    generer_village(assets, data, rec, q, lang_fr, lang_en, pioche)
 
     # Ateliers : la fonderie (bloc orientable qui s'allume pendant la fonte)
     tex = assets / "textures/block"

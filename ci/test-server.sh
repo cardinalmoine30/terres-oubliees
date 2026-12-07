@@ -80,6 +80,9 @@ grep -q 'Blocs etain OK' "$SORTIE/console.log" || echec "les blocs d'étain ne s
 grep -q 'Objets etain OK' "$SORTIE/console.log" || echec "les objets d'étain n'existent pas"
 grep -q 'Blocs argent bronze OK' "$SORTIE/console.log" || echec "les blocs d'argent ou de bronze ne se posent pas"
 grep -q 'Outils bronze OK' "$SORTIE/console.log" || echec "les outils en bronze n'existent pas ou ne sont pas reconnus"
+for t in 'Habitant OK' 'Arbre coupe OK' 'Bucheron OK'; do
+  grep -q "$t" "$SORTIE/console.log" || echec "test du village raté : $t"
+done
 for t in 'Armes OK' 'Armure OK'; do
   grep -q "$t" "$SORTIE/console.log" || echec "test de l'équipement raté : $t"
 done

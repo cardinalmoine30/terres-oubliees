@@ -2,6 +2,7 @@ package fr.terresoubliees.blocks;
 
 import fr.terresoubliees.blocks.fonderie.BlocFonderie;
 import fr.terresoubliees.core.TerresOubliees;
+import fr.terresoubliees.village.BlocFondation;
 import fr.terresoubliees.resources.Metal;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -51,8 +52,13 @@ public final class ModBlocs {
             p -> p.mapColor(MapColor.COLOR_RED).strength(3.5F).requiresCorrectToolForDrops().sound(SoundType.STONE)
                     .lightLevel(etat -> etat.getValue(BlocFonderie.LIT) ? 13 : 0));
 
+    /** Pierre de fondation : fonde un campement et sert de cœur au village (prototype de la phase 1). */
+    public static final DeferredBlock<Block> PIERRE_DE_FONDATION = BLOCS.registerBlock("pierre_de_fondation", BlocFondation::new,
+            p -> p.mapColor(MapColor.STONE).strength(4.0F, 1200.0F).requiresCorrectToolForDrops().sound(SoundType.STONE));
+
     static {
         PAR_ID.put("fonderie", FONDERIE);
+        PAR_ID.put("pierre_de_fondation", PIERRE_DE_FONDATION);
     }
 
     private ModBlocs() {}
