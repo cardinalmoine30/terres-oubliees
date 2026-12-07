@@ -52,6 +52,34 @@ Pour ajouter un métal : une ligne dans `outils/generer_ressources.py` **et** da
 Les textures sont dessinées par le script (aucune texture de Mojang n'est copiée) ; tu peux les remplacer par les tiennes
 dans `src/main/resources/assets/terresoubliees/textures/` (pense alors à retirer le métal du script pour ne pas les écraser).
 
+## Monde d'Eldoria (phase 2)
+
+Le type de monde « Eldoria » est entièrement en données, produit par `outils/generer_monde.py` à partir des fichiers
+de génération de Minecraft 26.3 :
+
+```
+# 1. extraire les données de Minecraft (une fois) : relancer la CI avec EXTRAIRE_VANILLA=1 dans ci/api.sh,
+#    puis récupérer le dossier vanilla/ de la branche ci-logs
+# 2. générer
+python3 outils/generer_ressources.py .
+python3 outils/generer_monde.py . <dossier>/data/minecraft/worldgen
+```
+
+- **Forme de l'île** (`density_function/eldoria/continents`) : `distance_to_point` au centre, rayon 5 000 blocs,
+  transition de 600 blocs, ondulation géante de ±900 blocs (caps, golfes) et le bruit de continentalité de Minecraft
+  pour les détails ; un anneau d'îlots vers 6 750 blocs ; mer profonde au-delà.
+- **Climat** (`density_function/eldoria/temperature`) : `gradient` sur l'axe z (nord froid, sud chaud, ±4 500 blocs)
+  + 30 % du bruit de température de Minecraft.
+- Seules les fonctions de relief qui dépendent de la continentalité ou de la température sont recopiées
+  (dossier `eldoria/`) ; tout le reste réutilise Minecraft.
+- **Surfaces** (`material_rule/eldoria`) : neige et glace dans les Marches du Givre ; pierre noire, basalte et magma
+  dans les Terres Calcinées ; puis les règles de Minecraft.
+- **Biomes** : copies de biomes proches de Minecraft (plaines, forêt sombre, taïga enneigée, badlands, grottes luxuriantes)
+  avec les couleurs et les minerais d'Eldoria ; mers, plages et rivières de Minecraft.
+- **Piège** : l'ordre des caractéristiques doit être le même dans tous les biomes. Les modificateurs de biomes de
+  NeoForge ajoutent nos minerais aux biomes de Minecraft par ordre alphabétique : nos biomes doivent suivre le même
+  ordre, et une même caractéristique ne peut pas apparaître deux fois dans un biome.
+
 ## Formats de données 26.3 à respecter
 
 - Tables de butin : `"condition"` (singulier, objet avec `"type"`) et `"modifier"` à la place de `"conditions"` / `"functions"`.
@@ -60,6 +88,11 @@ dans `src/main/resources/assets/terresoubliees/textures/` (pense alors à retire
 - Tags : dossiers au singulier (`tags/block`, `tags/item`).
 - Outils : `AxeItem`, `ShovelItem`, `HoeItem` n'existent plus. Un outil = `Item::new` + `Item.Properties.pickaxe/axe/shovel/hoe/sword/spear`.
   L'enchantement dépend des tags `minecraft:pickaxes`, `axes`, `shovels`, `hoes`, `swords`.
+- Génération : `configured_feature` devient `feature` ; `surface_rule` devient `material_rule` (registre à part) ;
+  dans une règle, `result_state` est un simple identifiant de bloc ; fonctions de densité : `left`/`right`,
+  `input`, `cache`, `gradient`, `distance_to_point`, `clamp`, `sub`, `div`… ; paramètres de climat inchangés
+  (`temperature`, `humidity`, `continentalness`, `erosion`, `weirdness`, `depth`, `offset`).
+- Textures : `outils/dessin.py` (pierres, minerais, blocs) et `outils/sprites.py` (objets dessinés pixel par pixel).
 - Configuration : types `LOCAL`, `CLIENT`, `SYNCED`, `STARTUP` (plus de `COMMON` ni `SERVER`).
 - Sauvegarde : `ValueInput` / `ValueOutput` (plus de `CompoundTag` direct) ; inventaires avec
   `SimpleContainer.storeAsItemList(sortie.list("Sac", ItemStack.CODEC))`.
