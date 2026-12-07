@@ -214,3 +214,22 @@ shaders plus tard (Iris n'existe pas encore pour NeoForge 26.3).
   bardeaux ; escaliers et dalles (moellons, moellons moussus, bardeaux), recettes et tailleur de pierre.
 
 **Tests** : blocs de construction posés, escalier orienté, dalle double qui rend deux dalles, butin des escaliers.
+
+---
+
+## 0.1.3 (version de test) — armures en volume
+
+D'après le tableau d'armures du joueur. Choix validés : tout d'un coup, volume 3D (GeckoLib), bonus de set,
+mithril et adamantite en minerais rares.
+
+**Travail effectué**
+- 17 sets en volume : mithril, adamantite ; glaciaire, volcanique, forestière, marécageuse, désertique, côtière,
+  corrompue ; runique, sacrée, ancienne, ultime ; garde royale, explorateur, sorcier, tempête.
+- Modèles GeckoLib générés (cimiers, cornes, capuches, capes, tabard, épaulières, fourrures, tassettes, robe)
+  et textures peintes (lames, garnitures, lave, runes, givre, mousse, circuits, éclairs…).
+- Bonus des sets complets (vitesse, résistance, feu, gel, poison, faim, respiration, vision nocturne, force…).
+- Mithril (montagnes, Hautes Terres) et adamantite (fond du monde, Profondeurs Luminescentes).
+- Pack Rustique : armures de cuir, mailles, cuivre, fer, or, diamant et netherite repeintes (icônes et portées).
+
+**Tests** : set complet sur un porte-armure, une pièce de chacun des sets, minerais et lingots des nouveaux métaux.
+Le rendu porté (client) n'est pas testable sur le serveur de test : à vérifier en jeu.

@@ -9,14 +9,14 @@ Mod Minecraft médiéval-fantastique : explorez une île immense, fondez un vill
 | Minecraft | Java Edition **26.3** |
 | Chargeur | **NeoForge** 26.3.0.115 |
 | Dépendance | GeckoLib (déjà incluse dans le .jar) |
-| Version | 0.1.2 — version de test (style rustique 128×128) |
+| Version | 0.1.3 — version de test (armures en volume) |
 
 ![Carte d'Eldoria](docs/images/carte_eldoria.png)
 
 ## Jouer
 
 1. Installer Minecraft Java 26.3 avec NeoForge 26.3.
-2. Télécharger `terresoubliees-0.1.2.jar` dans la dernière release (onglet *Releases*).
+2. Télécharger `terresoubliees-0.1.3.jar` dans la dernière release (onglet *Releases*).
    La release **dev** contient toujours la toute dernière compilation.
 3. Le placer dans le dossier `mods` du jeu, puis créer un monde de type **« Eldoria (Terres Oubliées) »**.
 
@@ -27,6 +27,8 @@ blocs de Minecraft (pierre, bois, herbe, feuillages…) dans le style du mod. On
 Options → Packs de ressources.
 
 ## Aperçu
+
+![Armures en volume](docs/images/armures.png)
 
 ![Chaumière à pans de bois](docs/images/campement.png)
 
@@ -58,6 +60,9 @@ Options → Packs de ressources.
 - **Métaux** : étain, argent (minerais), bronze et acier (alliages).
 - **Fonderie** : bronze plus rentable qu'à la main, acier uniquement ici.
 - **Outils** en bronze et en acier ; **armes** (épée courte, épée longue, masse, lance) et **armures** en bronze et en acier.
+- **Armures en volume** (modèles GeckoLib) : 17 sets — mithril, adamantite, 7 armures régionales, 4 avancées,
+  4 spéciales — avec un bonus quand on porte le set complet ; armures de Minecraft repeintes dans le pack.
+- **Mithril** (montagnes) et **adamantite** (fond du monde) : nouveaux minerais rares.
 - **Construction médiévale** : moellons (et moussus), torchis, trois colombages (pans de bois), bardeaux ;
   escaliers et dalles de moellons et de bardeaux.
 - **Pack « Rustique »** intégré : 94 blocs de Minecraft repeints en 128×128.

@@ -85,6 +85,23 @@ correspond à aucun nom de Minecraft 26.3 (`outils/rustique/noms_vanilla.txt`). 
 **Formats 26.3 utiles** : butin des dalles doubles avec `"condition": {"type": "minecraft:match_block", "blocks": …,
 "state": {"type": "double"}}` ; `/setblock` recalcule la forme des escaliers selon les voisins.
 
+## Armures en volume (GeckoLib)
+
+Les 17 sets d'armures de `items/Armures.java` sont des `ArmureGeo` (objets GeckoLib) : leur rendu porté vient d'un
+modèle 3D commun aux quatre pièces du set, dessiné par `ui/client/RenduArmure.java` (GeckoLib 5.5.7,
+`GeoArmorRenderer` avec `getBoneNameForSegment` surchargé). Os du modèle : `casque`, `corps`, `brasDroit`,
+`brasGauche`, `jambeDroite`, `jambeGauche`, `botteDroite`, `botteGauche` ; pivots identiques au modèle humanoïde
+de Minecraft. L'apparence de Minecraft (`assets/terresoubliees/equipment/<set>.json`) n'a aucune couche.
+
+Tout est produit par `outils/armures/` :
+- `donnees.py` : les sets (recette métal + emblème, couleurs, volumes, motif, bonus) ;
+- `modeles.py` : cubes (cimier, cornes, capuche, cape, tabard, épaulières, fourrure, tassettes…), UV « boîte »
+  rangées automatiquement dans une texture 128×128 texels peinte à 4 px/texel (512×512) ;
+- `icones.py` : icônes 128×128 et armures de Minecraft repeintes pour le pack (icônes + textures portées) ;
+- `ressources.py` : objets, recettes, tags de réparation, langues (accords des adjectifs), animations vides.
+
+Bonus des sets complets : `items/BonusArmures.java` (événement `PlayerTickEvent.Post`, effets renouvelés chaque seconde).
+
 ## Monde d'Eldoria (phase 2)
 
 Le type de monde « Eldoria » est entièrement en données, produit par `outils/generer_monde.py` à partir des fichiers
