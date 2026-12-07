@@ -23,7 +23,7 @@
 | Paquet | Rôle | Phase |
 |---|---|---|
 | `core` | Point d'entrée, branchement des modules | 0 |
-| `config` | Fichier `config/terresoubliees-common.toml` | 0 |
+| `config` | Fichier `<monde>/serverconfig/terresoubliees-server.toml` (réglages par monde, décidés par le serveur) | 0 |
 | `resources` | Définitions des métaux et des raretés | 1 |
 | `blocks` | Registre des blocs | 1 |
 | `items` | Registre des objets | 1 |

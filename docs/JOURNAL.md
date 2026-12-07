@@ -12,7 +12,7 @@ Comptes rendus au format défini par le GDD (section 32).
 - Structure modulaire du GDD : `core`, `config`, `resources`, `blocks`, `items`, `ui` (actifs) et
   `world`, `village`, `citizens`, `production`, `skills`, `technology`, `economy`, `combat`, `entities`,
   `structures`, `factions`, `data` (préparés, documentés).
-- Fichier de configuration `terresoubliees-common.toml`.
+- Fichier de configuration par monde `serverconfig/terresoubliees-server.toml` (le type « common » n'existe plus dans NeoForge 26.3).
 - Première ressource : **l'étain** (minerai, minerai des abîmes, étain brut, lingot, bloc, bloc brut),
   avec textures originales, recettes (four, haut fourneau, compactage), butins (Toucher de soie, Fortune),
   tags pioche / outil en pierre / `c:`, traductions FR/EN et génération dans l'Overworld.
@@ -22,8 +22,7 @@ Comptes rendus au format défini par le GDD (section 32).
   « 50 métiers » remplacé, faute « Cabannes »).
 
 **Tests**
-- Compilation : à confirmer par le premier passage sur GitHub Actions (le réseau de l'environnement de Claude
-  ne permet pas de télécharger NeoForge).
+- Compilation : 1re tentative en échec (`ModConfig.Type.COMMON` supprimé en 26.3), corrigée en type `SERVER`.
 - Tests serveur prévus : blocs, objets, filon, absence d'erreur liée au mod.
 
 **État du projet**

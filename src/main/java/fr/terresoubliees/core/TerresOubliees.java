@@ -25,7 +25,7 @@ public final class TerresOubliees {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public TerresOubliees(IEventBus busMod, ModContainer conteneur) {
-        conteneur.registerConfig(ModConfig.Type.COMMON, Configuration.SPEC);
+        conteneur.registerConfig(ModConfig.Type.SERVER, Configuration.SPEC);
 
         // L'ordre compte : les objets de bloc ont besoin des blocs, les onglets ont besoin des deux.
         ModBlocs.enregistrer(busMod);

@@ -11,3 +11,4 @@ net.minecraft.world.level.block.entity.BlockEntity
 net.minecraft.world.level.block.EntityBlock
 net.minecraft.world.inventory.AbstractContainerMenu
 net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
+net.neoforged.fml.config.ModConfig$Type
