@@ -28,7 +28,7 @@ public class EcranFonderie extends AbstractContainerScreen<MenuFonderie> {
         this.inventoryLabelY = 166 - 94;
     }
 
-    // Textures peintes (4 pixels d'image par pixel d'interface), produites par outils/rustique/interface.py
+    // Textures peintes (2 pixels d'image par pixel d'interface), produites par outils/rustique/interface.py
     private static final Identifier FOND_PEINT = tex("fonderie");
     private static final Identifier FLAMME = tex("fonderie_flamme");
     private static final Identifier FLECHE = tex("fonderie_fleche");
@@ -46,19 +46,19 @@ public class EcranFonderie extends AbstractContainerScreen<MenuFonderie> {
         int l = this.leftPos;
         int t = this.topPos;
         g.blit(RenderPipelines.GUI_TEXTURED, FOND_PEINT, l, t, 0.0F, 0.0F, this.imageWidth, this.imageHeight,
-                this.imageWidth * 4, this.imageHeight * 4, 704, 664);
+                this.imageWidth * 2, this.imageHeight * 2, 352, 332);
 
         // Flamme : la partie allumée monte avec la chaleur restante
         int fx = l + MenuFonderie.X_COMBUSTIBLE + 1;
         int fy = t + MenuFonderie.Y_COMBUSTIBLE - 15;
         int h = this.menu.chaleur(14);
         if (h > 0) {
-            g.blit(RenderPipelines.GUI_TEXTURED, FLAMME, fx, fy + 14 - h, 0.0F, (14 - h) * 4.0F, 14, h, 56, h * 4, 56, 56);
+            g.blit(RenderPipelines.GUI_TEXTURED, FLAMME, fx, fy + 14 - h, 0.0F, (14 - h) * 2.0F, 14, h, 28, h * 2, 28, 28);
         }
         // Flèche de métal en fusion : du creuset vers le résultat
         int p = this.menu.progression(24);
         if (p > 0) {
-            g.blit(RenderPipelines.GUI_TEXTURED, FLECHE, l + 86, t + 36, 0.0F, 0.0F, p, 14, p * 4, 56, 96, 56);
+            g.blit(RenderPipelines.GUI_TEXTURED, FLECHE, l + 86, t + 36, 0.0F, 0.0F, p, 14, p * 2, 28, 48, 28);
         }
         // Creuset : la rainure rougeoie quand la fonderie chauffe
         if (this.menu.chauffe()) {
@@ -76,9 +76,9 @@ public class EcranFonderie extends AbstractContainerScreen<MenuFonderie> {
         }
         int hauteur = 20 + RecettesFonderie.TOUTES.size() * 24 + 30;
         g.blit(RenderPipelines.GUI_TEXTURED, CARNET, x, y, 0.0F, 0.0F, LARGEUR_CARNET, hauteur - 4,
-                LARGEUR_CARNET * 4, (hauteur - 4) * 4, 480, 800);
-        g.blit(RenderPipelines.GUI_TEXTURED, CARNET, x, y + hauteur - 4, 0.0F, 784.0F, LARGEUR_CARNET, 4,
-                LARGEUR_CARNET * 4, 16, 480, 800);
+                LARGEUR_CARNET * 2, (hauteur - 4) * 2, 240, 400);
+        g.blit(RenderPipelines.GUI_TEXTURED, CARNET, x, y + hauteur - 4, 0.0F, 392.0F, LARGEUR_CARNET, 4,
+                LARGEUR_CARNET * 2, 8, 240, 400);
         g.text(this.font, Component.translatable("container.terresoubliees.fonderie.recettes"), x + 6, y + 6, ENCRE, false);
         int ly = y + 20;
         for (RecettesFonderie.Recette r : RecettesFonderie.TOUTES) {

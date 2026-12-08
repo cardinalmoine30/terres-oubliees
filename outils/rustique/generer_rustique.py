@@ -22,6 +22,7 @@ sys.path.insert(0, str(ICI.parent / "armures"))
 import mod_blocs  # noqa: E402
 import pack_vanilla  # noqa: E402
 from base import image, N  # noqa: E402
+import pixel  # noqa: E402
 
 FORMAT_PACK = 97  # format des packs de ressources de Minecraft 26.3 (version.json : resource_major)
 
@@ -42,7 +43,7 @@ def blocs_du_mod(racine: Path):
     dossier = assets / "textures/block"
     cat = mod_blocs.catalogue()
     for nom, fn in cat.items():
-        sauver(vers_image(fn()), dossier / f"{nom}.png")
+        sauver(pixel.bloc(vers_image(fn())), dossier / f"{nom}.png")
     inconnues = sorted(f.stem for f in dossier.glob("*.png") if f.stem not in cat)
     if inconnues:
         sys.exit("Textures de blocs sans recette rustique : " + ", ".join(inconnues))
@@ -71,8 +72,8 @@ def pack_minecraft(racine: Path):
     for nom, fn in cat.items():
         r = fn()
         rendus[nom] = r
-        sauver(vers_image(r), dossier / f"{nom}.png")
-    mcmeta = {"pack": {"description": "Les Terres Oubliées : blocs de Minecraft en style rustique (128×128)",
+        sauver(pixel.bloc(vers_image(r)), dossier / f"{nom}.png")
+    mcmeta = {"pack": {"description": "Les Terres Oubliées : blocs de Minecraft en style rustique (32×32)",
                        "min_format": FORMAT_PACK, "max_format": FORMAT_PACK + 50}}
     (pack / "pack.mcmeta").write_text(json.dumps(mcmeta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     # icône : quatre matières du pack
@@ -97,7 +98,7 @@ def objets_et_entites(racine: Path):
     cat.update(icones.catalogue())
     for nom, (fn, *args) in cat.items():
         r = fn(*args)
-        sauver(r if isinstance(r, Image.Image) else vers_image(r), tex / "item" / f"{nom}.png")
+        sauver(pixel.objet(r if isinstance(r, Image.Image) else vers_image(r)), tex / "item" / f"{nom}.png")
     manquants = []
     for m in (assets / "models/item").glob("*.json"):
         for v in json.loads(m.read_text()).get("textures", {}).values():
@@ -111,15 +112,15 @@ def objets_et_entites(racine: Path):
         chemin = assets / "geckolib/models/item/armure" / f"{ident}.geo.json"
         chemin.parent.mkdir(parents=True, exist_ok=True)
         chemin.write_text(json.dumps(g, indent=1) + "\n", encoding="utf-8")
-        sauver(im, tex / "item/armure" / f"{ident}.png")
+        sauver(pixel.moitie(im), tex / "item/armure" / f"{ident}.png")
     import interface
     for nom, fn in interface.catalogue().items():
-        sauver(fn(), tex / "gui" / f"{nom}.png")
-    O.habitant().save(tex / "entity/habitant.png")
+        sauver(pixel.moitie(fn(), 48), tex / "gui" / f"{nom}.png")
+    sauver(pixel.moitie(O.habitant()), tex / "entity/habitant.png")
     for m in ("bronze", "acier"):
         corps, jambes = O.armure(m)
-        corps.save(tex / "entity/equipment/humanoid" / f"{m}.png")
-        jambes.save(tex / "entity/equipment/humanoid_leggings" / f"{m}.png")
+        sauver(pixel.moitie(corps), tex / "entity/equipment/humanoid" / f"{m}.png")
+        sauver(pixel.moitie(jambes), tex / "entity/equipment/humanoid_leggings" / f"{m}.png")
     return len(cat)
 
 
@@ -132,7 +133,7 @@ def armures_minecraft(racine: Path):
     for rel, im in icones.pack_vanilla().items():
         if rel.startswith("item/") and rel[5:-4] not in noms:
             sys.exit(f"Objet absent de Minecraft 26.3 : {rel}")
-        sauver(im, pack / rel)
+        sauver(pixel.objet(im) if rel.startswith("item/") else pixel.moitie(im), pack / rel)
         n += 1
     return n
 

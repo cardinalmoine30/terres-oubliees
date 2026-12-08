@@ -52,10 +52,12 @@ Pour ajouter un métal : une ligne dans `outils/generer_ressources.py` **et** da
 Les textures sont dessinées par le script (aucune texture de Mojang n'est copiée) ; tu peux les remplacer par les tiennes
 dans `src/main/resources/assets/terresoubliees/textures/` (pense alors à retirer le métal du script pour ne pas les écraser).
 
-## Style « rustique » (textures 128×128)
+## Style « rustique » (pixel art 32×32)
 
-Toutes les textures sont **peintes par programme** dans un style médiéval réaliste (pierre et mortier, bois patiné,
-mousse, torchis, métal martelé), en **128×128** pour les blocs et les objets. Rien n'est copié de Mojang.
+Toutes les textures sont **peintes par programme** dans un style médiéval (pierre et mortier, bois patiné,
+mousse, torchis, métal martelé). Elles sont peintes en grand (128 px par bloc) puis **réduites en pixel art 32×32**
+par `pixel.py` : moyenne par zones, netteté, palette limitée (16 à 22 couleurs) sans tramage, transparence franche.
+C'est ce qui donne des pixels nets « à la Minecraft » avec plus de détail que le 16×16. Rien n'est copié de Mojang.
 Tout est dans `outils/rustique/` :
 
 - `base.py` : bruits raccordables (FFT, avec `fmin` pour éviter les grandes taches répétées), Voronoï raccordable,
@@ -101,7 +103,7 @@ Tout est produit par `outils/armures/` :
 - `donnees.py` : les sets (recette métal + emblème, couleurs, bonus) ;
 - `modeles.py` : un **plan de construction par set** (`FORMES`, vocabulaire de la classe `Plan` : heaumes et
   visages, capuche, turban, chapeau, cornes, bois de cerf, couronne, auréole, panache, capes, tabard, sac à dos,
-  carapace, épaulières variées…) ; UV « boîte » rangées dans une texture 128×128 texels peinte à 4 px/texel ;
+  carapace, épaulières variées…) ; UV « boîte » rangées dans une texture 128×128 texels peinte à 4 px/texel puis réduite à 2 px/texel ;
   matières peintes (métal en lames, écailles, roche et lave, écorce, cristal, os, mousse, chitine, ardoise…) ;
 - `apercu3d.py` : petit moteur de rendu (projection orthographique + tampon de profondeur) pour les aperçus
   et pour les **icônes**, rendues depuis le modèle 3D de chaque pièce ;
