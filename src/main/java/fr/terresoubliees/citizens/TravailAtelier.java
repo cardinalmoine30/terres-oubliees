@@ -7,7 +7,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.phys.Vec3;
 
@@ -131,7 +130,7 @@ public class TravailAtelier extends Goal {
         habitant.getLookControl().setLookAt(Vec3.atCenterOf(atelier));
         compteur++;
         if (compteur % 20 == 1) {
-            habitant.swing(InteractionHand.MAIN_HAND);
+            habitant.triggerAnim("Travail", "coupe");
             SimpleParticleType particule = habitant.metier() == Metier.BOULANGER ? ParticleTypes.SMOKE : ParticleTypes.CRIT;
             niveau.sendParticles(particule, habitant.getX(), habitant.getY() + 1.2, habitant.getZ(), 6, 0.3, 0.3, 0.3, 0.02);
         }
@@ -147,7 +146,7 @@ public class TravailAtelier extends Goal {
             habitant.getNavigation().stop();
             int n = Production.artisan(niveau, habitant.fondation(), habitant.metier());
             if (n > 0) {
-                habitant.swing(InteractionHand.MAIN_HAND);
+                habitant.triggerAnim("Travail", "coupe");
                 niveau.sendParticles(ParticleTypes.HAPPY_VILLAGER, habitant.getX(), habitant.getY() + 1.8, habitant.getZ(),
                         4, 0.3, 0.2, 0.3, 0.0);
             }
