@@ -298,6 +298,7 @@ village chantier 220 230 220 etal 237 230 241 north
 village terminer 220 230 220
 execute if block 237 232 239 minecraft:red_wool run say Etal OK
 item replace block 221 230 220 container.20 with minecraft:wheat 6
+item replace block 221 230 220 container.2 with minecraft:air
 item replace block 221 230 220 container.21 with minecraft:oak_log 4
 village produire 220 230 220
 execute store result score #pain test if items block 221 230 220 container.* minecraft:bread
