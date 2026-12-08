@@ -112,6 +112,9 @@ def objets_et_entites(racine: Path):
         chemin.parent.mkdir(parents=True, exist_ok=True)
         chemin.write_text(json.dumps(g, indent=1) + "\n", encoding="utf-8")
         sauver(im, tex / "item/armure" / f"{ident}.png")
+    import interface
+    for nom, fn in interface.catalogue().items():
+        sauver(fn(), tex / "gui" / f"{nom}.png")
     O.habitant().save(tex / "entity/habitant.png")
     for m in ("bronze", "acier"):
         corps, jambes = O.armure(m)

@@ -207,4 +207,6 @@ def catalogue():
     c["spruce_leaves"] = aiguilles
     c["oak_door_bottom"] = lambda: porte(False)
     c["oak_door_top"] = lambda: porte(True)
+    import ateliers
+    c.update(ateliers.catalogue())
     return c
