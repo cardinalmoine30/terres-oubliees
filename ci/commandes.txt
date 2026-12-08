@@ -230,50 +230,50 @@ locate structure terresoubliees:campement_abandonne
 # Village : un maçon bâtit une chaumière, un fermier récolte, un garde tue un zombie.
 forceload add 208 200 239 239
 attendre 3
-fill 204 99 200 243 99 243 minecraft:grass_block
-fill 204 100 200 243 116 243 minecraft:air
-setblock 220 100 220 terresoubliees:pierre_de_fondation
-setblock 221 100 220 minecraft:chest
-item replace block 221 100 220 container.0 with terresoubliees:moellons 64
-item replace block 221 100 220 container.1 with minecraft:spruce_planks 32
-item replace block 221 100 220 container.2 with minecraft:spruce_log 16
-item replace block 221 100 220 container.3 with terresoubliees:torchis 40
-item replace block 221 100 220 container.4 with terresoubliees:colombage_croix 30
-item replace block 221 100 220 container.5 with terresoubliees:colombage_diagonale 8
-item replace block 221 100 220 container.6 with terresoubliees:colombage 16
-item replace block 221 100 220 container.7 with minecraft:glass_pane 8
-item replace block 221 100 220 container.8 with terresoubliees:bardeaux_escalier 64
-item replace block 221 100 220 container.9 with terresoubliees:bardeaux_escalier 16
-item replace block 221 100 220 container.10 with terresoubliees:bardeaux_dalle 12
-item replace block 221 100 220 container.11 with terresoubliees:moellons_dalle 4
-item replace block 221 100 220 container.12 with minecraft:spruce_door 2
-item replace block 221 100 220 container.13 with minecraft:red_bed 1
-item replace block 221 100 220 container.14 with minecraft:crafting_table 1
-item replace block 221 100 220 container.15 with minecraft:barrel 2
-item replace block 221 100 220 container.16 with minecraft:torch 8
-item replace block 221 100 220 container.17 with minecraft:bread 16
-summon terresoubliees:habitant 220.5 100 223.5 {Nom:"Pierre",Metier:"macon",Village:[I;220,100,220]}
-village chantier 220 100 220 chaumiere 220 100 228 north
-fill 210 99 230 214 99 234 minecraft:farmland
-setblock 212 99 232 minecraft:water
-fill 210 100 230 214 100 234 minecraft:wheat[age=7]
-setblock 212 100 232 minecraft:air
-summon terresoubliees:habitant 212.5 100 236.5 {Nom:"Jeanne",Metier:"fermier",Village:[I;220,100,220]}
-summon terresoubliees:habitant 226.5 100 214.5 {Nom:"Gaspard",Metier:"garde",Village:[I;220,100,220],Tags:["t_garde"]}
+fill 204 229 200 243 229 243 minecraft:grass_block
+fill 204 230 200 243 246 243 minecraft:air
+setblock 220 230 220 terresoubliees:pierre_de_fondation
+setblock 221 230 220 minecraft:chest
+item replace block 221 230 220 container.0 with terresoubliees:moellons 64
+item replace block 221 230 220 container.1 with minecraft:spruce_planks 32
+item replace block 221 230 220 container.2 with minecraft:spruce_log 16
+item replace block 221 230 220 container.3 with terresoubliees:torchis 40
+item replace block 221 230 220 container.4 with terresoubliees:colombage_croix 30
+item replace block 221 230 220 container.5 with terresoubliees:colombage_diagonale 8
+item replace block 221 230 220 container.6 with terresoubliees:colombage 16
+item replace block 221 230 220 container.7 with minecraft:glass_pane 8
+item replace block 221 230 220 container.8 with terresoubliees:bardeaux_escalier 64
+item replace block 221 230 220 container.9 with terresoubliees:bardeaux_escalier 16
+item replace block 221 230 220 container.10 with terresoubliees:bardeaux_dalle 12
+item replace block 221 230 220 container.11 with terresoubliees:moellons_dalle 4
+item replace block 221 230 220 container.12 with minecraft:spruce_door 2
+item replace block 221 230 220 container.13 with minecraft:red_bed 1
+item replace block 221 230 220 container.14 with minecraft:crafting_table 1
+item replace block 221 230 220 container.15 with minecraft:barrel 2
+item replace block 221 230 220 container.16 with minecraft:torch 8
+item replace block 221 230 220 container.17 with minecraft:bread 16
+summon terresoubliees:habitant 220.5 230 223.5 {Nom:"Pierre",Metier:"macon",Village:[I;220,230,220]}
+village chantier 220 230 220 chaumiere 220 230 228 north
+fill 210 229 230 214 229 234 minecraft:farmland
+setblock 212 229 232 minecraft:water
+fill 210 230 230 214 230 234 minecraft:wheat[age=7]
+setblock 212 230 232 minecraft:air
+summon terresoubliees:habitant 212.5 230 236.5 {Nom:"Jeanne",Metier:"fermier",Village:[I;220,230,220]}
+summon terresoubliees:habitant 226.5 230 214.5 {Nom:"Gaspard",Metier:"garde",Village:[I;220,230,220],Tags:["t_garde"]}
 item replace entity @e[tag=t_garde,limit=1] weapon.mainhand with minecraft:iron_sword
-summon minecraft:zombie 232.5 100 206.5 {Tags:["t_zombie"],PersistenceRequired:1b}
+summon minecraft:zombie 232.5 230 206.5 {Tags:["t_zombie"],PersistenceRequired:1b}
 item replace entity @e[tag=t_zombie,limit=1] armor.head with minecraft:iron_helmet
 attendre 40
-execute if block 217 99 222 terresoubliees:moellons run say Macon OK
-execute store success score #pousse test run fill 210 100 230 214 100 234 minecraft:wheat[age=1] replace minecraft:wheat[age=0]
+execute if block 217 229 222 terresoubliees:moellons run say Macon OK
+execute store success score #pousse test run fill 210 230 230 214 230 234 minecraft:wheat[age=1] replace minecraft:wheat[age=0]
 execute if score #pousse test matches 1 run say Fermier replante OK
-execute store result score #mur test run fill 210 100 230 214 100 234 minecraft:air replace minecraft:wheat[age=7]
+execute store result score #mur test run fill 210 230 230 214 230 234 minecraft:air replace minecraft:wheat[age=7]
 execute if score #mur test matches ..20 run say Fermier recolte OK
-execute if items block 221 100 220 container.* minecraft:wheat run say Diag fermier stockage OK
+execute if items block 221 230 220 container.* minecraft:wheat run say Fermier stockage OK
 execute unless entity @e[tag=t_zombie] run say Garde OK
-village terminer 220 100 220
-execute if block 220 101 228 minecraft:spruce_door[half=upper] if block 220 99 225 minecraft:spruce_planks run say Chaumiere OK
-village info 220 100 220
+village terminer 220 230 220
+execute if block 220 231 228 minecraft:spruce_door[half=upper] if block 220 229 225 minecraft:spruce_planks run say Chaumiere OK
+village info 220 230 220
 help competences
 help village
 
