@@ -35,7 +35,7 @@ SETS = {
     "adamantite": {
         "fr": "Adamantite", "de": "d'adamantite", "en": "Adamantite", "groupe": "metal",
         "recette": (T + "lingot_adamantite", None),
-        "metal": "#8e2a2a", "accent": "#2a2424", "tissu": "#3a1616", "epaulieres": "pointues", "cornes": True,
+        "metal": "#7e2626", "accent": "#2a2424", "tissu": "#3a1616", "epaulieres": "pointues", "cornes": True,
         "motif": "aretes", "jupe": True, "cape": "#7a1c1c",
     },
     "glaciaire": {
@@ -47,7 +47,7 @@ SETS = {
     "volcanique": {
         "fr": "Volcanique", "de": "volcanique", "en": "Volcanic", "groupe": "regionale",
         "recette": (T + "lingot_fer_volcanique", None),
-        "metal": "#2e2422", "accent": "#5a2a1a", "lueur": "#ff6a1a", "epaulieres": "pointues", "cornes": True,
+        "metal": "#2e2422", "accent": "#5a2a1a", "lueur": "#ff6a1a", "roche": "#3a302c", "epaulieres": "pointues", "cornes": True,
         "motif": "lave",
     },
     "forestiere": {
@@ -59,13 +59,13 @@ SETS = {
     "marecageuse": {
         "fr": "Marécageuse", "de": "marécageuse", "en": "Marsh", "groupe": "regionale",
         "recette": (T + "lingot_bronze", "minecraft:slime_ball"),
-        "metal": "#4e4a36", "accent": "#6a5a34", "tissu": "#3a3a26", "feuillage": "#5a6e2e",
+        "metal": "#4e4a36", "accent": "#6a5a34", "tissu": "#3a3a26", "feuillage": "#5a6e2e", "cuir": "#4a3e2a",
         "epaulieres": "mousse", "motif": "mousse",
     },
     "desertique": {
         "fr": "Désertique", "de": "désertique", "en": "Desert", "groupe": "regionale",
         "recette": (T + "lingot_bronze", "minecraft:rabbit_hide"),
-        "metal": "#c9a870", "accent": "#8a6236", "tissu": "#e2d2a8", "fourrure": "#d8c29a",
+        "metal": "#c9a870", "accent": "#b08a3a", "tissu": "#e2d2a8", "tissu2": "#9a3e2a", "fourrure": "#d8c29a",
         "epaulieres": "rondes", "capuche": True, "motif": "sable",
     },
     "cotiere": {
@@ -77,13 +77,14 @@ SETS = {
     "corrompue": {
         "fr": "Corrompue", "de": "corrompue", "en": "Corrupted", "groupe": "regionale",
         "recette": (T + "lingot_nocturnite", None),
-        "metal": "#2a2236", "accent": "#3e2a52", "lueur": "#b45cff", "epaulieres": "pointues",
+        "metal": "#2a2236", "accent": "#3e2a52", "lueur": "#b45cff", "cape": "#241a30", "epaulieres": "pointues",
         "motif": "veines", "cornes": True,
     },
     "runique": {
         "fr": "Runique", "de": "runique", "en": "Runic", "groupe": "avancee",
         "recette": (T + "lingot_mithril", T + "eclat_d_ether"),
-        "metal": "#2c2438", "accent": "#5a4a7a", "lueur": "#c070ff", "epaulieres": "rondes", "cimier": True,
+        "metal": "#2c2438", "accent": "#8a74b8", "tissu": "#2a2238", "cape": "#3a2a5a", "lueur": "#c070ff",
+        "epaulieres": "rondes", "cimier": True,
         "motif": "runes", "jupe": True,
     },
     "sacree": {
@@ -125,7 +126,7 @@ SETS = {
     "tempete": {
         "fr": "Tempête", "de": "de la tempête", "en": "Storm", "groupe": "speciale",
         "recette": (T + "lingot_acier", "minecraft:breeze_rod"),
-        "metal": "#2a2e36", "accent": "#9ab4cc", "fourrure": "#dfe4e8", "lueur": "#9ad6ff",
+        "metal": "#2a2e36", "accent": "#9ab4cc", "fourrure": "#dfe4e8", "lueur": "#9ad6ff", "cape": "#30343c",
         "epaulieres": "fourrure", "col": True, "motif": "eclairs", "cornes": False, "cimier": True,
     },
 }

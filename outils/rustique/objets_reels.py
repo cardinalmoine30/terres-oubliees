@@ -56,7 +56,7 @@ class IconeReelle(moteur.Icone):
             extra += moteur.bruit(T, T / 18, g) * 0.45 * ss
             mat["speculaire"] = mat.get("speculaire", 0.6) * 0.55
             mat["brillance"] = mat.get("brillance", 40) * 0.6
-        elif not cristal:
+        elif not cristal and tuple(couleurs) != tuple(O.PIERRE_NOIRE):
             extra += moteur.bruit(T, T / 40, g) * 0.8 * ss
         grain = extra if grain is None else grain + extra
         pal = reel(couleurs, 0.62 if metal else (0.85 if cristal else 0.7))
