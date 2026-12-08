@@ -1,0 +1,14 @@
+{
+ "placement": {
+  "type": "minecraft:random_spread",
+  "salt": 61107,
+  "separation": 10,
+  "spacing": 28
+ },
+ "structures": [
+  {
+   "structure": "terresoubliees:tour_ruinee",
+   "weight": 1
+  }
+ ]
+}

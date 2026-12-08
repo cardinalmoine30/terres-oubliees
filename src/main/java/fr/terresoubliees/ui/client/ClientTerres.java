@@ -4,6 +4,10 @@ import com.geckolib.renderer.GeoEntityRenderer;
 import fr.terresoubliees.citizens.Habitant;
 import fr.terresoubliees.citizens.ModHabitants;
 import fr.terresoubliees.core.TerresOubliees;
+import fr.terresoubliees.entities.Cerf;
+import fr.terresoubliees.entities.LoupDesNeiges;
+import fr.terresoubliees.entities.ModCreatures;
+import fr.terresoubliees.entities.Sanglier;
 import fr.terresoubliees.ui.ModMenus;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -27,5 +31,9 @@ public final class ClientTerres {
     static void rendus(EntityRenderersEvent.RegisterRenderers evenement) {
         evenement.registerEntityRenderer(ModHabitants.HABITANT.get(),
                 ctx -> new GeoEntityRenderer<Habitant, LivingEntityRenderState>(ctx, ModHabitants.HABITANT.get()));
+        evenement.registerEntityRenderer(ModCreatures.LOUP_DES_NEIGES.get(),
+                ctx -> new GeoEntityRenderer<LoupDesNeiges, LivingEntityRenderState>(ctx, ModCreatures.LOUP_DES_NEIGES.get()));
+        evenement.registerEntityRenderer(ModCreatures.SANGLIER.get(), ctx -> new RenduAnimal<Sanglier>(ctx, ModCreatures.SANGLIER.get()));
+        evenement.registerEntityRenderer(ModCreatures.CERF.get(), ctx -> new RenduAnimal<Cerf>(ctx, ModCreatures.CERF.get()));
     }
 }

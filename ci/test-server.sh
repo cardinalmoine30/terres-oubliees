@@ -111,5 +111,15 @@ done
 for t in 'Construction OK' 'Dalle double OK' 'Butin escalier OK'; do
   grep -q "$t" "$SORTIE/console.log" || echec "test des blocs de construction raté : $t"
 done
+for t in 'Creatures OK' 'Butin creatures OK' 'Objets village OK' 'Butin coffres OK'; do
+  grep -q "$t" "$SORTIE/console.log" || echec "test des créatures raté : $t"
+done
+for t in 'Gabarit tour OK' 'Gabarit campement OK' 'nearest terresoubliees:tour_ruinee' 'nearest terresoubliees:cercle_de_pierres'; do
+  grep -q "$t" "$SORTIE/console.log" || echec "test des structures raté : $t"
+done
+for t in 'Macon OK' 'Fermier recolte OK' 'Fermier replante OK' 'Garde OK' 'Chaumiere OK' '1 batiments, chantier aucun'; do
+  grep -q "$t" "$SORTIE/console.log" || echec "test du village 0.2 raté : $t"
+done
+grep -q '/competences' "$SORTIE/console.log" || echec "la commande /competences n'est pas enregistrée"
 grep -q 'Fin des tests' "$SORTIE/console.log" || echec "les commandes de test ne sont pas allées au bout"
 echo "Serveur de test OK"

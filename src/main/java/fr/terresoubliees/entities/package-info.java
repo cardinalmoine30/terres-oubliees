@@ -1,5 +1,5 @@
 /**
- * Module « entities » — Créatures, boss et PNJ, modèles GeckoLib (phase 5).
- * <p>Vide pour l'instant : rempli lors de la phase indiquée dans docs/GDD.md.
+ * Module « entities » — Créatures sauvages d'Eldoria (modèles GeckoLib) : loup des neiges, sanglier, cerf.
+ * <p>Les boss et les PNJ arriveront en phase 5 (docs/GDD.md).
  */
 package fr.terresoubliees.entities;

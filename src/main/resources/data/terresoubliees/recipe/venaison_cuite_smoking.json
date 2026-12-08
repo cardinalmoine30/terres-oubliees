@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:smoking",
+ "category": "food",
+ "cookingtime": 100,
+ "experience": 0.35,
+ "ingredient": "terresoubliees:venaison_crue",
+ "result": {
+  "id": "terresoubliees:venaison_cuite"
+ }
+}

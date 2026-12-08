@@ -7,24 +7,39 @@ import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.object.PlayState;
 import com.geckolib.constant.DefaultAnimations;
 import com.geckolib.util.GeckoLibUtil;
+import fr.terresoubliees.production.Stockage;
+import fr.terresoubliees.skills.Branche;
+import fr.terresoubliees.skills.ModCompetences;
+import fr.terresoubliees.village.EntiteFondation;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -32,19 +47,27 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 /**
- * Habitant d'un village : une vraie entité avec un nom, un métier, un village de rattachement et un sac.
- * <p>Prototype de la phase 1 : le bûcheron abat les arbres du territoire et rapporte le bois au stockage du village
- * ({@link TravailBucheron}). Les besoins, l'humeur, la santé et les autres métiers arrivent en phase 3.
+ * Habitant d'un village : une vraie entité avec un nom, un métier, un village de rattachement, un sac et une faim.
+ * <ul>
+ *   <li>Métier donné en lui tendant un outil : hache (bûcheron), houe (fermier), épée (garde), pelle (maçon).</li>
+ *   <li>Il mange une fois par jour (deux fois moins souvent si le village a un grenier), dans son sac ou dans le
+ *       stockage du village ; affamé, il ne travaille plus.</li>
+ *   <li>Le garde chasse les monstres du territoire ; les autres habitants les fuient.</li>
+ * </ul>
  */
 public class Habitant extends PathfinderMob implements GeoEntity {
     /** Taille du sac de l'habitant. */
     public static final int SAC = 9;
+    /** Durée entre deux repas (un jour de Minecraft). */
+    public static final int JOUR = 24000;
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private final SimpleContainer sac = new SimpleContainer(SAC);
     private String nom;
     private Metier metier = Metier.SANS_METIER;
     private BlockPos village;
+    private int faim;
+    private boolean affame;
 
     public Habitant(EntityType<? extends Habitant> type, Level niveau) {
         super(type, niveau);
@@ -57,16 +80,46 @@ public class Habitant extends PathfinderMob implements GeoEntity {
         return Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 20.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.3)
-                .add(Attributes.FOLLOW_RANGE, 32.0);
+                .add(Attributes.FOLLOW_RANGE, 32.0)
+                .add(Attributes.ATTACK_DAMAGE, 1.0);
     }
 
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
+        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.15, true) {
+            @Override
+            public boolean canUse() {
+                return metier == Metier.GARDE && super.canUse();
+            }
+        });
+        this.goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Monster.class, 8.0F, 0.9, 1.2) {
+            @Override
+            public boolean canUse() {
+                return metier != Metier.GARDE && super.canUse();
+            }
+        });
         this.goalSelector.addGoal(2, new TravailBucheron(this));
+        this.goalSelector.addGoal(2, new TravailFermier(this));
+        this.goalSelector.addGoal(2, new TravailMacon(this));
+        this.goalSelector.addGoal(3, new PatrouilleGarde(this));
         this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.6));
         this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 6.0F));
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+
+        this.targetSelector.addGoal(1, new HurtByTargetGoal(this) {
+            @Override
+            public boolean canUse() {
+                return metier == Metier.GARDE && super.canUse();
+            }
+        });
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Monster.class, 10, true, false,
+                (cible, niveau) -> metier == Metier.GARDE && dansTerritoire(cible.blockPosition())) {
+            @Override
+            public boolean canUse() {
+                return metier == Metier.GARDE && super.canUse();
+            }
+        });
     }
 
     // ------------------------------------------------------------------ village et métier
@@ -75,6 +128,13 @@ public class Habitant extends PathfinderMob implements GeoEntity {
     public void rejoindre(BlockPos fondation, Metier nouveauMetier) {
         this.village = fondation.immutable();
         this.metier = nouveauMetier;
+        majNom();
+    }
+
+    public void changerMetier(Metier nouveau) {
+        this.metier = nouveau;
+        setTarget(null);
+        getNavigation().stop();
         majNom();
     }
 
@@ -88,6 +148,24 @@ public class Habitant extends PathfinderMob implements GeoEntity {
 
     public String nom() {
         return nom;
+    }
+
+    public boolean affame() {
+        return affame;
+    }
+
+    /** Vrai si la position est dans le territoire du village (carré de {@link EntiteFondation#RAYON} blocs). */
+    public boolean dansTerritoire(BlockPos pos) {
+        return village != null && Math.abs(pos.getX() - village.getX()) <= EntiteFondation.RAYON
+                && Math.abs(pos.getZ() - village.getZ()) <= EntiteFondation.RAYON;
+    }
+
+    /** Pierre de fondation du village, si elle est chargée. */
+    public EntiteFondation fondation() {
+        if (village == null || !level().isLoaded(village)) {
+            return null;
+        }
+        return level().getBlockEntity(village) instanceof EntiteFondation f ? f : null;
     }
 
     private void majNom() {
@@ -104,41 +182,128 @@ public class Habitant extends PathfinderMob implements GeoEntity {
     /** Met un objet dans le sac ; ce qui ne rentre pas tombe aux pieds de l'habitant. */
     public void ramasser(ItemStack pile) {
         ItemStack reste = sac.addItem(pile);
-        if (!reste.isEmpty()) {
-            spawnAtLocation((net.minecraft.server.level.ServerLevel) level(), reste);
+        if (!reste.isEmpty() && level() instanceof ServerLevel serveur) {
+            spawnAtLocation(serveur, reste);
         }
     }
 
     public int nombreBuches() {
-        int n = 0;
-        for (ItemStack p : sac.getItems()) {
-            if (p.is(ItemTags.LOGS)) {
-                n += p.getCount();
+        return Stockage.compter(sac, p -> p.is(ItemTags.LOGS));
+    }
+
+    /** Range tout le sac dans le stockage du village, sauf ce que le test demande de garder. */
+    public void deposer(ServerLevel niveau, java.util.function.Predicate<ItemStack> garder) {
+        Container stockage = village == null ? null : Stockage.autour(niveau, village);
+        if (stockage == null) {
+            return;
+        }
+        for (int i = 0; i < sac.getContainerSize(); i++) {
+            ItemStack pile = sac.getItem(i);
+            if (!pile.isEmpty() && !garder.test(pile)) {
+                sac.setItem(i, Stockage.inserer(stockage, pile));
             }
         }
-        return n;
+    }
+
+    // ------------------------------------------------------------------ faim
+
+    @Override
+    protected void customServerAiStep(ServerLevel niveau) {
+        super.customServerAiStep(niveau);
+        if (village == null) {
+            return;
+        }
+        faim++;
+        if (faim % 200 != 0) {
+            return;
+        }
+        EntiteFondation f = fondation();
+        int intervalle = f != null && f.effet("grenier") > 0 ? JOUR * 2 : JOUR;
+        if (faim >= intervalle) {
+            if (manger(niveau)) {
+                faim = 0;
+                affame = false;
+            } else {
+                affame = true;
+                faim = intervalle - 1200; // nouvel essai dans une minute
+            }
+        }
+    }
+
+    private boolean manger(ServerLevel niveau) {
+        ItemStack repas = Stockage.prendre(sac, Stockage::nourriture, 1);
+        if (repas.isEmpty()) {
+            Container stockage = Stockage.autour(niveau, village);
+            if (stockage != null) {
+                repas = Stockage.prendre(stockage, Stockage::nourriture, 1);
+            }
+        }
+        if (repas.isEmpty()) {
+            return false;
+        }
+        niveau.playSound(null, blockPosition(), SoundEvents.PLAYER_BURP, SoundSource.NEUTRAL, 0.5F, 1.2F);
+        heal(4.0F);
+        return true;
     }
 
     // ------------------------------------------------------------------ interactions
 
     @Override
     protected InteractionResult mobInteract(Player joueur, InteractionHand main) {
+        ItemStack tenu = joueur.getItemInHand(main);
+        Metier nouveau = Metier.pourOutil(tenu);
         if (joueur instanceof ServerPlayer sp) {
-            Component lieu = village == null
-                    ? Component.translatable("message.terresoubliees.habitant.vagabond")
-                    : Component.translatable("message.terresoubliees.habitant.village", village.getX(), village.getY(), village.getZ());
-            sp.sendSystemMessage(Component.translatable("message.terresoubliees.habitant.fiche", nom, metier.nom(), lieu,
-                    nombreBuches()));
+            if (nouveau != null && village != null && nouveau != metier) {
+                donnerOutil(sp, tenu, nouveau);
+            } else if (nouveau != null && village == null) {
+                sp.sendSystemMessage(Component.translatable("message.terresoubliees.habitant.vagabond").withStyle(ChatFormatting.RED));
+            } else {
+                fiche(sp);
+            }
         }
         return InteractionResult.SUCCESS;
     }
 
+    private void donnerOutil(ServerPlayer joueur, ItemStack tenu, Metier nouveau) {
+        ItemStack ancien = getMainHandItem();
+        if (!ancien.isEmpty() && level() instanceof ServerLevel serveur) {
+            spawnAtLocation(serveur, ancien.copy());
+        }
+        setItemSlot(EquipmentSlot.MAINHAND, tenu.copyWithCount(1));
+        setDropChance(EquipmentSlot.MAINHAND, 0.0F);
+        if (!joueur.getAbilities().instabuild) {
+            tenu.shrink(1);
+        }
+        changerMetier(nouveau);
+        level().playSound(null, blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, 1.0F, 1.0F);
+        joueur.sendSystemMessage(Component.translatable("message.terresoubliees.habitant.metier", nom, nouveau.nom())
+                .withStyle(ChatFormatting.GREEN));
+        ModCompetences.gagner(joueur, Branche.COMMANDEMENT, 5);
+    }
+
+    private void fiche(ServerPlayer joueur) {
+        Component lieu = village == null
+                ? Component.translatable("message.terresoubliees.habitant.vagabond")
+                : Component.translatable("message.terresoubliees.habitant.village", village.getX(), village.getY(), village.getZ());
+        Component etat = Component.translatable(affame ? "message.terresoubliees.habitant.faim"
+                : "message.terresoubliees.habitant.rassasie").withStyle(affame ? ChatFormatting.RED : ChatFormatting.GREEN);
+        joueur.sendSystemMessage(Component.translatable("message.terresoubliees.habitant.fiche", nom, metier.nom(), lieu, etat));
+        if (metier == Metier.SANS_METIER && village != null) {
+            joueur.sendSystemMessage(Component.translatable("message.terresoubliees.habitant.outils").withStyle(ChatFormatting.GRAY));
+        }
+    }
+
     @Override
     public void die(DamageSource cause) {
-        super.die(cause);
-        if (!level().isClientSide()) {
+        if (!level().isClientSide() && level() instanceof ServerLevel serveur) {
+            ItemStack outil = getMainHandItem();
+            if (!outil.isEmpty()) {
+                spawnAtLocation(serveur, outil.copy());
+                setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+            }
             Containers.dropContents(level(), this, sac);
         }
+        super.die(cause);
     }
 
     @Override
@@ -156,6 +321,8 @@ public class Habitant extends PathfinderMob implements GeoEntity {
         if (village != null) {
             sortie.putIntArray("Village", new int[] {village.getX(), village.getY(), village.getZ()});
         }
+        sortie.putInt("Faim", faim);
+        sortie.putBoolean("Affame", affame);
         sac.storeAsItemList(sortie.list("Sac", ItemStack.CODEC));
     }
 
@@ -165,6 +332,8 @@ public class Habitant extends PathfinderMob implements GeoEntity {
         nom = entree.getStringOr("Nom", nom);
         metier = Metier.depuis(entree.getStringOr("Metier", Metier.SANS_METIER.id()));
         village = entree.getIntArray("Village").filter(a -> a.length == 3).map(a -> new BlockPos(a[0], a[1], a[2])).orElse(null);
+        faim = entree.getIntOr("Faim", 0);
+        affame = entree.getBooleanOr("Affame", false);
         sac.fromItemList(entree.listOrEmpty("Sac", ItemStack.CODEC));
         majNom();
     }

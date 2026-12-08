@@ -51,6 +51,33 @@ public final class Stockage {
         return reste;
     }
 
+    /** Retire jusqu'à {@code max} objets correspondant au test ; renvoie ce qui a été pris (pile vide sinon). */
+    public static ItemStack prendre(Container c, java.util.function.Predicate<ItemStack> test, int max) {
+        ItemStack pris = ItemStack.EMPTY;
+        for (int i = 0; i < c.getContainerSize() && (pris.isEmpty() || pris.getCount() < max); i++) {
+            ItemStack p = c.getItem(i);
+            if (p.isEmpty() || !test.test(p) || (!pris.isEmpty() && !ItemStack.isSameItemSameComponents(p, pris))) {
+                continue;
+            }
+            int n = Math.min(p.getCount(), max - (pris.isEmpty() ? 0 : pris.getCount()));
+            if (pris.isEmpty()) {
+                pris = p.split(n);
+            } else {
+                p.shrink(n);
+                pris.grow(n);
+            }
+        }
+        if (!pris.isEmpty()) {
+            c.setChanged();
+        }
+        return pris;
+    }
+
+    /** Vrai si l'objet se mange (nourriture des habitants). */
+    public static boolean nourriture(ItemStack p) {
+        return p.has(net.minecraft.core.component.DataComponents.FOOD);
+    }
+
     /** Nombre d'objets correspondant au test dans un inventaire. */
     public static int compter(Container c, java.util.function.Predicate<ItemStack> test) {
         int n = 0;

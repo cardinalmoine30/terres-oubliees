@@ -22,9 +22,7 @@ import net.minecraft.world.phys.Vec3;
  * Performances : la recherche d'arbre ne se fait qu'à la demande, avec une pause quand il n'y a rien à couper.
  */
 public class TravailBucheron extends Goal {
-    /** Rayon du territoire autour de la pierre de fondation (prototype ; réglable par village en phase 3). */
-    public static final int TERRITOIRE = 24;
-    private static final int RECHERCHE = 16;
+        private static final int RECHERCHE = 16;
     private static final int SAC_PLEIN = 16;
     private static final int DUREE_COUPE = 40;
     private static final int PATIENCE = 300;
@@ -47,7 +45,8 @@ public class TravailBucheron extends Goal {
 
     @Override
     public boolean canUse() {
-        return habitant.metier() == Metier.BUCHERON && habitant.village() != null && habitant.level() instanceof ServerLevel;
+        return habitant.metier() == Metier.BUCHERON && habitant.village() != null && !habitant.affame()
+                && habitant.level() instanceof ServerLevel;
     }
 
     @Override
@@ -198,8 +197,7 @@ public class TravailBucheron extends Goal {
     }
 
     private boolean dansTerritoire(BlockPos pos) {
-        BlockPos f = habitant.village();
-        return Math.abs(pos.getX() - f.getX()) <= TERRITOIRE && Math.abs(pos.getZ() - f.getZ()) <= TERRITOIRE;
+        return habitant.dansTerritoire(pos);
     }
 
     private boolean ignoree(ServerLevel niveau, BlockPos pos) {

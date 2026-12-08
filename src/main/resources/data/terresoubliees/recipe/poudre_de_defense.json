@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "terresoubliees:defense_de_sanglier"
+ ],
+ "result": {
+  "id": "minecraft:bone_meal",
+  "count": 4
+ }
+}

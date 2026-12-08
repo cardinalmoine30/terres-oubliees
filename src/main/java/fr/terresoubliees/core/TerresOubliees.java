@@ -5,7 +5,9 @@ import fr.terresoubliees.blocks.ModBlocs;
 import fr.terresoubliees.blocks.ModEntitesBloc;
 import fr.terresoubliees.citizens.ModHabitants;
 import fr.terresoubliees.config.Configuration;
+import fr.terresoubliees.entities.ModCreatures;
 import fr.terresoubliees.items.ModObjets;
+import fr.terresoubliees.skills.ModCompetences;
 import fr.terresoubliees.ui.ModMenus;
 import fr.terresoubliees.ui.OngletsCreatifs;
 import fr.terresoubliees.world.CarteEldoria;
@@ -37,6 +39,8 @@ public final class TerresOubliees {
         ModEntitesBloc.enregistrer(busMod);
         ModMenus.enregistrer(busMod);
         ModHabitants.enregistrer(busMod);
+        ModCreatures.enregistrer(busMod);
+        ModCompetences.enregistrer(busMod);
         OngletsCreatifs.enregistrer(busMod);
 
         busMod.addListener(this::preparationCommune);

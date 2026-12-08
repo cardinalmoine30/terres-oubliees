@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:paper",
+  "minecraft:paper",
+  "#minecraft:coals",
+  "terresoubliees:torchis"
+ ],
+ "result": {
+  "id": "terresoubliees:plan_chaumiere",
+  "count": 1
+ }
+}

@@ -41,6 +41,7 @@ public final class ModObjets {
         Outils.enregistrer();
         Equipement.enregistrer();
         Armures.enregistrer();
+        ObjetsVillage.enregistrer();
     }
 
     private ModObjets() {}

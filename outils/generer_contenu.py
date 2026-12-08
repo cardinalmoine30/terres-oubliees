@@ -1,0 +1,377 @@
+#!/usr/bin/env python3
+"""Contenu de la version 0.2 : plans de construction du village, structures d'Eldoria, créatures (loup des neiges,
+sanglier, cerf), nouveaux objets (fourrure, défense, venaison, plans), butins, apparitions et traductions.
+
+À lancer après generer_ressources.py et generer_monde.py (il complète leurs traductions et leurs biomes) :
+    python3 outils/generer_contenu.py <racine du dépôt>"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import batiments as B  # noqa: E402
+import creatures as C  # noqa: E402
+from batisseur import ecrire, lire_nbt  # noqa: E402
+
+MODID = "terresoubliees"
+
+
+def q(x):
+    return f"{MODID}:{x}"
+
+
+# ============================================================================================ icônes 32×32
+
+def rampe(h, n=5):
+    return C.rampe(h, n, ombre=0.5, lumiere=1.25)
+
+
+def icone(masque, couleur, relief=None, graine=1, grain=0.35, contour=0.42):
+    """Remplit un masque 32×32 : ombrage selon la lumière (haut gauche), grain, contour sombre."""
+    rng = np.random.default_rng(graine)
+    N = masque.shape[0]
+    dist = ndimage.distance_transform_edt(masque)
+    yy, xx = np.mgrid[0:N, 0:N].astype(float)
+    h = np.clip(dist / 3.0, 0, 1) if relief is None else relief
+    gy, gx = np.gradient(ndimage.gaussian_filter(h, 0.8))
+    lum = 2.0 + 3.0 * (-gx - gy) + 1.2 * h + grain * rng.normal(0, 1, (N, N))
+    r = rampe(couleur)
+    rgb = r[np.clip(np.round(lum), 0, 4).astype(int)]
+    a = masque.astype(float)
+    bord = ndimage.binary_dilation(masque) & ~masque
+    rgb[bord] = r[0] * contour
+    a[bord] = 1
+    return rgb, a
+
+
+def image(rgb, a):
+    return Image.fromarray((np.dstack([np.clip(rgb, 0, 1), a]) * 255).astype(np.uint8), "RGBA")
+
+
+def superposer(fond, haut):
+    rgb, a = fond
+    r2, a2 = haut
+    sel = a2 > 0
+    rgb = rgb.copy()
+    rgb[sel] = r2[sel]
+    return rgb, np.maximum(a, a2)
+
+
+def ellipse(cx, cy, rx, ry, N=32):
+    yy, xx = np.mgrid[0:N, 0:N].astype(float) + 0.5
+    return ((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2 <= 1
+
+
+def fourrure_de_loup():
+    m = ellipse(16, 16, 9, 11)
+    for cx, cy in ((7, 8), (25, 8), (7, 24), (25, 24)):
+        m |= ellipse(cx, cy, 3.2, 2.4)
+    m |= ellipse(16, 4, 3, 2.6)
+    rgb, a = icone(m, "#e4eaee", graine=3)
+    dos = ellipse(16, 15, 4, 9) & m
+    rgb[dos] = rampe("#8a98a8")[np.clip(2 + np.random.default_rng(4).integers(-1, 2, dos.sum()), 0, 4)]
+    return image(rgb, a)
+
+
+def defense_de_sanglier():
+    N = 32
+    yy, xx = np.mgrid[0:N, 0:N].astype(float) + 0.5
+    r = np.hypot(xx - 6, yy - 6)
+    ang = np.arctan2(yy - 6, xx - 6)
+    m = (r > 16 - 3.4 * (ang / 1.6)) & (r < 21) & (ang > 0.05) & (ang < 1.5)
+    m &= r < 21 - 0.5 * (1.5 - ang) * 0
+    rgb, a = icone(m, "#ece2c8", graine=5)
+    base = m & (ang > 1.15)
+    rgb[base] = rampe("#8a6a4a")[2]
+    return image(rgb, a)
+
+
+def venaison(cuite):
+    m = ellipse(14, 17, 10, 8)
+    os_ = ellipse(25, 9, 2.2, 2.2) | ellipse(27, 11, 2.2, 2.2)
+    tige = np.zeros((32, 32), bool)
+    for i in range(7):
+        tige[11 - i:13 - i, 19 + i:21 + i] = True
+    rgb, a = icone(m, "#7a3e2c" if cuite else "#c04a44", graine=7 if cuite else 8)
+    gras = ellipse(10, 14, 3, 1.4) | ellipse(17, 20, 3.5, 1.2)
+    rgb[gras & m] = rampe("#c8a07a" if cuite else "#f0d8cc")[3]
+    rgb2, a2 = icone(os_ | tige, "#ece4d0", graine=9)
+    rgb, a = superposer((rgb, a), (rgb2, a2 * (~m)))
+    return image(rgb, a)
+
+
+def plan(dessin_):
+    N = 32
+    papier = np.zeros((N, N), bool)
+    papier[6:26, 5:27] = True
+    rgb, a = icone(papier, "#e6d6a8", relief=np.ones((N, N)) * 0.6, graine=11, grain=0.5)
+    for x0 in (3, 26):
+        rouleau = np.zeros((N, N), bool)
+        rouleau[5:27, x0:x0 + 3] = True
+        r2, a2 = icone(rouleau, "#d0b888", graine=12)
+        rgb, a = superposer((rgb, a), (r2, a2))
+    encre = rampe("#5a3a24")[0]
+    for (y, x) in dessin_:
+        rgb[y, x] = encre
+    return image(rgb, a)
+
+
+def _ligne(pts):
+    out = []
+    for (y0, x0), (y1, x1) in zip(pts, pts[1:]):
+        n = max(abs(y1 - y0), abs(x1 - x0))
+        for i in range(n + 1):
+            out.append((round(y0 + (y1 - y0) * i / max(n, 1)), round(x0 + (x1 - x0) * i / max(n, 1))))
+    return out
+
+
+DESSINS_PLANS = {
+    "chaumiere": _ligne([(22, 9), (14, 9), (9, 16), (14, 23), (22, 23), (22, 9)]) + _ligne([(22, 15), (17, 15), (17, 17), (22, 17)])
+    + _ligne([(15, 11), (15, 13)]) + _ligne([(15, 19), (15, 21)]),
+    "grenier": _ligne([(22, 8), (13, 8), (8, 16), (13, 24), (22, 24), (22, 8)]) + _ligne([(22, 13), (16, 13), (16, 19), (22, 19)])
+    + _ligne([(16, 13), (22, 19)]) + _ligne([(16, 19), (22, 13)]),
+    "tour_de_guet": _ligne([(23, 12), (11, 12), (11, 20), (23, 20)]) + _ligne([(11, 11), (8, 11), (8, 13), (9, 13), (9, 15), (8, 15),
+                                                                              (8, 17), (9, 17), (9, 19), (8, 19), (8, 21), (11, 21)])
+    + _ligne([(23, 15), (20, 15), (20, 17), (23, 17)]) + _ligne([(14, 16), (15, 16)]),
+}
+
+
+# ============================================================================================ génération
+
+def lire_json(p):
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def objet_simple(assets, nom, img):
+    img.save(assets / "textures/item" / f"{nom}.png")
+    ecrire(assets / "models/item" / f"{nom}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": q(f"item/{nom}")}})
+    ecrire(assets / "items" / f"{nom}.json", {"model": {"type": "minecraft:model", "model": q(f"item/{nom}")}})
+
+
+def butin_entite(entrees):
+    """Format 26.3 : « modifier » (liste) et « type » pour chaque fonction (comme butin_minerai)."""
+    pools = []
+    for nom, mini, maxi in entrees:
+        mod = [{"type": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": mini, "max": maxi}},
+               {"type": "minecraft:enchanted_count_increase", "enchantment": "minecraft:looting",
+                "count": {"type": "minecraft:uniform", "min": 0, "max": 1}}]
+        pools.append({"rolls": 1, "entries": [{"type": "minecraft:item", "name": nom, "modifier": mod}]})
+    return {"type": "minecraft:entity", "pools": pools}
+
+
+def butin_coffre(pools):
+    out = []
+    for rolls, entrees in pools:
+        e = []
+        for nom, poids, mini, maxi in entrees:
+            if nom == "minecraft:air":
+                e.append({"type": "minecraft:empty", "weight": poids})
+                continue
+            ent = {"type": "minecraft:item", "name": nom, "weight": poids}
+            if maxi > 1:
+                ent["modifier"] = [{"type": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": mini, "max": maxi}}]
+            e.append(ent)
+        r = rolls if isinstance(rolls, int) else {"type": "minecraft:uniform", "min": rolls[0], "max": rolls[1]}
+        out.append({"rolls": r, "entries": e})
+    return {"type": "minecraft:chest", "pools": out}
+
+
+def generer(racine: Path):
+    res = racine / "src/main/resources"
+    assets = res / "assets" / MODID
+    data = res / "data" / MODID
+    lang_fr = lire_json(assets / "lang/fr_fr.json")
+    lang_en = lire_json(assets / "lang/en_us.json")
+
+    # ---------------------------------------------------------------- plans du village
+    for nom, fn in B.PLANS.items():
+        p = fn()
+        ecrire(data / "plans" / f"{nom}.json", p)
+        objet = f"plan_{nom}"
+        objet_simple(assets, objet, plan(DESSINS_PLANS[nom]))
+        lang_fr[f"item.{MODID}.{objet}"] = f"Plan : {p['titre']['fr'].lower()}"
+        lang_en[f"item.{MODID}.{objet}"] = f"Plan: {p['titre']['en']}"
+        lang_fr[f"plan.{MODID}.{nom}"] = p["titre"]["fr"]
+        lang_en[f"plan.{MODID}.{nom}"] = p["titre"]["en"]
+    cles = {"chaumiere": q("torchis"), "grenier": "minecraft:wheat", "tour_de_guet": q("moellons")}
+    for nom, cle in cles.items():
+        ecrire(data / "recipe" / f"plan_{nom}.json", {
+            "type": "minecraft:crafting_shapeless", "category": "misc",
+            "ingredients": ["minecraft:paper", "minecraft:paper", "#minecraft:coals", cle],
+            "result": {"id": q(f"plan_{nom}"), "count": 1}})
+
+    # ---------------------------------------------------------------- structures
+    biomes = {"tour_ruinee": [q("hautes_terres"), q("marches_du_givre")],
+              "cercle_de_pierres": [q("sylve_des_anciens")],
+              "campement_abandonne": [q("hautes_terres")]}
+    espacement = {"tour_ruinee": (28, 10, 61107), "cercle_de_pierres": (24, 8, 61108),
+                  "campement_abandonne": (34, 12, 61109)}
+    for nom, fn in B.STRUCTURES.items():
+        g = fn()
+        nbt = g.gabarit()
+        lire_nbt(nbt)  # vérifie que le fichier se relit
+        ecrire(data / "structure" / f"{nom}.nbt", nbt)
+        ecrire(data / "tags/worldgen/biome/a_structure" / f"{nom}.json", {"values": biomes[nom]})
+        ecrire(data / "worldgen/template_pool" / f"{nom}.json", {
+            "elements": [{"element": {"element_type": "minecraft:single_pool_element", "location": q(nom),
+                                      "processors": {"processors": []}, "projection": "rigid"}, "weight": 1}],
+            "fallback": "minecraft:empty"})
+        ecrire(data / "worldgen/structure" / f"{nom}.json", {
+            "type": "minecraft:jigsaw", "biomes": f"#{MODID}:a_structure/{nom}", "max_distance_from_center": 32,
+            "project_start_to_heightmap": "WORLD_SURFACE_WG", "size": 1, "spawn_overrides": {},
+            "start_height": {"absolute": -1}, "start_pool": q(nom), "step": "surface_structures",
+            "terrain_adaptation": "beard_thin", "use_expansion_hack": False})
+        sp, se, sel = espacement[nom]
+        ecrire(data / "worldgen/structure_set" / f"{nom}.json", {
+            "placement": {"type": "minecraft:random_spread", "salt": sel, "separation": se, "spacing": sp},
+            "structures": [{"structure": q(nom), "weight": 1}]})
+    ecrire(data / "loot_table/chests/tour_ruinee.json", butin_coffre([
+        ((2, 5), [("minecraft:bread", 10, 1, 3), ("minecraft:arrow", 8, 4, 12), ("minecraft:iron_ingot", 6, 1, 3),
+                  (q("lingot_bronze"), 6, 1, 3), (q("lingot_etain"), 6, 1, 4), ("minecraft:torch", 6, 2, 8),
+                  (q("plan_tour_de_guet"), 3, 1, 1), (q("fourrure_de_loup"), 4, 1, 2)]),
+        (1, [("minecraft:iron_sword", 3, 1, 1), ("minecraft:shield", 3, 1, 1), (q("mithril_brut"), 1, 1, 2),
+             ("minecraft:air", 6, 1, 1)])]))
+    ecrire(data / "loot_table/chests/cercle_de_pierres.json", butin_coffre([
+        ((2, 4), [("minecraft:honey_bottle", 6, 1, 2), ("minecraft:glow_berries", 8, 2, 6), ("minecraft:amethyst_shard", 5, 1, 4),
+                  ("minecraft:golden_apple", 1, 1, 1), (q("lingot_argent"), 4, 1, 2), ("minecraft:experience_bottle", 4, 1, 3),
+                  ("minecraft:moss_block", 6, 2, 6)])]))
+    ecrire(data / "loot_table/chests/campement_abandonne.json", butin_coffre([
+        ((3, 6), [("minecraft:bread", 12, 2, 6), ("minecraft:wheat_seeds", 10, 2, 8), ("minecraft:oak_sapling", 6, 1, 4),
+                  (q("torchis"), 8, 4, 12), (q("moellons"), 8, 4, 16), (q("plan_chaumiere"), 6, 1, 1),
+                  (q("plan_grenier"), 4, 1, 1), ("minecraft:iron_axe", 2, 1, 1), ("minecraft:iron_hoe", 2, 1, 1)])]))
+
+    # ---------------------------------------------------------------- créatures
+    for ident in C.CREATURES:
+        geo, tex, anim, _ = C.construire(ident)
+        ecrire(assets / "geckolib/models/entity" / f"{ident}.geo.json", geo)
+        ecrire(assets / "geckolib/animations/entity" / f"{ident}.animation.json", anim)
+        (assets / "textures/entity").mkdir(parents=True, exist_ok=True)
+        tex.save(assets / "textures/entity" / f"{ident}.png")
+    oeufs = {"loup_des_neiges": ("#e6ecef", "#7a8aa0"), "sanglier": ("#5a4030", "#ece2c8"), "cerf": ("#9a6a40", "#f0e4cc")}
+    for i, (ident, (f, t)) in enumerate(oeufs.items()):
+        objet_simple(assets, f"oeuf_{ident}", C.oeuf(f, t, 900 + i))
+    objet_simple(assets, "fourrure_de_loup", fourrure_de_loup())
+    objet_simple(assets, "defense_de_sanglier", defense_de_sanglier())
+    objet_simple(assets, "venaison_crue", venaison(False))
+    objet_simple(assets, "venaison_cuite", venaison(True))
+    ecrire(data / "loot_table/entities/loup_des_neiges.json", butin_entite([
+        (q("fourrure_de_loup"), 0, 2), ("minecraft:bone", 0, 2)]))
+    ecrire(data / "loot_table/entities/sanglier.json", butin_entite([
+        ("minecraft:porkchop", 1, 3), ("minecraft:leather", 0, 2), (q("defense_de_sanglier"), 0, 1)]))
+    ecrire(data / "loot_table/entities/cerf.json", butin_entite([
+        (q("venaison_crue"), 1, 3), ("minecraft:leather", 0, 2)]))
+    for mode, t, xp in (("smelting", 200, 0.35), ("smoking", 100, 0.35), ("campfire_cooking", 600, 0.35)):
+        ecrire(data / "recipe" / f"venaison_cuite_{mode}.json", {
+            "type": f"minecraft:{mode}", "category": "food", "cookingtime": t, "experience": xp,
+            "ingredient": q("venaison_crue"), "result": {"id": q("venaison_cuite")}})
+    ecrire(data / "recipe/cuir_de_fourrure.json", {
+        "type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [q("fourrure_de_loup")],
+        "result": {"id": "minecraft:leather", "count": 1}})
+    ecrire(data / "recipe/laine_de_fourrure.json", {
+        "type": "minecraft:crafting_shapeless", "category": "misc",
+        "ingredients": [q("fourrure_de_loup"), q("fourrure_de_loup")], "result": {"id": "minecraft:white_wool", "count": 1}})
+    ecrire(data / "recipe/poudre_de_defense.json", {
+        "type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [q("defense_de_sanglier")],
+        "result": {"id": "minecraft:bone_meal", "count": 4}})
+
+    # Apparitions dans les biomes d'Eldoria
+    apparitions = {
+        "marches_du_givre": [("monster", "loup_des_neiges", 60, 2, 4)],
+        "hautes_terres": [("creature", "sanglier", 7, 2, 4), ("creature", "cerf", 6, 2, 3)],
+        "sylve_des_anciens": [("creature", "sanglier", 8, 2, 4), ("creature", "cerf", 9, 2, 4)],
+    }
+    for biome, liste in apparitions.items():
+        p = data / "worldgen/biome" / f"{biome}.json"
+        b = lire_json(p)
+        cats = b["attributes"]["minecraft:gameplay/natural_mob_spawns"]["argument"]["spawns_by_category"]
+        for cat, ident, poids, mini, maxi in liste:
+            cats.setdefault(cat, [])
+            cats[cat] = [e for e in cats[cat] if e["type"] != q(ident)]
+            cats[cat].append({"type": q(ident), "count": {"type": "minecraft:uniform", "min_inclusive": mini,
+                                                          "max_inclusive": maxi}, "weight": poids})
+        p.write_text(json.dumps(b, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    # ---------------------------------------------------------------- traductions
+    T = TRADUCTIONS
+    for k, (fr, en) in T.items():
+        lang_fr[k.replace("%m", MODID)] = fr
+        lang_en[k.replace("%m", MODID)] = en
+    ecrire(assets / "lang/fr_fr.json", dict(sorted(lang_fr.items())))
+    ecrire(assets / "lang/en_us.json", dict(sorted(lang_en.items())))
+    print(f"Contenu 0.2 : {len(B.PLANS)} plans, {len(B.STRUCTURES)} structures, {len(C.CREATURES)} créatures")
+
+
+TRADUCTIONS = {
+    # créatures et objets
+    "entity.%m.loup_des_neiges": ("Loup des neiges", "Snow Wolf"),
+    "entity.%m.sanglier": ("Sanglier", "Wild Boar"),
+    "entity.%m.cerf": ("Cerf", "Deer"),
+    "item.%m.oeuf_loup_des_neiges": ("Œuf d'apparition de loup des neiges", "Snow Wolf Spawn Egg"),
+    "item.%m.oeuf_sanglier": ("Œuf d'apparition de sanglier", "Wild Boar Spawn Egg"),
+    "item.%m.oeuf_cerf": ("Œuf d'apparition de cerf", "Deer Spawn Egg"),
+    "item.%m.fourrure_de_loup": ("Fourrure de loup des neiges", "Snow Wolf Pelt"),
+    "item.%m.defense_de_sanglier": ("Défense de sanglier", "Boar Tusk"),
+    "item.%m.venaison_crue": ("Venaison crue", "Raw Venison"),
+    "item.%m.venaison_cuite": ("Venaison rôtie", "Roasted Venison"),
+    "itemGroup.%m.village": ("Terres Oubliées — Village et nature", "Forgotten Lands — Village and Wilds"),
+    # métiers
+    "metier.%m.fermier": ("Fermier", "Farmer"),
+    "metier.%m.garde": ("Garde", "Guard"),
+    "metier.%m.macon": ("Maçon", "Mason"),
+    # habitants
+    "message.%m.habitant.fiche": ("%s, %s — %s — %s", "%s, %s — %s — %s"),
+    "message.%m.habitant.faim": ("affamé", "hungry"),
+    "message.%m.habitant.rassasie": ("rassasié", "well fed"),
+    "message.%m.habitant.metier": ("%s devient %s.", "%s becomes a %s."),
+    "message.%m.habitant.outils": ("Donnez-lui une hache (bûcheron), une houe (fermier), une épée (garde) ou une pelle (maçon).",
+                                   "Give them an axe (woodcutter), hoe (farmer), sword (guard) or shovel (mason)."),
+    "message.%m.habitant.etranger": ("%s appartient à un autre village.", "%s belongs to another village."),
+    # village
+    "message.%m.village.aide": ("Posez un coffre contre la pierre (stockage) ; clic droit avec %s pains pour recruter un habitant.",
+                                "Place a chest against the stone (storage); right-click with %s bread to recruit a villager."),
+    "message.%m.village.stock": ("Stock : %s bûches, %s nourriture", "Storage: %s logs, %s food"),
+    "message.%m.village.batiments": ("Bâtiments : %s", "Buildings: %s"),
+    "message.%m.village.aucun_batiment": ("Bâtiments : aucun (utilisez un plan près du village)",
+                                         "Buildings: none (use a plan near the village)"),
+    "message.%m.village.chantier": ("Chantier : %s — %s %%", "Construction: %s — %s%%"),
+    "message.%m.village.manque": ("Il manque au stockage : %s", "Missing from storage: %s"),
+    "message.%m.village.sans_macon": ("Personne ne construit : donnez une pelle à un habitant pour en faire un maçon.",
+                                     "Nobody is building: give a shovel to a villager to make them a mason."),
+    "message.%m.village.niveau_up": ("⚑ %s devient : %s !", "⚑ %s is now a %s!"),
+    "message.%m.village.faim": ("%s habitant(s) ont faim : mettez de la nourriture dans le stockage.",
+                               "%s villager(s) are hungry: put food in the storage."),
+    "message.%m.village.prochain": ("Prochain niveau : %s bâtiments et %s habitants.", "Next level: %s buildings and %s villagers."),
+    "message.%m.plan.pose": ("Chantier ouvert : %s pour %s. Matériaux :", "Construction site opened: %s for %s. Materials:"),
+    "message.%m.plan.materiau": ("  • %s × %s", "  • %s × %s"),
+    "message.%m.plan.sans_village": ("Aucune pierre de fondation à moins de %s blocs.", "No foundation stone within %s blocks."),
+    "message.%m.plan.occupe": ("%s a déjà un chantier en cours (%s).", "%s already has a construction in progress (%s)."),
+    "message.%m.plan.termine": ("⚒ %s : %s est terminé !", "⚒ %s: the %s is finished!"),
+    "message.%m.plan.annule": ("Chantier annulé.", "Construction cancelled."),
+    "item.%m.plan.aide": ("Clic droit sur le sol, là où sera la porte (la maison s'étend devant vous).",
+                         "Right-click the ground where the door will be (the building extends away from you)."),
+    # compétences
+    "competence.%m.combat": ("Combat", "Combat"),
+    "competence.%m.artisanat": ("Artisanat", "Craftsmanship"),
+    "competence.%m.exploration": ("Exploration", "Exploration"),
+    "competence.%m.commandement": ("Commandement", "Leadership"),
+    "competence.%m.commerce": ("Commerce", "Trade"),
+    "competence.%m.bonus.combat": ("+%s dégâts au corps à corps", "+%s melee damage"),
+    "competence.%m.bonus.artisanat": ("+%s %% vitesse de minage", "+%s%% mining speed"),
+    "competence.%m.bonus.exploration": ("+%s %% vitesse de déplacement", "+%s%% movement speed"),
+    "competence.%m.bonus.commandement": ("recrutement à %s pain(s), +%s habitants", "recruiting costs %s bread, +%s villagers"),
+    "competence.%m.bonus.commerce": ("+%s chance", "+%s luck"),
+    "message.%m.competences.titre": ("✦ Compétences de %s", "✦ Skills of %s"),
+    "message.%m.competences.ligne": ("%s — niveau %s (%s / %s) : %s", "%s — level %s (%s / %s): %s"),
+    "message.%m.competences.max": ("%s — niveau %s (maximum) : %s", "%s — level %s (max): %s"),
+    "message.%m.competences.niveau": ("✦ %s passe au niveau %s !", "✦ %s reaches level %s!"),
+}
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        sys.exit("Usage : python3 outils/generer_contenu.py <racine du dépôt>")
+    generer(Path(sys.argv[1]).resolve())

@@ -1,14 +1,19 @@
 package fr.terresoubliees.citizens;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.ItemStack;
 
 /**
- * Métiers des habitants (GDD, section 8). Le prototype de la phase 1 ne fait travailler que le bûcheron ;
- * les autres métiers arriveront avec le système de village complet (phase 3).
+ * Métiers des habitants (GDD, section 8). On donne un métier à un habitant en lui tendant l'outil du métier
+ * (clic droit) : hache → bûcheron, houe → fermier, épée → garde, pelle → maçon.
  */
 public enum Metier {
     SANS_METIER("sans_metier"),
-    BUCHERON("bucheron");
+    BUCHERON("bucheron"),
+    FERMIER("fermier"),
+    GARDE("garde"),
+    MACON("macon");
 
     private final String id;
 
@@ -32,5 +37,22 @@ public enum Metier {
             }
         }
         return SANS_METIER;
+    }
+
+    /** Métier correspondant à l'outil tendu, ou null si l'objet n'est pas un outil de métier. */
+    public static Metier pourOutil(ItemStack outil) {
+        if (outil.is(ItemTags.AXES)) {
+            return BUCHERON;
+        }
+        if (outil.is(ItemTags.HOES)) {
+            return FERMIER;
+        }
+        if (outil.is(ItemTags.SWORDS)) {
+            return GARDE;
+        }
+        if (outil.is(ItemTags.SHOVELS)) {
+            return MACON;
+        }
+        return null;
     }
 }

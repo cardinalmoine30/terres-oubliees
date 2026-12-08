@@ -95,3 +95,13 @@ done
 for f in $(echo "$CP" | tr ':' '\n' | grep -E 'neoforge|minecraft|geckolib' ); do
   unzip -l "$f" 2>/dev/null | grep -oE '[A-Za-z/]+/(Animal|Monster|SpawnEggItem|SpawnPlacements|SpawnPlacementTypes|CropBlock|AgeableMob|NearestAttackableTargetGoal|MeleeAttackGoal|AvoidEntityGoal|LeapAtTargetGoal|PanicGoal|BreedGoal|TemptGoal|FollowParentGoal|HurtByTargetGoal|BlockStateParser|AttachmentType|RegisterSpawnPlacementsEvent|TradeWithVillagerEvent|LivingDeathEvent|RegisterCommandsEvent|GeoEntityRenderer|DefaultedEntityGeoModel|EntityRenderersEvent|DoorBlock|DoubleBlockHalf|Rotation|UseOnContext|TargetingConditions|AttributeModifier|AttributeInstance|Attributes|NeoForgeRegistries|ItemCraftedEvent|PlayerEvent|StructureTemplate|Wolf|Pig)(\$[A-Za-z]+)?\.class' ;
 done | sort -u > ci-out/classes_v02.txt
+# Formats 26.3 : butin d'une créature et d'un coffre, structure de Minecraft (pour comparer)
+for f in $(echo "$CP" | tr ':' '\n'); do
+  if unzip -l "$f" 2>/dev/null | grep -q 'data/minecraft/loot_table/entities/pig.json'; then
+    unzip -p "$f" data/minecraft/loot_table/entities/pig.json > ci-out/butin_pig.json
+    unzip -p "$f" data/minecraft/loot_table/entities/wolf.json > ci-out/butin_wolf.json
+    unzip -p "$f" data/minecraft/loot_table/chests/simple_dungeon.json > ci-out/butin_simple_dungeon.json
+    unzip -p "$f" data/minecraft/loot_table/chests/igloo_chest.json > ci-out/butin_igloo.json
+    break
+  fi
+done

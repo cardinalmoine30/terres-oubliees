@@ -1,5 +1,5 @@
 /**
- * Module « skills » — Arbre de compétences du personnage, cinq branches (phase 4).
- * <p>Vide pour l'instant : rempli lors de la phase indiquée dans docs/GDD.md.
+ * Module « skills » — Compétences du personnage : cinq branches (combat, artisanat, exploration, commandement,
+ * commerce), expérience par activité, bonus passifs, commande /competences.
  */
 package fr.terresoubliees.skills;

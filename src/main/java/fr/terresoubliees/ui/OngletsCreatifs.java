@@ -5,6 +5,7 @@ import fr.terresoubliees.core.TerresOubliees;
 import fr.terresoubliees.items.Armures;
 import fr.terresoubliees.items.Equipement;
 import fr.terresoubliees.items.ModObjets;
+import fr.terresoubliees.items.ObjetsVillage;
 import fr.terresoubliees.items.Outils;
 import fr.terresoubliees.resources.Metal;
 import net.minecraft.core.registries.Registries;
@@ -14,7 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** Onglets du menu créatif, par thème. D'autres viendront (armes, village…). */
+/** Onglets du menu créatif, par thème : ressources, outils, équipement, village et nature. */
 public final class OngletsCreatifs {
     public static final DeferredRegister<CreativeModeTab> ONGLETS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, TerresOubliees.MODID);
@@ -40,6 +41,14 @@ public final class OngletsCreatifs {
                     Equipement.armes().forEach(o -> sortie.accept(o.get()));
                     Equipement.armures().forEach(o -> sortie.accept(o.get()));
                     Armures.toutes().forEach(o -> sortie.accept(o.get()));
+                })
+                .build());
+        ONGLETS.register("village", () -> CreativeModeTab.builder()
+                .title(Component.translatable("itemGroup." + TerresOubliees.MODID + ".village"))
+                .icon(() -> new ItemStack(ObjetsVillage.tous().get(0).get()))
+                .displayItems((parametres, sortie) -> {
+                    sortie.accept(ModBlocs.PIERRE_DE_FONDATION.get());
+                    ObjetsVillage.tous().forEach(o -> sortie.accept(o.get()));
                 })
                 .build());
     }

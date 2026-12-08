@@ -180,6 +180,93 @@ item replace block 41 100 41 container.16 with terresoubliees:lingot_mithril
 item replace block 41 100 41 container.17 with terresoubliees:lingot_adamantite
 execute if block 42 100 42 terresoubliees:minerai_mithril if block 43 -50 43 terresoubliees:minerai_adamantite_profond if items block 41 100 41 container.17 terresoubliees:lingot_adamantite run say Mithril adamantite OK
 
+# ----- Version 0.2 -----
+# Créatures : les trois espèces existent, leurs butins et les nouveaux objets aussi.
+forceload add 160 160 175 175
+attendre 3
+fill 158 99 158 177 99 177 minecraft:grass_block
+fill 158 100 158 177 112 177 minecraft:air
+summon terresoubliees:loup_des_neiges 162 100 162 {NoAI:1b,Tags:["t_creature"]}
+summon terresoubliees:sanglier 164 100 162 {NoAI:1b,Tags:["t_creature"]}
+summon terresoubliees:cerf 166 100 162 {NoAI:1b,Tags:["t_creature"]}
+attendre 1
+execute if entity @e[type=terresoubliees:loup_des_neiges,tag=t_creature] if entity @e[type=terresoubliees:sanglier,tag=t_creature] if entity @e[type=terresoubliees:cerf,tag=t_creature] run say Creatures OK
+setblock 168 100 162 minecraft:chest
+loot insert 168 100 162 loot terresoubliees:entities/sanglier
+loot insert 168 100 162 loot terresoubliees:entities/cerf
+execute if items block 168 100 162 container.* minecraft:porkchop if items block 168 100 162 container.* terresoubliees:venaison_crue run say Butin creatures OK
+setblock 169 100 162 minecraft:chest
+item replace block 169 100 162 container.0 with terresoubliees:oeuf_loup_des_neiges
+item replace block 169 100 162 container.1 with terresoubliees:venaison_cuite
+item replace block 169 100 162 container.2 with terresoubliees:plan_chaumiere
+item replace block 169 100 162 container.3 with terresoubliees:fourrure_de_loup
+execute if items block 169 100 162 container.0 terresoubliees:oeuf_loup_des_neiges if items block 169 100 162 container.1 terresoubliees:venaison_cuite if items block 169 100 162 container.2 terresoubliees:plan_chaumiere if items block 169 100 162 container.3 terresoubliees:fourrure_de_loup run say Objets village OK
+setblock 170 100 162 minecraft:chest
+loot insert 170 100 162 loot terresoubliees:chests/tour_ruinee
+loot insert 170 100 162 loot terresoubliees:chests/campement_abandonne
+execute if items block 170 100 162 container.0 * run say Butin coffres OK
+kill @e[tag=t_creature]
+
+# Structures : gabarits placés à la main, puis recherche dans le monde.
+place template terresoubliees:tour_ruinee 160 100 166
+execute store success score #tour test run fill 158 100 164 177 116 177 minecraft:air replace terresoubliees:moellons
+execute if score #tour test matches 1 run say Gabarit tour OK
+place template terresoubliees:cercle_de_pierres 160 100 160
+place template terresoubliees:campement_abandonne 166 100 166
+execute store success score #fond test run fill 158 100 158 177 104 177 minecraft:air replace terresoubliees:pierre_de_fondation
+execute if score #fond test matches 1 run say Gabarit campement OK
+locate structure terresoubliees:tour_ruinee
+locate structure terresoubliees:cercle_de_pierres
+locate structure terresoubliees:campement_abandonne
+
+# Village : un maçon bâtit une chaumière, un fermier récolte, un garde tue un zombie.
+forceload add 208 200 239 239
+attendre 3
+fill 204 99 200 243 99 243 minecraft:grass_block
+fill 204 100 200 243 116 243 minecraft:air
+setblock 220 100 220 terresoubliees:pierre_de_fondation
+setblock 221 100 220 minecraft:chest
+item replace block 221 100 220 container.0 with terresoubliees:moellons 64
+item replace block 221 100 220 container.1 with minecraft:spruce_planks 32
+item replace block 221 100 220 container.2 with minecraft:spruce_log 16
+item replace block 221 100 220 container.3 with terresoubliees:torchis 40
+item replace block 221 100 220 container.4 with terresoubliees:colombage_croix 30
+item replace block 221 100 220 container.5 with terresoubliees:colombage_diagonale 8
+item replace block 221 100 220 container.6 with terresoubliees:colombage 16
+item replace block 221 100 220 container.7 with minecraft:glass_pane 8
+item replace block 221 100 220 container.8 with terresoubliees:bardeaux_escalier 64
+item replace block 221 100 220 container.9 with terresoubliees:bardeaux_escalier 16
+item replace block 221 100 220 container.10 with terresoubliees:bardeaux_dalle 12
+item replace block 221 100 220 container.11 with terresoubliees:moellons_dalle 4
+item replace block 221 100 220 container.12 with minecraft:spruce_door 2
+item replace block 221 100 220 container.13 with minecraft:red_bed 1
+item replace block 221 100 220 container.14 with minecraft:crafting_table 1
+item replace block 221 100 220 container.15 with minecraft:barrel 2
+item replace block 221 100 220 container.16 with minecraft:torch 8
+item replace block 221 100 220 container.17 with minecraft:bread 16
+summon terresoubliees:habitant 220.5 100 223.5 {Nom:"Pierre",Metier:"macon",Village:[I;220,100,220]}
+village chantier 220 100 220 chaumiere 220 100 228 north
+fill 207 99 230 211 99 234 minecraft:farmland
+setblock 209 99 232 minecraft:water
+fill 207 100 230 211 100 234 minecraft:wheat[age=7]
+setblock 209 100 232 minecraft:air
+summon terresoubliees:habitant 209.5 100 236.5 {Nom:"Jeanne",Metier:"fermier",Village:[I;220,100,220]}
+summon terresoubliees:habitant 226.5 100 214.5 {Nom:"Gaspard",Metier:"garde",Village:[I;220,100,220],Tags:["t_garde"]}
+item replace entity @e[tag=t_garde,limit=1] weapon.mainhand with minecraft:iron_sword
+summon minecraft:zombie 232.5 100 206.5 {Tags:["t_zombie"],PersistenceRequired:1b}
+item replace entity @e[tag=t_zombie,limit=1] armor.head with minecraft:iron_helmet
+attendre 40
+execute if block 217 99 222 terresoubliees:moellons run say Macon OK
+execute store result score #mur test run fill 207 100 230 211 100 234 minecraft:air replace minecraft:wheat[age=7]
+execute if score #mur test matches ..20 run say Fermier recolte OK
+execute if block 207 100 230 minecraft:wheat run say Fermier replante OK
+execute unless entity @e[tag=t_zombie] run say Garde OK
+village terminer 220 100 220
+execute if block 220 101 228 minecraft:spruce_door[half=upper] if block 220 99 225 minecraft:spruce_planks run say Chaumiere OK
+village info 220 100 220
+help competences
+help village
+
 terresoubliees carte 7000 56
 attendre 60
 say Fin des tests

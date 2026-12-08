@@ -38,6 +38,24 @@
               "type": "minecraft:cow",
               "count": 4,
               "weight": 8
+            },
+            {
+              "type": "terresoubliees:sanglier",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 2,
+                "max_inclusive": 4
+              },
+              "weight": 8
+            },
+            {
+              "type": "terresoubliees:cerf",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 2,
+                "max_inclusive": 4
+              },
+              "weight": 9
             }
           ],
           "monster": [

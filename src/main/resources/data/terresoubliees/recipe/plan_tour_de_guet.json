@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:paper",
+  "minecraft:paper",
+  "#minecraft:coals",
+  "terresoubliees:moellons"
+ ],
+ "result": {
+  "id": "terresoubliees:plan_tour_de_guet",
+  "count": 1
+ }
+}
