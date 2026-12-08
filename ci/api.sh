@@ -112,3 +112,7 @@ for f in $(echo "$CP" | tr ':' '\n'); do
     break
   fi
 done
+# GeckoLib 5 : classes des couches et des tickets de données (pour les habitants par métier)
+for f in $(echo "$CP" | tr ':' '\n' | grep -i geckolib); do
+  unzip -l "$f" 2>/dev/null | grep -oE 'com/geckolib/[A-Za-z/]*(Layer|DataTicket|RenderState|GeoModel)[A-Za-z$]*\.class' ;
+done | sort -u > ci-out/classes_geckolib.txt

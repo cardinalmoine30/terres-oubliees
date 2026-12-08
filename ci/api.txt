@@ -131,3 +131,15 @@ net.minecraft.commands.arguments.coordinates.BlockPosArgument
 net.minecraft.commands.arguments.EntityArgument
 net.minecraft.world.food.FoodProperties
 net.minecraft.core.component.DataComponents
+com.geckolib.model.GeoModel
+com.geckolib.model.DefaultedGeoModel
+com.geckolib.renderer.base.GeoRenderState
+com.geckolib.renderer.base.GeoRenderer
+com.geckolib.constant.dataticket.DataTicket
+com.geckolib.constant.DataTickets
+com.geckolib.renderer.layer.builtin.BlockAndItemGeoLayer
+com.geckolib.renderer.layer.GeoRenderLayer
+net.minecraft.network.syncher.SynchedEntityData
+net.minecraft.network.syncher.SynchedEntityData$Builder
+net.minecraft.network.syncher.EntityDataSerializers
+net.minecraft.network.syncher.EntityDataAccessor
