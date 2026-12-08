@@ -114,7 +114,7 @@ done
 for t in 'Creatures OK' 'Butin creatures OK' 'Objets village OK' 'Butin coffres OK'; do
   grep -q "$t" "$SORTIE/console.log" || echec "test des créatures raté : $t"
 done
-for t in 'Gabarit tour OK' 'Gabarit campement OK' 'nearest terresoubliees:tour_ruinee' 'nearest terresoubliees:cercle_de_pierres'; do
+for t in 'Gabarit tour OK' 'Gabarit campement OK' 'Gabarit cercle OK' 'nearest terresoubliees:tour_ruinee' 'nearest terresoubliees:cercle_de_pierres'; do
   grep -q "$t" "$SORTIE/console.log" || echec "test des structures raté : $t"
 done
 for t in 'Macon OK' 'Fermier recolte OK' 'Fermier replante OK' 'Garde OK' 'Chaumiere OK' '1 batiments, chantier aucun'; do

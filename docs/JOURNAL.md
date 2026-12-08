@@ -247,3 +247,25 @@ Demande du joueur : continuer le design et l'esthétique, avec des designs **plu
 - Pack Rustique : 48 textures d'ateliers et d'objets de village, chacun avec son style (four à arche de brique,
   fumoir en rondins, haut fourneau riveté, verre au plomb…).
 - Fonderie : interface peinte (au lieu des aplats) et carnet des alliages sur parchemin.
+
+---
+
+## 0.2.0 (première version d'essai) — style 32×32, villages, créatures, compétences
+
+Demandes du joueur : une esthétique plus « Minecraft » (choix : **32×32**, pixels nets), puis continuer le
+développement (villages, biomes et structures, créatures et combat, compétences) et livrer une version d'essai.
+
+**Travail effectué**
+- Style : toutes les textures (blocs du mod, pack Rustique, objets, armures, interface, habitant) sont peintes en
+  grand puis réduites en pixel art 32×32 (`outils/rustique/pixel.py` : palette limitée, sans tramage).
+- Villages : métiers donnés avec un outil ; fermier (récolte, replante, sème), garde (rondes, combat), maçon
+  (chantiers) ; faim et repas ; niveaux et capacité selon les bâtiments ; fiche du village détaillée ;
+  plans chaumière, grenier, tour de guet (`outils/batiments.py`) ; commande `/village`.
+- Structures d'Eldoria : tour de guet en ruine, cercle de pierres, campement abandonné ; gabarits NBT écrits par
+  `outils/batisseur.py`, placés par des structures « jigsaw » avec leurs ensembles de placement.
+- Créatures GeckoLib (`outils/creatures.py`) : loup des neiges (meute, morsure), sanglier (charge), cerf (fuite) ;
+  apparitions dans les biomes d'Eldoria ; butins ; œufs ; fourrure, défense, venaison.
+- Compétences : 5 branches, expérience par activité, bonus passifs par modificateurs d'attributs ; `/competences`.
+
+**Tests** : créatures et butins, objets, gabarits et recherche des structures, maçon qui pose les premiers blocs,
+fermier qui récolte et replante, garde qui tue un zombie, chaumière terminée, fiche du village, commandes.

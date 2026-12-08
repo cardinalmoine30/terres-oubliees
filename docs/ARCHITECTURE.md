@@ -176,3 +176,30 @@ python3 outils/generer_monde.py . <dossier>/data/minecraft/worldgen
 - Simulation de gestion périodique (toutes les N secondes), jamais à chaque tick.
 - Les villages hors zone chargée sont calculés de façon abstraite (production par intervalle), sans entités.
 - Données de gestion séparées des entités physiques des habitants.
+
+## Villages, plans et structures (version 0.2)
+
+- `outils/batisseur.py` : grille de blocs (murs, boîtes, coffres à butin, ruine), sorties **plan** (JSON ordonné
+  couche par couche : vides, blocs, puis blocs accrochés) et **gabarit** (NBT de structure de Minecraft, écrit à la
+  main en Python, relu pour vérification).
+- `outils/batiments.py` : chaumière, grenier, tour de guet (plans du maçon) ; tour en ruine, cercle de pierres,
+  campement abandonné (structures d'Eldoria).
+- Java : `village/Plan` (lecture des plans, rotation selon le regard du joueur), `village/EntiteFondation`
+  (bâtiments, chantier, niveau, fondateur), `citizens/TravailMacon` (matériaux, dégagement, pose, portes et lits
+  entiers), `citizens/TravailFermier`, `citizens/PatrouilleGarde`, `village/CommandesVillage`.
+
+## Créatures (version 0.2)
+
+`outils/creatures.py` décrit chaque créature en os et cubes (coordonnées Bedrock, l'avant vers −z), range les
+patrons UV « boîte », peint la texture directement en pixel art (2 pixels par texel : fourrure en mèches, ventre,
+dos, yeux, truffe, sabots) et écrit les animations (repos, marche, course, attaque). Java : `entities/`.
+
+## Compétences (version 0.2)
+
+`skills/Competences` (expérience par branche, niveau = racine de xp/40, maximum 20) est attachée au joueur
+(`AttachmentType`, conservée à la mort). `skills/ModCompetences` écoute les activités (mort d'une créature,
+fabrication, fonte, déplacement, commerce ; commandement depuis le village) et applique les bonus par
+modificateurs d'attributs transitoires.
+
+Ordre des générateurs : `generer_ressources.py` → `generer_monde.py` → `generer_contenu.py` →
+`rustique/generer_rustique.py`.

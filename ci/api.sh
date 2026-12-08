@@ -105,3 +105,10 @@ for f in $(echo "$CP" | tr ':' '\n'); do
     break
   fi
 done
+# Gabarit de structure de Minecraft (comparaison du format NBT)
+for f in $(echo "$CP" | tr ':' '\n'); do
+  if unzip -l "$f" 2>/dev/null | grep -q 'data/minecraft/structure/igloo/top.nbt'; then
+    unzip -p "$f" data/minecraft/structure/igloo/top.nbt > ci-out/igloo_top.nbt
+    break
+  fi
+done

@@ -28,9 +28,9 @@ public final class ObjetsVillage {
         TOUS.add(ModObjets.OBJETS.registerSimpleItem("fourrure_de_loup"));
         TOUS.add(ModObjets.OBJETS.registerSimpleItem("defense_de_sanglier"));
         TOUS.add(ModObjets.OBJETS.registerSimpleItem("venaison_crue",
-                p -> p.food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).build())));
+                p -> p.food(new FoodProperties(3, 1.8F, false))));
         TOUS.add(ModObjets.OBJETS.registerSimpleItem("venaison_cuite",
-                p -> p.food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.8F).build())));
+                p -> p.food(new FoodProperties(8, 12.8F, false))));
     }
 
     public static List<DeferredItem<? extends Item>> tous() {

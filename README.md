@@ -9,18 +9,20 @@ Mod Minecraft médiéval-fantastique : explorez une île immense, fondez un vill
 | Minecraft | Java Edition **26.3** |
 | Chargeur | **NeoForge** 26.3.0.115 |
 | Dépendance | GeckoLib (déjà incluse dans le .jar) |
-| Version | 0.1.4 — version de test (esthétique : armures variées, ateliers, interface) |
+| Version | 0.2.0 — première version d'essai (style 32×32, villages qui se construisent, créatures, compétences) |
 
 ![Carte d'Eldoria](docs/images/carte_eldoria.png)
 
 ## Jouer
 
 1. Installer Minecraft Java 26.3 avec NeoForge 26.3.
-2. Télécharger `terresoubliees-0.1.4.jar` dans la dernière release (onglet *Releases*).
+2. Télécharger `terresoubliees-0.2.0.jar` dans la dernière release (onglet *Releases*).
    La release **dev** contient toujours la toute dernière compilation.
 3. Le placer dans le dossier `mods` du jeu, puis créer un monde de type **« Eldoria (Terres Oubliées) »**.
 
 Le fichier `TerresOubliees.mrpack` de la même release s'importe directement dans Modrinth App ou Prism Launcher.
+
+**Guide pas à pas de la version d'essai : [docs/GUIDE_ESSAI.md](docs/GUIDE_ESSAI.md).**
 
 Au premier lancement, le pack intégré **« Terres Oubliées — Rustique »** s'active tout seul : il habille aussi les
 blocs de Minecraft (pierre, bois, herbe, feuillages…) dans le style du mod. On peut le retirer dans
@@ -28,9 +30,17 @@ Options → Packs de ressources.
 
 ## Aperçu
 
-![Armures en volume](docs/images/armures.png)
+![Style 32×32 : chaumière à pans de bois et ateliers](docs/images/campement.png)
 
-![Chaumière à pans de bois et ateliers](docs/images/campement.png)
+![Plans du village : chaumière, grenier, tour de guet](docs/images/plans.png)
+
+![Créatures : loup des neiges, sanglier, cerf](docs/images/creatures.png)
+
+![Structures : tour en ruine, cercle de pierres, campement abandonné](docs/images/structures.png)
+
+![Objets du village et de la nature](docs/images/objets_village.png)
+
+![Armures en volume](docs/images/armures.png)
 
 ![Ateliers du pack Rustique](docs/images/ateliers.png)
 
@@ -49,9 +59,9 @@ Options → Packs de ressources.
 | 0 | Préparation technique | ✅ |
 | 1 | Fondations : ressources, outils, fonderie, équipement, prototype de village | ✅ |
 | 2 | L'île et les 5 premiers biomes | 🟡 lot 1/3 (type de monde Eldoria, climat, 5 biomes) |
-| 3 | Villages, habitants, production | ⬜ |
-| 4 | Compétences et recherches | ⬜ |
-| 5 | Combat, créatures, donjons | ⬜ |
+| 3 | Villages, habitants, production | 🟡 métiers, plans de construction, faim, niveaux |
+| 4 | Compétences et recherches | 🟡 compétences du personnage (5 branches) |
+| 5 | Combat, créatures, donjons | 🟡 3 créatures, 3 structures |
 | 6 | Économie et expansion | ⬜ |
 | 7 | Les 9 biomes restants | ⬜ |
 | 8 | Optimisation et finition | ⬜ |
@@ -72,8 +82,12 @@ Options → Packs de ressources.
 - **Pack « Rustique »** intégré : 142 blocs de Minecraft repeints en pixel art 32×32 (dont les ateliers de village)
   et les armures de Minecraft.
 - **Interface peinte** de la fonderie (pierre de forge, cadre de bois et de fer, carnet sur parchemin).
-- **Village (prototype)** : pierre de fondation, recrutement contre 3 pains, habitant bûcheron qui coupe les arbres
-  et remplit le coffre du village.
+- **Villages** : pierre de fondation, recrutement contre des pains, métiers donnés avec un outil (bûcheron, fermier,
+  garde, maçon), faim, niveaux (campement → cité) ; **plans de construction** (chaumière, grenier, tour de guet)
+  bâtis bloc par bloc par le maçon avec les matériaux du coffre du village ; commande `/village`.
+- **Créatures** : loup des neiges, sanglier, cerf (modèles GeckoLib) ; fourrure, défense, venaison.
+- **Structures d'Eldoria** : tours de guet en ruine, cercles de pierres, campements abandonnés.
+- **Compétences** : combat, artisanat, exploration, commandement, commerce ; bonus passifs ; commande `/competences`.
 
 ## Documentation
 

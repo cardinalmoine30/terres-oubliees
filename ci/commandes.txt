@@ -207,14 +207,22 @@ loot insert 170 100 162 loot terresoubliees:chests/campement_abandonne
 execute if items block 170 100 162 container.0 * run say Butin coffres OK
 kill @e[tag=t_creature]
 
-# Structures : gabarits placés à la main, puis recherche dans le monde.
-place template terresoubliees:tour_ruinee 160 100 166
-execute store success score #tour test run fill 158 100 164 177 116 177 minecraft:air replace terresoubliees:moellons
-execute if score #tour test matches 1 run say Gabarit tour OK
+# Structures : gabarits placés à la main (contrôle avec l'igloo de Minecraft), puis recherche dans le monde.
+fill 158 100 158 177 120 177 minecraft:air
+place template minecraft:igloo/top 168 100 168
+execute if block 168 100 168 minecraft:air run say Diag igloo coin vide
+execute store success score #igloo test run fill 158 100 158 177 110 177 minecraft:air replace minecraft:snow_block
+execute if score #igloo test matches 1 run say Diag igloo OK
+place template terresoubliees:tour_ruinee 160 100 160
+execute if block 162 100 162 terresoubliees:moellons run say Gabarit tour OK
+execute if block 162 100 162 minecraft:air run say Diag tour vide
+execute if block 162 100 162 minecraft:barrier run say Diag tour barriere
+fill 158 100 158 177 120 177 minecraft:air
+place template terresoubliees:campement_abandonne 160 100 160
+execute if block 161 100 161 terresoubliees:moellons run say Gabarit campement OK
+fill 158 100 158 177 120 177 minecraft:air
 place template terresoubliees:cercle_de_pierres 160 100 160
-place template terresoubliees:campement_abandonne 166 100 166
-execute store success score #fond test run fill 158 100 158 177 104 177 minecraft:air replace terresoubliees:pierre_de_fondation
-execute if score #fond test matches 1 run say Gabarit campement OK
+execute if block 165 100 160 terresoubliees:moellons run say Gabarit cercle OK
 locate structure terresoubliees:tour_ruinee
 locate structure terresoubliees:cercle_de_pierres
 locate structure terresoubliees:campement_abandonne
@@ -246,20 +254,22 @@ item replace block 221 100 220 container.16 with minecraft:torch 8
 item replace block 221 100 220 container.17 with minecraft:bread 16
 summon terresoubliees:habitant 220.5 100 223.5 {Nom:"Pierre",Metier:"macon",Village:[I;220,100,220]}
 village chantier 220 100 220 chaumiere 220 100 228 north
-fill 207 99 230 211 99 234 minecraft:farmland
-setblock 209 99 232 minecraft:water
-fill 207 100 230 211 100 234 minecraft:wheat[age=7]
-setblock 209 100 232 minecraft:air
-summon terresoubliees:habitant 209.5 100 236.5 {Nom:"Jeanne",Metier:"fermier",Village:[I;220,100,220]}
+fill 210 99 230 214 99 234 minecraft:farmland
+setblock 212 99 232 minecraft:water
+fill 210 100 230 214 100 234 minecraft:wheat[age=7]
+setblock 212 100 232 minecraft:air
+summon terresoubliees:habitant 212.5 100 236.5 {Nom:"Jeanne",Metier:"fermier",Village:[I;220,100,220]}
 summon terresoubliees:habitant 226.5 100 214.5 {Nom:"Gaspard",Metier:"garde",Village:[I;220,100,220],Tags:["t_garde"]}
 item replace entity @e[tag=t_garde,limit=1] weapon.mainhand with minecraft:iron_sword
 summon minecraft:zombie 232.5 100 206.5 {Tags:["t_zombie"],PersistenceRequired:1b}
 item replace entity @e[tag=t_zombie,limit=1] armor.head with minecraft:iron_helmet
 attendre 40
 execute if block 217 99 222 terresoubliees:moellons run say Macon OK
-execute store result score #mur test run fill 207 100 230 211 100 234 minecraft:air replace minecraft:wheat[age=7]
+execute store success score #pousse test run fill 210 100 230 214 100 234 minecraft:wheat[age=1] replace minecraft:wheat[age=0]
+execute if score #pousse test matches 1 run say Fermier replante OK
+execute store result score #mur test run fill 210 100 230 214 100 234 minecraft:air replace minecraft:wheat[age=7]
 execute if score #mur test matches ..20 run say Fermier recolte OK
-execute if block 207 100 230 minecraft:wheat run say Fermier replante OK
+execute if items block 221 100 220 container.* minecraft:wheat run say Diag fermier stockage OK
 execute unless entity @e[tag=t_zombie] run say Garde OK
 village terminer 220 100 220
 execute if block 220 101 228 minecraft:spruce_door[half=upper] if block 220 99 225 minecraft:spruce_planks run say Chaumiere OK
