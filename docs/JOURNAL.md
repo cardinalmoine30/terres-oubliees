@@ -345,3 +345,20 @@ Demande du joueur : « fais la suite » (métiers des ateliers).
 **Tests** : sur le serveur de test 26.3, un boulanger et un scieur font leur tournée (au moins 5 pains pour
 10 blés, 20 planches pour 4 bûches), et `/village offres` liste les offres du marchand (au moins 8).
 
+---
+
+## 0.2.5 — shaders
+
+Question du joueur : « pourquoi les shaders ne fonctionnent pas ».
+
+**Cause** : le modpack ne contenait pas de chargeur de shaders. Iris n'existait pas pour NeoForge 26.3 au début du
+projet (voir la décision « shaders plus tard ») ; la version 1.12.3 pour NeoForge 26.3 est sortie le 5 décembre 2026.
+
+**Travail effectué**
+- `ci/shaders.txt` + `ci/mrpack_fichiers.py` : le modpack référence Sodium 0.9.3, Iris 1.12.3 (NeoForge 26.3) et
+  Complementary Reimagined r5.10.1 sur Modrinth ; la CI télécharge chaque fichier, recalcule sha1, sha512 et taille,
+  vérifie qu'ils correspondent à l'API, et affiche les versions de NeoForge et de Minecraft demandées par les mods.
+- `config/iris.properties` dans les overrides : shaders activés avec le pack fourni.
+- Guide : section « Shaders » (modpack, installation à la main, pièges : OptiFine, dossier resourcepacks, version
+  Fabric).
+

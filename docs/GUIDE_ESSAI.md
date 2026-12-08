@@ -1,4 +1,4 @@
-# Guide de la version d'essai 0.2.4
+# Guide de la version d'essai 0.2.5
 
 Ce guide permet de tout essayer en une heure environ. Les tests automatiques passent sur un serveur, mais l'affichage
 (textures, animations, écrans) ne se vérifie qu'en jouant : notez ce qui vous gêne au fil du guide.
@@ -6,11 +6,24 @@ Ce guide permet de tout essayer en une heure environ. Les tests automatiques pas
 ## 1. Installer
 
 1. Installer **Minecraft Java 26.3** et **NeoForge 26.3** (installateur sur neoforged.net, profil « NeoForge »).
-2. Copier `terresoubliees-0.2.4.jar` dans le dossier `mods` du jeu
+2. Copier `terresoubliees-0.2.5.jar` dans le dossier `mods` du jeu
    (Windows : `%appdata%\.minecraft\mods`).
    Ou bien : importer `TerresOubliees.mrpack` dans **Modrinth App** ou **Prism Launcher**, qui installent tout seuls.
 3. Lancer le jeu. Le pack **« Terres Oubliées — Rustique »** s'active au premier lancement : il habille aussi
    les blocs de Minecraft en 32×32.
+
+### Shaders
+
+Minecraft ne lit pas les packs de shaders tout seul : il faut **Iris**, qui demande **Sodium**.
+- **Avec le modpack** (`TerresOubliees.mrpack` dans Modrinth App ou Prism Launcher) : rien à faire, tout est
+  téléchargé et les shaders sont actifs (pack Complementary Reimagined).
+- **Sans le modpack** : télécharger sur modrinth.com, en choisissant bien **NeoForge** et **26.3** :
+  **Sodium** (0.9.3) et **Iris** (1.12.3), les mettre dans `mods` ; mettre le `.zip` d'un pack de shaders
+  (Complementary Reimagined, BSL…) dans le dossier `shaderpacks` ; puis **Options → Paramètres vidéo → Packs de
+  shaders** et choisir le pack.
+- Ce qui ne marche pas : **OptiFine** (il n'existe pas pour NeoForge), un pack de shaders mis dans le dossier
+  `resourcepacks`, ou Iris pour Fabric (il faut la version **NeoForge**).
+- En jeu : **K** active ou coupe les shaders, **O** ouvre la liste des packs.
 
 ## 2. Créer le monde
 

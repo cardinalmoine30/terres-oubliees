@@ -9,18 +9,19 @@ Mod Minecraft médiéval-fantastique : explorez une île immense, fondez un vill
 | Minecraft | Java Edition **26.3** |
 | Chargeur | **NeoForge** 26.3.0.115 |
 | Dépendance | GeckoLib (déjà incluse dans le .jar) |
-| Version | 0.2.4 — version d'essai (boulanger, scieur, marchand) |
+| Version | 0.2.5 — version d'essai (shaders : Sodium + Iris dans le modpack) |
 
 ![Carte d'Eldoria](docs/images/carte_eldoria.png)
 
 ## Jouer
 
 1. Installer Minecraft Java 26.3 avec NeoForge 26.3.
-2. Télécharger `terresoubliees-0.2.4.jar` dans la dernière release (onglet *Releases*).
+2. Télécharger `terresoubliees-0.2.5.jar` dans la dernière release (onglet *Releases*).
    La release **dev** contient toujours la toute dernière compilation.
 3. Le placer dans le dossier `mods` du jeu, puis créer un monde de type **« Eldoria (Terres Oubliées) »**.
 
 Le fichier `TerresOubliees.mrpack` de la même release s'importe directement dans Modrinth App ou Prism Launcher.
+Il installe aussi Sodium, Iris et le pack de shaders Complementary Reimagined (shaders activés d'office).
 
 **Guide pas à pas de la version d'essai : [docs/GUIDE_ESSAI.md](docs/GUIDE_ESSAI.md).**
 

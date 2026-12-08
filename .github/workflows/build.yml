@@ -81,13 +81,26 @@ jobs:
           VER=$(grep '^neo_version=' gradle.properties | cut -d= -f2)
           MC=$(grep '^minecraft_version=' gradle.properties | cut -d= -f2)
           MV=$(grep '^mod_version=' gradle.properties | cut -d= -f2)
-          mkdir -p mrpack/overrides/mods
+          mkdir -p mrpack/overrides/mods mrpack/overrides/config
           find build/libs -name 'terresoubliees-*.jar' ! -name '*-sources.jar' -exec cp {} mrpack/overrides/mods/ \;
-          cat > mrpack/modrinth.index.json <<EOF
-          {"formatVersion": 1, "game": "minecraft", "versionId": "$MV", "name": "Les Terres Oubliées",
-           "summary": "Aventure médiévale-fantastique : exploration, village et seigneurie",
-           "files": [], "dependencies": {"minecraft": "$MC", "neoforge": "$VER"}}
-          EOF
+          # Shaders : Sodium + Iris (côté client) et un pack de shaders, téléchargés par le lanceur depuis Modrinth.
+          # Les empreintes sont recalculées ici sur les fichiers réellement téléchargés (ci/shaders.txt).
+          python3 ci/mrpack_fichiers.py ci/shaders.txt > fichiers.json
+          python3 - "$MV" "$MC" "$VER" <<'PY'
+          import json, sys
+          mv, mc, neo = sys.argv[1:4]
+          index = {"formatVersion": 1, "game": "minecraft", "versionId": mv, "name": "Les Terres Oubliées",
+                   "summary": "Aventure médiévale-fantastique : exploration, village et seigneurie",
+                   "files": json.load(open("fichiers.json")),
+                   "dependencies": {"minecraft": mc, "neoforge": neo}}
+          json.dump(index, open("mrpack/modrinth.index.json", "w"), ensure_ascii=False, indent=1)
+          # Iris : shaders activés d'office avec le pack fourni (désactivables dans Options > Vidéo > Packs de shaders)
+          pack = next(f["path"].split("/", 1)[1] for f in index["files"] if f["path"].startswith("shaderpacks/"))
+          reglages = open("ci/iris.properties").read().replace("@PACK@", pack)
+          open("mrpack/overrides/config/iris.properties", "w").write(reglages)
+          PY
+          cat mrpack/overrides/config/iris.properties
+          cat mrpack/modrinth.index.json
           (cd mrpack && zip -qr ../TerresOubliees.mrpack .)
           ls -la TerresOubliees.mrpack
 

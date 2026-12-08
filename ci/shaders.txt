@@ -1,0 +1,7 @@
+# Fichiers ajoutés au modpack (.mrpack) : identifiant de version Modrinth, chemin dans le jeu.
+# Sodium 0.9.3 (NeoForge 26.3) — requis par Iris
+2R9btaY6 mods
+# Iris 1.12.3 (NeoForge 26.3) — chargeur de shaders
+FXnlSFOS mods
+# Complementary Reimagined r5.10.1 — pack de shaders (Iris / OptiFine)
+fokAwHpM shaderpacks
