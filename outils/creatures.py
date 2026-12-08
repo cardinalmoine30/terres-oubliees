@@ -167,14 +167,15 @@ class Peintre:
             couleur, forme = d["nez"]
             cx = W // 2
             if forme == "truffe":
-                rgb[0:PX * 2, cx - PX:cx + PX] = hexa(couleur)
-                rgb[0:PX, cx - PX:cx - PX + 1] = hexa(couleur) * 0.6 + 0.4
+                rgb[0:PX, cx - PX:cx + PX] = hexa(couleur)
+                rgb[0:1, cx - PX:cx - PX + 1] = hexa(couleur) * 0.6 + 0.4
+                rgb[H - PX:H, PX:W - PX] = self.ton("dos", 1.2)  # babines sombres
             elif forme == "groin":
                 rgb[:, :] = self.ton("groin", 3.2 + 0.4 * self.poil(W, H))
                 rgb[H // 2 - PX // 2:H // 2 + PX // 2 + 1, PX:PX * 2] = hexa(couleur)
                 rgb[H // 2 - PX // 2:H // 2 + PX // 2 + 1, W - PX * 2:W - PX] = hexa(couleur)
             elif forme == "museau":
-                rgb[0:PX * 2, cx - PX:cx + PX] = hexa(couleur)
+                rgb[0:PX, cx - PX:cx + PX] = hexa(couleur)
         if face == "avant" and d.get("crocs"):
             rgb[H - PX:H, PX:PX * 2] = hexa("#f0ece0")
             rgb[H - PX:H, W - PX * 2:W - PX] = hexa("#f0ece0")

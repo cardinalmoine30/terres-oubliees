@@ -1,0 +1,91 @@
+# Guide de la version d'essai 0.2.0
+
+Ce guide permet de tout essayer en une heure environ. Les tests automatiques passent sur un serveur, mais l'affichage
+(textures, animations, écrans) ne se vérifie qu'en jouant : notez ce qui vous gêne au fil du guide.
+
+## 1. Installer
+
+1. Installer **Minecraft Java 26.3** et **NeoForge 26.3** (installateur sur neoforged.net, profil « NeoForge »).
+2. Copier `terresoubliees-0.2.0.jar` dans le dossier `mods` du jeu
+   (Windows : `%appdata%\.minecraft\mods`).
+   Ou bien : importer `TerresOubliees.mrpack` dans **Modrinth App** ou **Prism Launcher**, qui installent tout seuls.
+3. Lancer le jeu. Le pack **« Terres Oubliées — Rustique »** s'active au premier lancement : il habille aussi
+   les blocs de Minecraft en 32×32.
+
+## 2. Créer le monde
+
+**Solo → Créer un monde → Plus d'options du monde → Type de monde : « Eldoria (Terres Oubliées) »**.
+Mode Créatif pour tout voir vite, ou Survie pour jouer vraiment. Activez les commandes (« Autoriser les
+commandes ») pour les raccourcis de ce guide.
+
+L'île est immense : le givre est au nord, les terres calcinées au sud, la mer tout autour.
+
+## 3. Fonder un village
+
+1. Fabriquer une **pierre de fondation** (5 briques de pierre et 1 bannière, disposées `#B#` sur la ligne du haut
+   et `###` sur celle du bas) ou la prendre dans l'onglet créatif « Village et nature ».
+2. La poser, puis poser **un coffre collé à la pierre** : c'est le stockage du village.
+3. Clic droit sur la pierre avec **3 pains** : un habitant arrive (moins cher avec la compétence Commandement).
+4. Tendre un outil à l'habitant (clic droit en tenant l'outil) :
+   - **hache** → bûcheron (coupe les arbres autour, rapporte les bûches) ;
+   - **houe** → fermier (récolte le blé, les carottes… mûrs, replante, sème) ;
+   - **épée** → garde (patrouille, tue les monstres du territoire) ;
+   - **pelle** → maçon (construit les plans).
+5. Clic droit à main nue sur la pierre : **fiche du village** (niveau, habitants, stock, bâtiments, chantier,
+   matériau qui manque, habitants affamés, prochain niveau).
+
+Mettre de la **nourriture** dans le coffre : chaque habitant mange une fois par jour. Affamé, il arrête de
+travailler (sa fiche l'indique en rouge).
+
+## 4. Construire avec un plan
+
+1. Fabriquer un plan : 2 papiers + 1 charbon + torchis (chaumière), blé (grenier) ou moellons (tour de guet).
+2. Se placer **là où sera la porte**, regarder vers l'endroit où la maison doit s'étendre, et faire
+   **clic droit sur le sol** avec le plan (à moins de 32 blocs de la pierre de fondation).
+3. Le chat affiche la **liste des matériaux** : les mettre dans le coffre du village.
+4. Le **maçon** vient chercher les matériaux et pose les blocs un par un. Accroupi + clic droit avec un plan :
+   annule le chantier.
+
+Raccourcis (commandes) :
+- `/village chantier <x y z de la pierre> chaumiere <x y z de la porte> north` : ouvre un chantier ;
+- `/village terminer <x y z de la pierre>` : construit tout d'un coup (pour voir le résultat) ;
+- `/village info <x y z de la pierre>` : fiche du village.
+
+Chaque **chaumière** ajoute 2 places, la **tour de guet** 1 place ; le **grenier** fait manger deux fois moins.
+Le village passe **hameau** avec 2 bâtiments et 5 habitants.
+
+## 5. Explorer
+
+- **Créatures** : loups des neiges dans les Marches du Givre (au nord, en meute — prudence), sangliers et cerfs
+  dans les Hautes Terres et la Sylve des Anciens. Œufs dans l'onglet « Village et nature ».
+- **Structures** :
+  - `/locate structure terresoubliees:tour_ruinee` (tour de guet en ruine, coffre au pied de l'échelle) ;
+  - `/locate structure terresoubliees:cercle_de_pierres` (offrandes au centre) ;
+  - `/locate structure terresoubliees:campement_abandonne` (une pierre de fondation à relever : clic droit dessus).
+- **Biomes** : `/locate biome terresoubliees:marches_du_givre` (ou hautes_terres, sylve_des_anciens,
+  terres_calcinees, profondeurs_luminescentes).
+
+## 6. Compétences
+
+`/competences` affiche vos cinq branches. Elles montent en jouant :
+
+| Branche | Comment la faire monter | Bonus par niveau |
+|---|---|---|
+| Combat | tuer des créatures | +0,25 dégât au corps à corps |
+| Artisanat | fabriquer, fondre | +2 % de vitesse de minage |
+| Exploration | parcourir le monde | +1 % de vitesse |
+| Commandement | recruter, donner des métiers, bâtir | recrutement moins cher, +1 habitant tous les 5 niveaux |
+| Commerce | commercer avec les villageois | +0,1 de chance |
+
+Pour essayer vite : `/competences ajouter @s combat 4000` (niveau 10).
+
+## 7. Le reste du mod
+
+- **Fonderie** : bronze (3 cuivre + 1 étain) et acier (fer + charbon).
+- **Armes et armures** en bronze et en acier, **17 sets d'armure en volume** avec bonus de set complet.
+- **Construction** : moellons, torchis, colombages, bardeaux (escaliers et dalles).
+
+## 8. Donner votre avis
+
+Notez pour chaque point : ce qui est beau, ce qui est moche, ce qui ne marche pas (avec une capture d'écran si
+possible). Les fichiers `latest.log` et `crash-reports` du dossier du jeu aident à corriger les erreurs.
