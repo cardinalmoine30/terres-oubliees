@@ -287,3 +287,23 @@ mods populaires (Alex's Mobs, MineColonies).
   appentis, tour de guet à hourd ; nouveau bloc « poutre » ; ruines dérivées des bâtiments (lierre, toiles,
   éboulis, plus de blocs flottants : `Grille.retirer_flottants`).
 - Les lanternes suspendues sont posées par le maçon après le bloc qui les porte.
+
+---
+
+## 0.2.2 — habitants par métier, puits, forge
+
+Demande du joueur : « encore davantage de production sur les graphismes ».
+
+**Travail effectué**
+- Habitants (`outils/habitants.py`) : un modèle GeckoLib par métier (coiffes et accessoires en volume : chapeau de
+  paille, chapel de fer à nasal et épaulières, bonnet, coiffe de lin, capuche) et une texture par métier et par
+  apparence (5 × 4). Côté jeu, `ModeleHabitant` choisit modèle et texture grâce au métier et à l'apparence
+  synchronisés (`SynchedEntityData`) et transmis au rendu par des `DataTicket`.
+- Deux plans : puits (effet « puits » : soins) et forge (effet « atelier » : maçon 1,5 fois plus rapide), avec
+  recettes et icônes.
+- Textures de chêne, de sapin et de bardeaux plus contrastées.
+- Moteur d'aperçu : caméra libre pour les plans rapprochés, sol corrigé sous les chemins.
+
+**Tests** : serveur de test 26.3 : le puits et la forge sont bâtis par `/village chantier` + `/village terminer`
+(eau du puits et fonderie vérifiées), en plus de tous les tests précédents.
+

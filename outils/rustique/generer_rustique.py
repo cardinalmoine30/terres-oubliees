@@ -4,7 +4,7 @@
 Usage :  python3 outils/rustique/generer_rustique.py <racine du dépôt>
 À lancer après outils/generer_ressources.py et outils/generer_monde.py.
 - assets/terresoubliees/textures/block : tous les blocs du mod (erreur si un bloc n'a pas de recette) ;
-- assets/terresoubliees/textures/item, entity : objets, armures portées et habitant ;
+- assets/terresoubliees/textures/item, entity : objets et armures portées ;
 - resourcepacks/rustique : pack intégré (activé au premier lancement) qui habille les blocs de Minecraft.
 """
 import json
@@ -87,7 +87,7 @@ def pack_minecraft(racine: Path):
 
 
 def objets_et_entites(racine: Path):
-    """Objets (style réaliste), armures en volume (modèles GeckoLib), armures portées et habitant."""
+    """Objets (style réaliste), armures en volume (modèles GeckoLib) et armures portées."""
     import objets_reels as O
     import icones
     import donnees
@@ -116,7 +116,7 @@ def objets_et_entites(racine: Path):
     import interface
     for nom, fn in interface.catalogue().items():
         sauver(pixel.moitie(fn(), 48), tex / "gui" / f"{nom}.png")
-    sauver(pixel.moitie(O.habitant()), tex / "entity/habitant.png")
+    # La texture de l'habitant (une par métier et par apparence) est produite par outils/habitants.py.
     for m in ("bronze", "acier"):
         corps, jambes = O.armure(m)
         sauver(pixel.moitie(corps), tex / "entity/equipment/humanoid" / f"{m}.png")

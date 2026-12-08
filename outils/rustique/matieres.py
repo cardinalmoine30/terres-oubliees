@@ -260,9 +260,9 @@ def chemin(graine=81):
 
 
 BOIS = {
-    "chene": ["#7a5a3a", "#8a6845", "#6c4f33", "#94744e"],
+    "chene": ["#a37c4d", "#b08758", "#966f43", "#bb9363"],
     "chene_sombre": ["#4a3524", "#57402b", "#3f2d1f", "#5f4630"],
-    "sapin": ["#6a4c31", "#77583a", "#5e432c", "#80613f"],
+    "sapin": ["#7c5636", "#87603d", "#6f4c2f", "#936a44"],
     "bouleau": ["#c4ad86", "#b49c76", "#cdb892", "#a98f6a"],
 }
 
@@ -289,7 +289,7 @@ def bois_fil(graine, tons, n=N, ecart=3.4, usure=0.35):
     return c, h
 
 
-def planches(graine=91, essence="chene", nb=4, usure=0.35):
+def planches(graine=91, essence="chene", nb=4, usure=0.18):
     rng = np.random.default_rng(graine)
     tons = BOIS[essence]
     xx, yy = grille()
@@ -492,7 +492,7 @@ def colombage(graine=141, motif="cadre"):
     return c
 
 
-def bardeaux(graine=151, tons=("#4a382b", "#433328", "#4f3d2f", "#3d2f25")):
+def bardeaux(graine=151, tons=("#6a4b35", "#5e4230", "#76563d", "#553b2b")):
     """Toit de bardeaux de bois (rangs qui se chevauchent, bas des rangs dans l'ombre)."""
     rng = np.random.default_rng(graine)
     xx, yy = grille()

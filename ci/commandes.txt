@@ -282,6 +282,12 @@ data get entity @e[tag=t_garde,limit=1] Pos
 village terminer 220 230 220
 execute if block 220 231 228 minecraft:spruce_door[half=upper] if block 220 229 225 minecraft:spruce_planks run say Chaumiere OK
 village info 220 230 220
+village chantier 220 230 220 puits 230 230 238 north
+village terminer 220 230 220
+execute if block 230 229 236 minecraft:water run say Puits OK
+village chantier 220 230 220 forge 234 230 228 north
+village terminer 220 230 220
+execute if block 232 230 224 terresoubliees:fonderie run say Forge OK
 help competences
 help village
 

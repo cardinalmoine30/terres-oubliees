@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:paper",
+  "minecraft:paper",
+  "#minecraft:coals",
+  "minecraft:iron_ingot"
+ ],
+ "result": {
+  "id": "terresoubliees:plan_forge",
+  "count": 1
+ }
+}

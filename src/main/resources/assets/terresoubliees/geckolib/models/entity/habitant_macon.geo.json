@@ -1,0 +1,268 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.terresoubliees.habitant_macon",
+    "texture_width": 64,
+    "texture_height": 128,
+    "visible_bounds_width": 4,
+    "visible_bounds_height": 3.5,
+    "visible_bounds_offset": [
+     0,
+     1.25,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "cubes": []
+    },
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.0,
+        12.0,
+        -2.0
+       ],
+       "size": [
+        8,
+        12,
+        4
+       ],
+       "uv": [
+        32,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -4.0,
+        8.0,
+        -2.0
+       ],
+       "size": [
+        8,
+        5,
+        4
+       ],
+       "uv": [
+        36,
+        32
+       ],
+       "inflate": 0.35
+      }
+     ],
+     "parent": "root"
+    },
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.0,
+        24.0,
+        -4.0
+       ],
+       "size": [
+        8,
+        8,
+        8
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -1.0,
+        25.0,
+        -5.0
+       ],
+       "size": [
+        2,
+        3,
+        1
+       ],
+       "uv": [
+        0,
+        43
+       ]
+      }
+     ],
+     "parent": "body"
+    },
+    {
+     "name": "right_arm",
+     "pivot": [
+      -5,
+      22,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8.0,
+        12.0,
+        -2.0
+       ],
+       "size": [
+        3,
+        12,
+        4
+       ],
+       "uv": [
+        32,
+        16
+       ]
+      }
+     ],
+     "parent": "body"
+    },
+    {
+     "name": "left_arm",
+     "pivot": [
+      5,
+      22,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        5.0,
+        12.0,
+        -2.0
+       ],
+       "size": [
+        3,
+        12,
+        4
+       ],
+       "uv": [
+        46,
+        16
+       ]
+      }
+     ],
+     "parent": "body"
+    },
+    {
+     "name": "right_leg",
+     "pivot": [
+      -2,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.0,
+        0.0,
+        -2.0
+       ],
+       "size": [
+        4,
+        12,
+        4
+       ],
+       "uv": [
+        0,
+        16
+       ]
+      }
+     ],
+     "parent": "root"
+    },
+    {
+     "name": "left_leg",
+     "pivot": [
+      2,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        0.0,
+        0.0,
+        -2.0
+       ],
+       "size": [
+        4,
+        12,
+        4
+       ],
+       "uv": [
+        16,
+        16
+       ]
+      }
+     ],
+     "parent": "root"
+    },
+    {
+     "name": "coiffe",
+     "pivot": [
+      0,
+      32,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.5,
+        30.0,
+        -4.5
+       ],
+       "size": [
+        9,
+        2,
+        9
+       ],
+       "uv": [
+        0,
+        32
+       ]
+      },
+      {
+       "origin": [
+        -4.5,
+        30.0,
+        -6.5
+       ],
+       "size": [
+        9,
+        1,
+        2
+       ],
+       "uv": [
+        6,
+        43
+       ]
+      }
+     ],
+     "parent": "head"
+    }
+   ]
+  }
+ ]
+}

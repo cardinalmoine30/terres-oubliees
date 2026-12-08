@@ -14,6 +14,9 @@ import fr.terresoubliees.village.EntiteFondation;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -61,6 +64,14 @@ public class Habitant extends PathfinderMob implements GeoEntity {
     /** Durée entre deux repas (un jour de Minecraft). */
     public static final int JOUR = 24000;
 
+    /** Métier et apparence (teint, cheveux) envoyés au client : ils choisissent le modèle et la texture. */
+    private static final EntityDataAccessor<Integer> DONNEE_METIER =
+            SynchedEntityData.defineId(Habitant.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DONNEE_APPARENCE =
+            SynchedEntityData.defineId(Habitant.class, EntityDataSerializers.INT);
+    /** Nombre d'apparences (textures par métier), voir outils/habitants.py. */
+    public static final int APPARENCES = 4;
+
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private final SimpleContainer sac = new SimpleContainer(SAC);
     private String nom;
@@ -72,8 +83,26 @@ public class Habitant extends PathfinderMob implements GeoEntity {
     public Habitant(EntityType<? extends Habitant> type, Level niveau) {
         super(type, niveau);
         this.nom = Noms.prenom(niveau.getRandom());
+        this.entityData.set(DONNEE_APPARENCE, niveau.getRandom().nextInt(APPARENCES));
         setPersistenceRequired();
         majNom();
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder donnees) {
+        super.defineSynchedData(donnees);
+        donnees.define(DONNEE_METIER, 0);
+        donnees.define(DONNEE_APPARENCE, 0);
+    }
+
+    /** Métier tel que le client le connaît (pour l'affichage). */
+    public Metier metierAffiche() {
+        int i = this.entityData.get(DONNEE_METIER);
+        return i >= 0 && i < Metier.values().length ? Metier.values()[i] : Metier.SANS_METIER;
+    }
+
+    public int apparence() {
+        return Math.floorMod(this.entityData.get(DONNEE_APPARENCE), APPARENCES);
     }
 
     public static AttributeSupplier.Builder attributs() {
@@ -169,6 +198,7 @@ public class Habitant extends PathfinderMob implements GeoEntity {
     }
 
     private void majNom() {
+        this.entityData.set(DONNEE_METIER, metier.ordinal());
         setCustomName(Component.literal(nom).append(" · ").append(metier.nom()));
         setCustomNameVisible(true);
     }
@@ -218,6 +248,9 @@ public class Habitant extends PathfinderMob implements GeoEntity {
             return;
         }
         EntiteFondation f = fondation();
+        if (f != null && faim % 600 == 0 && getHealth() < getMaxHealth() && f.effet("puits") > 0) {
+            heal(1.0F); // l'eau fraîche du puits soigne peu à peu les habitants blessés
+        }
         int intervalle = f != null && f.effet("grenier") > 0 ? JOUR * 2 : JOUR;
         if (faim >= intervalle) {
             if (manger(niveau)) {
@@ -323,6 +356,7 @@ public class Habitant extends PathfinderMob implements GeoEntity {
         }
         sortie.putInt("Faim", faim);
         sortie.putBoolean("Affame", affame);
+        sortie.putInt("Apparence", apparence());
         sac.storeAsItemList(sortie.list("Sac", ItemStack.CODEC));
     }
 
@@ -334,6 +368,7 @@ public class Habitant extends PathfinderMob implements GeoEntity {
         village = entree.getIntArray("Village").filter(a -> a.length == 3).map(a -> new BlockPos(a[0], a[1], a[2])).orElse(null);
         faim = entree.getIntOr("Faim", 0);
         affame = entree.getBooleanOr("Affame", false);
+        this.entityData.set(DONNEE_APPARENCE, entree.getIntOr("Apparence", apparence()));
         sac.fromItemList(entree.listOrEmpty("Sac", ItemStack.CODEC));
         majNom();
     }

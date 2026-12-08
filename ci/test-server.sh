@@ -117,7 +117,7 @@ done
 for t in 'Gabarit tour OK' 'Gabarit campement OK' 'Gabarit cercle OK' 'Poutre OK' 'nearest terresoubliees:tour_ruinee' 'nearest terresoubliees:cercle_de_pierres'; do
   grep -q "$t" "$SORTIE/console.log" || echec "test des structures raté : $t"
 done
-for t in 'Macon OK' 'Fermier recolte OK' 'Fermier replante OK' 'Fermier stockage OK' 'Garde OK' 'Chaumiere OK' '1 batiments, chantier aucun'; do
+for t in 'Macon OK' 'Fermier recolte OK' 'Fermier replante OK' 'Fermier stockage OK' 'Garde OK' 'Chaumiere OK' '1 batiments, chantier aucun' 'Puits OK' 'Forge OK'; do
   grep -q "$t" "$SORTIE/console.log" || echec "test du village 0.2 raté : $t"
 done
 grep -q '/competences' "$SORTIE/console.log" || echec "la commande /competences n'est pas enregistrée"

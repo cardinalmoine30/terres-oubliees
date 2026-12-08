@@ -137,6 +137,10 @@ DESSINS_PLANS = {
     "tour_de_guet": _ligne([(23, 12), (11, 12), (11, 20), (23, 20)]) + _ligne([(11, 11), (8, 11), (8, 13), (9, 13), (9, 15), (8, 15),
                                                                               (8, 17), (9, 17), (9, 19), (8, 19), (8, 21), (11, 21)])
     + _ligne([(23, 15), (20, 15), (20, 17), (23, 17)]) + _ligne([(14, 16), (15, 16)]),
+    "puits": _ligne([(22, 10), (17, 10), (17, 22), (22, 22), (22, 10)]) + _ligne([(17, 12), (11, 12)]) + _ligne([(17, 20), (11, 20)])
+    + _ligne([(11, 9), (8, 16), (11, 23), (11, 9)]) + _ligne([(13, 16), (16, 16)]),
+    "forge": _ligne([(23, 8), (14, 8), (9, 15), (14, 22), (23, 22), (23, 8)]) + _ligne([(23, 11), (17, 11), (17, 19), (23, 19)])
+    + _ligne([(13, 19), (6, 19), (6, 21), (12, 21)]) + _ligne([(21, 13), (20, 14), (20, 16), (21, 17)]),
 }
 
 
@@ -197,12 +201,27 @@ def generer(racine: Path):
         lang_en[f"item.{MODID}.{objet}"] = f"Plan: {p['titre']['en']}"
         lang_fr[f"plan.{MODID}.{nom}"] = p["titre"]["fr"]
         lang_en[f"plan.{MODID}.{nom}"] = p["titre"]["en"]
-    cles = {"chaumiere": q("torchis"), "grenier": "minecraft:wheat", "tour_de_guet": q("moellons")}
+    cles = {"chaumiere": q("torchis"), "grenier": "minecraft:wheat", "tour_de_guet": q("moellons"),
+            "puits": "minecraft:bucket", "forge": "minecraft:iron_ingot"}
     for nom, cle in cles.items():
         ecrire(data / "recipe" / f"plan_{nom}.json", {
             "type": "minecraft:crafting_shapeless", "category": "misc",
             "ingredients": ["minecraft:paper", "minecraft:paper", "#minecraft:coals", cle],
             "result": {"id": q(f"plan_{nom}"), "count": 1}})
+
+    # ---------------------------------------------------------------- habitants (un modèle par métier, 4 apparences)
+    import habitants as Hb
+    (assets / "textures/entity/habitant").mkdir(parents=True, exist_ok=True)
+    for metier in Hb.METIERS:
+        for app in range(len(Hb.APPARENCES)):
+            geo, texture, _ = Hb.construire(metier, app)
+            texture.save(assets / "textures/entity/habitant" / f"{metier}_{app}.png")
+            if app == 0:
+                ecrire(assets / "geckolib/models/entity" / f"habitant_{metier}.geo.json", geo)
+                if metier == "sans_metier":
+                    ecrire(assets / "geckolib/models/entity/habitant.geo.json", geo)
+                    texture.save(assets / "textures/entity/habitant.png")
+    ecrire(assets / "geckolib/animations/entity/habitant.animation.json", Hb.animations())
 
     # ---------------------------------------------------------------- structures
     biomes = {"tour_ruinee": [q("hautes_terres"), q("marches_du_givre")],

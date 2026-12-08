@@ -416,7 +416,111 @@ def tour():
     return g.plan((2, 1, Z1), "Tour de guet", "Watchtower", {"defense": 1, "logement": 1})
 
 
-PLANS = {"chaumiere": maison, "grenier": grange, "tour_de_guet": tour}
+# ============================================================================================ puits
+
+def puits():
+    """Puits couvert : margelle de pierre coiffée de dalles, deux poteaux, treuil en poutre qui dépasse, chaîne,
+    toit de bardeaux à deux pans, lanterne, baquet et tonneau. Près du puits, les habitants blessés se soignent."""
+    g = Grille("puits")
+    for x in range(0, 5):
+        for z in range(0, 5):
+            g.pose(x, 0, z, MOELLONS if (x * 3 + z) % 4 else MOUSSUS)
+    for y in (-2, -1, 0, 1):
+        g.pose(2, y, 2, etat("water", level="0"))
+    for x in range(1, 4):
+        for z in range(1, 4):
+            if (x, z) != (2, 2):
+                g.pose(x, 1, z, MOELLONS if (x + z) % 2 else MOUSSUS)
+                g.pose(x, 2, z, dalle(M + "moellons_dalle"))
+    for x in (1, 3):
+        for y in (2, 3, 4):
+            g.pose(x, y, 2, poutre())
+    for x in range(0, 5):
+        g.pose(x, 5, 2, poutre("x"))
+    g.pose(2, 4, 2, etat("chain", axis="y", waterlogged="false"))
+    g.pose(2, 3, 2, etat("chain", axis="y", waterlogged="false"))
+    for x in range(0, 5):
+        g.pose(x, 4, 0, bardeau("south"))
+        g.pose(x, 5, 1, bardeau("south"))
+        g.pose(x, 4, 4, bardeau("north"))
+        g.pose(x, 5, 3, bardeau("north"))
+        g.pose(x, 6, 2, dalle(M + "bardeaux_dalle"))
+    g.pose(0, 4, 2, lanterne())
+    g.pose(4, 1, 4, etat("barrel", facing="up", open="false"))
+    g.pose(0, 1, 4, etat("water_cauldron", level="3"))
+    return g.plan((2, 1, 4), "Puits", "Well", {"puits": 1})
+
+
+# ============================================================================================ forge
+
+def forge():
+    """Forge ouverte sur la rue : fonderie du mod et cheminée, enclume, table de forgeron, baquet d'eau, râtelier ;
+    murs de pierre, pignon à colombages, toit de bardeaux."""
+    g = Grille("forge")
+    X0, X1, Z0, Z1 = 0, 6, 0, 5
+    g.boite(X0, 0, Z0, X1, 0, Z1, MOELLONS)
+    for x, z in ((2, 2), (3, 3), (4, 2), (3, 1)):
+        g.pose(x, 0, z, "minecraft:gravel")
+    g.vider(X0 + 1, 1, Z0 + 1, X1 - 1, 4, Z1)
+    g.murs(X0, Z0, X1, Z1, 1, 4, MOELLONS)
+    for x in range(X0 + 1, X1):  # façade ouverte
+        for y in range(1, 4):
+            g.pose(x, y, Z1, VIDE)
+    for x, z in ((X0, Z1), (X1, Z1), (X0, Z0), (X1, Z0)):
+        for y in range(1, 5):
+            g.pose(x, y, z, poutre())
+    for x in range(X0, X1 + 1):
+        g.pose(x, 4, Z1, poutre("x"))
+    for z in range(Z0 + 1, Z1):
+        g.pose(X0, 3, z, TORCHIS)
+        g.pose(X1, 3, z, TORCHIS)
+        g.pose(X0, 4, z, poutre("z"))
+        g.pose(X1, 4, z, poutre("z"))
+    g.pose(X0, 2, 2, vitre("z"))
+    g.pose(X1, 2, 3, vitre("z"))
+
+    def pignon(x, e):
+        if e == 0:
+            return poutre("x")
+        return poutre() if x == 3 else (CROIX if e == 1 else TORCHIS)
+    toit_pignon(g, X0, X1, Z0, Z1, 5, pignon)
+    # Cheminée de la fonderie, au fond
+    for y in range(1, 12):
+        g.pose(1, y, Z0, MOELLONS)
+        g.pose(2, y, Z0, MOELLONS)
+    g.pose(1, 12, Z0, dalle(M + "moellons_dalle"))
+    g.pose(2, 12, Z0, etat("campfire", facing="north", lit="true", signal_fire="false", waterlogged="false"))
+    g.pose(1, 1, 1, etat(M + "fonderie", facing="south", lit="false"))
+    g.pose(2, 1, 1, etat(M + "moellons_escalier", facing="north", half="bottom", shape="straight", waterlogged="false"))
+    g.pose(3, 1, 3, etat("anvil", facing="east"))
+    g.pose(5, 1, 1, "minecraft:smithing_table")
+    g.pose(5, 1, 2, etat("barrel", facing="up", open="false"))
+    g.pose(5, 1, 4, etat("water_cauldron", level="3"))
+    g.pose(4, 1, 1, etat("grindstone", face="floor", facing="south"))
+    g.pose(3, 3, 3, lanterne())
+    g.pose(5, 3, Z1, lanterne())  # lanterne sous le linteau de la façade
+    # Auvent de bardeaux au-dessus de la façade ouverte
+    for x in range(X0, X1 + 1):
+        g.pose(x, 4, Z1 + 1, bardeau("south"))
+    # Appentis à combustible contre le mur est : poteaux, toit en dalles, charbon et bûches
+    for z in (1, 4):
+        for y in (1, 2):
+            g.pose(X1 + 2, y, z, barriere())
+    for z in range(1, 5):
+        g.pose(X1 + 1, 3, z, dalle(M + "bardeaux_dalle"))
+        g.pose(X1 + 2, 3, z, dalle(M + "bardeaux_dalle"))
+        g.pose(X1 + 1, 0, z, MOELLONS)
+        g.pose(X1 + 2, 0, z, MOELLONS)
+    g.pose(X1 + 1, 1, 1, "minecraft:coal_block")
+    g.pose(X1 + 1, 1, 2, "minecraft:coal_block")
+    g.pose(X1 + 1, 2, 1, dalle("smooth_stone"))
+    g.pose(X1 + 1, 1, 3, etat("spruce_log", axis="z"))
+    g.pose(X1 + 1, 1, 4, etat("spruce_log", axis="z"))
+    g.pose(X1 + 2, 1, 3, etat("spruce_log", axis="z"))
+    return g.plan((3, 1, Z1), "Forge", "Smithy", {"atelier": 1})
+
+
+PLANS = {"chaumiere": maison, "grenier": grange, "tour_de_guet": tour, "puits": puits, "forge": forge}
 
 
 # ============================================================================================ structures

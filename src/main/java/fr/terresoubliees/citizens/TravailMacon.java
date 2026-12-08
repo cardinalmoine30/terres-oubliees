@@ -214,7 +214,9 @@ public class TravailMacon extends Goal {
         if (++compteur == 1) {
             habitant.triggerAnim("Travail", "coupe");
         }
-        if (compteur < DUREE_POSE) {
+        EntiteFondation village = habitant.fondation();
+        int duree = village != null && village.effet("atelier") > 0 ? DUREE_POSE * 2 / 3 : DUREE_POSE; // forge : outils affûtés
+        if (compteur < duree) {
             return;
         }
         BlockState actuel = niveau.getBlockState(cible);

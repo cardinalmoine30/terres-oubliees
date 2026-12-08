@@ -52,6 +52,14 @@ def _substitut(nom):
         t[:, ::4] = (0.32, 0.33, 0.36, 1)
         t[::5, :] = (0.32, 0.33, 0.36, 1)
         return t
+    if nom == "eau":
+        t = _uni((0.24, 0.42, 0.78), 16, 0.08, 9)
+        t[..., 3] = 1
+        return t
+    if nom == "chaudron":
+        return _uni((0.25, 0.26, 0.28), 16, 0.08, 10)
+    if nom == "coal_block":
+        return _uni((0.11, 0.11, 0.12), 16, 0.18, 11)
     if nom == "composter":
         return charger(DOSSIERS[1] / "spruce_planks.png")
     if nom in ("moss_block",):
@@ -149,6 +157,9 @@ def textures_bloc(n, p):
         "sandstone": ("sandstone_top", "sandstone_bottom", "sandstone"),
         "smooth_stone": ("smooth_stone", "smooth_stone", "smooth_stone_slab_side"),
         "farmland": ("farmland_moist", "dirt", "dirt"),
+        "smithing_table": ("smithing_table_top", "smithing_table_bottom", "smithing_table_front"),
+        "fonderie": ("fonderie_dessus", "moellons", "fonderie_cote"),
+        "anvil": ("smooth_stone", "smooth_stone", "smooth_stone"),
     }
     if base in speciaux:
         return speciaux[base]
@@ -197,6 +208,27 @@ def elements(etat, voisin=None):
             if p.get(d) == "true":
                 out.append((b, tv, {"translucide": True}))
         return out
+    if n == "water":
+        return [((0, 0, 0, 1, 14 / 16, 1), {"dessus": "eau"}, {})]
+    if n == "water_cauldron":
+        fer = {k: "chaudron" for k in plein}
+        return [((0, 3 / 16, 0, 1, 1, 1), fer, {}), ((2 / 16, 3 / 16, 2 / 16, 14 / 16, 15 / 16, 14 / 16), {"dessus": "eau"}, {})]
+    if n == "chain":
+        return [((7 / 16, 0, 7 / 16, 9 / 16, 1, 9 / 16), {k: "chaudron" for k in plein}, {})]
+    if n == "anvil":
+        fer = {k: "chaudron" for k in plein}
+        return [((2 / 16, 0, 2 / 16, 14 / 16, 4 / 16, 14 / 16), fer, {}), ((4 / 16, 4 / 16, 5 / 16, 12 / 16, 9 / 16, 11 / 16), fer, {}),
+                ((0, 9 / 16, 3 / 16, 1, 15 / 16, 13 / 16), fer, {})]
+    if n == "grindstone":
+        return [((4 / 16, 2 / 16, 2 / 16, 12 / 16, 14 / 16, 14 / 16), {k: "smooth_stone" for k in plein}, {}),
+                ((2 / 16, 0, 6 / 16, 4 / 16, 10 / 16, 10 / 16), {k: "spruce_planks" for k in plein}, {}),
+                ((12 / 16, 0, 6 / 16, 14 / 16, 10 / 16, 10 / 16), {k: "spruce_planks" for k in plein}, {})]
+    if n == "fonderie":
+        face = "fonderie_face_allumee" if p.get("lit") == "true" else "fonderie_face"
+        tf = {"dessus": "fonderie_dessus", "dessous": "moellons", "nord": "fonderie_cote", "sud": "fonderie_cote",
+              "est": "fonderie_cote", "ouest": "fonderie_cote"}
+        tf[{"north": "nord", "south": "sud", "east": "est", "west": "ouest"}[f]] = face
+        return [((0, 0, 0, 1, 1, 1), tf, {})]
     if n == "iron_bars":
         tb = {k: "iron_bars" for k in plein}
         out = [((7 / 16, 0, 7 / 16, 9 / 16, 1, 9 / 16), tb, {"decoupe": True})]
@@ -334,7 +366,7 @@ def occlusion(blocs, pos, face):
 
 
 def scene(blocs, sortie, angle=35, hauteur=0.38, distance=1.0, w=1200, h=860, sol=True, decor=True, graine=7,
-          apres=None, cible_dy=-1.0):
+          apres=None, cible_dy=-1.0, ysol=None, camera=None, fov=40):
     """Rend un dictionnaire (x, y, z) → état. Le sol d'herbe est posé sous le plus bas niveau."""
     blocs = {k: v for k, v in blocs.items() if not v.endswith(":air")}
     xs = [k[0] for k in blocs]
@@ -342,12 +374,14 @@ def scene(blocs, sortie, angle=35, hauteur=0.38, distance=1.0, w=1200, h=860, so
     zs = [k[2] for k in blocs]
     cx, cy, cz = (min(xs) + max(xs) + 1) / 2, (min(ys) + max(ys) + 1) / 2, (min(zs) + max(zs) + 1) / 2
     taille = max(max(xs) - min(xs), max(ys) - min(ys), max(zs) - min(zs)) + 1
-    ysol = min(ys)  # le plan remplace la couche du sol (sa première couche est au niveau de l'herbe)
+    if ysol is None:
+        ysol = min(ys)  # le plan remplace la couche du sol (sa première couche est au niveau de l'herbe)
     if sol:
         rng = random.Random(graine)
         occupes = set(blocs)
-        for x in range(min(xs) - 4, max(xs) + 5):
-            for z in range(min(zs) - 4, max(zs) + 5):
+        marge = 4 if camera is None else 14
+        for x in range(min(xs) - marge, max(xs) + marge + 1):
+            for z in range(min(zs) - marge, max(zs) + marge + 1):
                 if (x, ysol, z) not in blocs:
                     blocs[(x, ysol, z)] = "minecraft:grass_block"
                 if decor and (x, ysol + 1, z) not in blocs and (x, ysol, z) not in occupes and rng.random() < 0.12:
@@ -358,12 +392,16 @@ def scene(blocs, sortie, angle=35, hauteur=0.38, distance=1.0, w=1200, h=860, so
     d = taille * 1.55 * distance + 6
     a = math.radians(angle)
     oeil = (cx + d * math.sin(a), cy + d * hauteur, cz + d * math.cos(a))
-    r = Rendu(w, h, oeil, (cx, cy + cible_dy, cz), fov=40, brume=(d * 1.2, d * 3))
+    cible = (cx, cy + cible_dy, cz)
+    if camera is not None:  # (œil, cible) imposés : plans rapprochés
+        oeil, cible = camera
+        d = math.dist(oeil, cible) * 1.6
+    r = Rendu(w, h, oeil, cible, fov=fov, brume=(d * 1.2, d * 3))
     if sol:
         herbe = tex("grass_block_top")
         for gx in range(int(cx) - 64, int(cx) + 64, 8):
             for gz in range(int(cz) - 64, int(cz) + 64, 8):
-                r.quad((gx, ysol + 1 - 0.002, gz), (8, 0, 0), (0, 0, 8), herbe, (0, 0, 8, 8), teinte=HERBE)
+                r.quad((gx, ysol + 0.9, gz), (8, 0, 0), (0, 0, 8), herbe, (0, 0, 8, 8), teinte=HERBE)
     ordre = sorted(blocs.items(), key=lambda kv: -((kv[0][0] - oeil[0]) ** 2 + (kv[0][1] - oeil[1]) ** 2 + (kv[0][2] - oeil[2]) ** 2))
     ordre.reverse()  # du plus proche au plus lointain : le tampon de profondeur écarte vite les faces cachées
     for pos, etat in ordre:
@@ -431,8 +469,8 @@ if __name__ == "__main__":
     if quoi in B.PLANS:
         p = B.PLANS[quoi]()
         blocs = {(dx, dy, dz): p["palette"][i] for dx, dy, dz, i in p["blocs"]}
+        scene(blocs, sortie, ysol=-1)
     else:
         g = B.STRUCTURES[quoi]()
-        blocs = dict(g.b)
-    scene(blocs, sortie)
+        scene(dict(g.b), sortie, ysol=0)
     print(sortie)

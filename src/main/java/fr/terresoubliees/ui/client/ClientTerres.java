@@ -30,7 +30,7 @@ public final class ClientTerres {
     @SubscribeEvent
     static void rendus(EntityRenderersEvent.RegisterRenderers evenement) {
         evenement.registerEntityRenderer(ModHabitants.HABITANT.get(),
-                ctx -> new GeoEntityRenderer<Habitant, LivingEntityRenderState>(ctx, ModHabitants.HABITANT.get()));
+                ctx -> new GeoEntityRenderer<Habitant, LivingEntityRenderState>(ctx, new ModeleHabitant()));
         evenement.registerEntityRenderer(ModCreatures.LOUP_DES_NEIGES.get(),
                 ctx -> new GeoEntityRenderer<LoupDesNeiges, LivingEntityRenderState>(ctx, ModCreatures.LOUP_DES_NEIGES.get()));
         // Les petits (marcassins, faons) sont réduits par GeckoLib selon l'échelle de l'entité (getScale).
