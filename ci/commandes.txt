@@ -208,21 +208,23 @@ execute if items block 170 100 162 container.0 * run say Butin coffres OK
 kill @e[tag=t_creature]
 
 # Structures : gabarits placés à la main (contrôle avec l'igloo de Minecraft), puis recherche dans le monde.
-fill 158 100 158 177 120 177 minecraft:air
+fill 158 100 158 177 125 177 minecraft:air
 place template minecraft:igloo/top 168 100 168
 execute if block 168 100 168 minecraft:air run say Diag igloo coin vide
 execute store success score #igloo test run fill 158 100 158 177 110 177 minecraft:air replace minecraft:snow_block
 execute if score #igloo test matches 1 run say Diag igloo OK
 place template terresoubliees:tour_ruinee 160 100 160
-execute if block 162 100 162 terresoubliees:moellons run say Gabarit tour OK
-execute if block 162 100 162 minecraft:air run say Diag tour vide
-execute if block 162 100 162 minecraft:barrier run say Diag tour barriere
-fill 158 100 158 177 120 177 minecraft:air
+execute if block 163 100 162 terresoubliees:moellons run say Gabarit tour OK
+execute if block 163 100 162 minecraft:air run say Diag tour vide
+
+fill 158 100 158 177 125 177 minecraft:air
 place template terresoubliees:campement_abandonne 160 100 160
-execute if block 161 100 161 terresoubliees:moellons run say Gabarit campement OK
-fill 158 100 158 177 120 177 minecraft:air
+execute if block 162 100 163 terresoubliees:moellons if block 166 101 174 terresoubliees:pierre_de_fondation run say Gabarit campement OK
+fill 158 100 158 177 125 177 minecraft:air
 place template terresoubliees:cercle_de_pierres 160 100 160
-execute if block 165 100 160 terresoubliees:moellons run say Gabarit cercle OK
+execute if block 168 100 168 minecraft:chiseled_stone_bricks run say Gabarit cercle OK
+setblock 175 110 175 terresoubliees:poutre[axis=z]
+execute if block 175 110 175 terresoubliees:poutre[axis=z] run say Poutre OK
 locate structure terresoubliees:tour_ruinee
 locate structure terresoubliees:cercle_de_pierres
 locate structure terresoubliees:campement_abandonne
@@ -268,7 +270,7 @@ item replace entity @e[tag=t_garde,limit=1] weapon.mainhand with minecraft:iron_
 summon minecraft:zombie 235.5 230 210.5 {Tags:["t_zombie"],PersistenceRequired:1b}
 item replace entity @e[tag=t_zombie,limit=1] armor.head with minecraft:iron_helmet
 attendre 40
-execute if block 217 229 222 terresoubliees:moellons run say Macon OK
+execute if block 216 229 222 terresoubliees:moellons run say Macon OK
 execute store success score #pousse test run fill 210 230 230 214 230 234 minecraft:wheat[age=1] replace minecraft:wheat[age=0]
 execute if score #pousse test matches 1 run say Fermier replante OK
 execute store result score #mur test run fill 210 230 230 214 230 234 minecraft:air replace minecraft:wheat[age=7]

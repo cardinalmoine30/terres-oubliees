@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "terresoubliees:block/poutre"
+    },
+    "axis=z": {
+      "model": "terresoubliees:block/poutre_horizontale",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "terresoubliees:block/poutre_horizontale",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

@@ -94,6 +94,23 @@ class Grille:
                 if nom in mousse:
                     self.b[p] = etat(mousse[nom], **props)
 
+    def retirer_flottants(self, sol=1):
+        """Retire les blocs qui ne tiennent plus à rien (non reliés au sol par d'autres blocs) : pas de morceaux de
+        toit suspendus dans le vide après une ruine."""
+        from collections import deque
+        pleins = {p for p, e in self.b.items() if e != self.VIDE}
+        vus = {p for p in pleins if p[1] <= sol}
+        file = deque(vus)
+        while file:
+            x, y, z = file.popleft()
+            for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
+                q = (x + d[0], y + d[1], z + d[2])
+                if q in pleins and q not in vus:
+                    vus.add(q)
+                    file.append(q)
+        for p in pleins - vus:
+            self.b[p] = self.VIDE
+
     def bornes(self):
         xs, ys, zs = zip(*self.b)
         return (min(xs), min(ys), min(zs)), (max(xs), max(ys), max(zs))
@@ -105,7 +122,11 @@ class Grille:
         ax, ay, az = ancre
         palette = []
         index = {}
-        ordre = sorted(self.b.items(), key=lambda kv: (kv[0][1], kv[1] != self.VIDE, fragile(kv[1]), kv[0][2], kv[0][0]))
+        def couche(kv):
+            (x, y, z), e = kv
+            # une lanterne suspendue attend le bloc qui la porte (couche du dessus)
+            return y + 1 if "lantern" in e and "hanging=true" in e else y
+        ordre = sorted(self.b.items(), key=lambda kv: (couche(kv), kv[1] != self.VIDE, fragile(kv[1]), kv[0][2], kv[0][0]))
         blocs = []
         for (x, y, z), e in ordre:
             if e not in index:

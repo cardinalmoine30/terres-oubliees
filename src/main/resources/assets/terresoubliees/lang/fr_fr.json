@@ -76,6 +76,7 @@
  "block.terresoubliees.mycelium_luminescent": "Mycélium luminescent",
  "block.terresoubliees.pierre_de_fondation": "Pierre de fondation",
  "block.terresoubliees.pierre_de_givre": "Pierre de givre",
+ "block.terresoubliees.poutre": "Poutre de chêne",
  "block.terresoubliees.roche_calcinee": "Roche calcinée",
  "block.terresoubliees.torchis": "Torchis",
  "competence.terresoubliees.artisanat": "Artisanat",
@@ -192,8 +193,8 @@
  "item.terresoubliees.pioche_acier": "Pioche en acier",
  "item.terresoubliees.pioche_bronze": "Pioche en bronze",
  "item.terresoubliees.plan.aide": "Clic droit sur le sol, là où sera la porte (la maison s'étend devant vous).",
- "item.terresoubliees.plan_chaumiere": "Plan : chaumière",
- "item.terresoubliees.plan_grenier": "Plan : grenier",
+ "item.terresoubliees.plan_chaumiere": "Plan : maison à colombages",
+ "item.terresoubliees.plan_grenier": "Plan : grange",
  "item.terresoubliees.plan_tour_de_guet": "Plan : tour de guet",
  "item.terresoubliees.plastron_acier": "Plastron en acier",
  "item.terresoubliees.plastron_adamantite": "Plastron d'adamantite",
@@ -268,7 +269,7 @@
  "niveau.terresoubliees.4": "Bourg fortifié",
  "niveau.terresoubliees.5": "Cité",
  "pack.terresoubliees.rustique": "Terres Oubliées — Rustique",
- "plan.terresoubliees.chaumiere": "Chaumière",
- "plan.terresoubliees.grenier": "Grenier",
+ "plan.terresoubliees.chaumiere": "Maison à colombages",
+ "plan.terresoubliees.grenier": "Grange",
  "plan.terresoubliees.tour_de_guet": "Tour de guet"
 }

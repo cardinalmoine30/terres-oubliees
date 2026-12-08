@@ -9,14 +9,14 @@ Mod Minecraft médiéval-fantastique : explorez une île immense, fondez un vill
 | Minecraft | Java Edition **26.3** |
 | Chargeur | **NeoForge** 26.3.0.115 |
 | Dépendance | GeckoLib (déjà incluse dans le .jar) |
-| Version | 0.2.0 — première version d'essai (style 32×32, villages qui se construisent, créatures, compétences) |
+| Version | 0.2.1 — version d'essai (nouveaux designs : créatures, maisons, ruines) |
 
 ![Carte d'Eldoria](docs/images/carte_eldoria.png)
 
 ## Jouer
 
 1. Installer Minecraft Java 26.3 avec NeoForge 26.3.
-2. Télécharger `terresoubliees-0.2.0.jar` dans la dernière release (onglet *Releases*).
+2. Télécharger `terresoubliees-0.2.1.jar` dans la dernière release (onglet *Releases*).
    La release **dev** contient toujours la toute dernière compilation.
 3. Le placer dans le dossier `mods` du jeu, puis créer un monde de type **« Eldoria (Terres Oubliées) »**.
 
@@ -30,9 +30,11 @@ Options → Packs de ressources.
 
 ## Aperçu
 
+![Village : maison à colombages, tour de guet, grange, créatures](docs/images/village.png)
+
 ![Style 32×32 : chaumière à pans de bois et ateliers](docs/images/campement.png)
 
-![Plans du village : chaumière, grenier, tour de guet](docs/images/plans.png)
+![Plans du village : maison à colombages, grange, tour de guet](docs/images/plans.png)
 
 ![Créatures : loup des neiges, sanglier, cerf](docs/images/creatures.png)
 

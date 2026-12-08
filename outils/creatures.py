@@ -1,11 +1,12 @@
-"""Créatures des Terres Oubliées : modèles GeckoLib (cubes), textures en pixel art et animations.
+"""Créatures des Terres Oubliées : modèles GeckoLib détaillés, textures peintes et animations.
 
-- Loup des neiges (Marches du Givre) : prédateur en meute, fourrure blanche, dos gris-bleu.
-- Sanglier (Hautes Terres, Sylve) : neutre, charge quand on l'attaque, défenses d'ivoire.
-- Cerf (Hautes Terres, Sylve) : craintif, ramure de bois clair.
+- Loup des neiges (Marches du Givre) : grand loup à collerette, mâchoire mobile, queue en panache.
+- Sanglier (Hautes Terres, Sylve) : garrot haut, crinière, groin et défenses recourbées.
+- Cerf (Hautes Terres, Sylve) : long cou, ramure à andouillers, miroir blanc, robe tachetée.
 
-Coordonnées Bedrock (1 unité = 1/16 de bloc), l'avant vers −z. La texture est peinte directement en pixel art,
-à 2 pixels par texel (même densité que les blocs 32×32)."""
+Format : géométrie Bedrock (celle de GeckoLib et de Blockbench), 1 unité = 1/16 de bloc, l'avant vers −z.
+Rotations des os en degrés (convention Blockbench : X positif = museau vers le bas, queue vers le haut).
+Texture peinte directement en pixel art, 2 pixels par texel (densité des blocs 32×32)."""
 import json
 import math
 
@@ -32,43 +33,50 @@ def rampe(h, n=6, ombre=0.55, lumiere=1.22, chaleur=0.05):
     return np.array(out)
 
 
+# ============================================================================================ modèle
+
 class Cube:
-    def __init__(self, os_, origine, taille, matiere, **deco):
+    def __init__(self, os_, origine, taille, peau, gonfle=0.0, rot=None, pivot=None):
         self.os = os_
         self.o = [float(v) for v in origine]
         self.t = [int(v) for v in taille]
-        self.m = matiere
-        self.deco = deco
+        self.peau = peau
+        self.gonfle = gonfle
+        self.rot = rot
+        self.pivot = pivot
         self.uv = None
 
     def faces(self):
         w, h, d = self.t
         u, v = self.uv
-        return {"dessus": (u + d, v, w, d), "dessous": (u + d + w, v, w, d), "cote_e": (u, v + d, d, h),
-                "avant": (u + d, v + d, w, h), "cote_o": (u + d + w, v + d, d, h), "arriere": (u + 2 * d + w, v + d, w, h)}
+        return {"dessus": (u + d, v, w, d), "dessous": (u + d + w, v, w, d), "est": (u, v + d, d, h),
+                "avant": (u + d, v + d, w, h), "ouest": (u + d + w, v + d, d, h), "arriere": (u + 2 * d + w, v + d, w, h)}
 
 
 class Modele:
-    def __init__(self, ident, tex=(64, 64)):
+    def __init__(self, ident, tex=(128, 128)):
         self.ident = ident
         self.os = {}
         self.C = []
         self.tex = tex
 
-    def os_(self, nom, pivot, parent=None):
-        self.os[nom] = {"name": nom, "pivot": list(pivot), "cubes": []}
+    def os_(self, nom, pivot, parent=None, rot=None):
+        b = {"name": nom, "pivot": [round(v, 3) for v in pivot], "cubes": []}
         if parent:
-            self.os[nom]["parent"] = parent
+            b["parent"] = parent
+        if rot:
+            b["rotation"] = list(rot)
+        self.os[nom] = b
 
-    def cube(self, os_, o, t, m, **deco):
-        c = Cube(os_, o, t, m, **deco)
+    def cube(self, os_, o, t, peau, **k):
+        c = Cube(os_, o, t, peau, **k)
         self.C.append(c)
         return c
 
     def placer_uv(self):
         W, H = self.tex
         x = y = rang = 0
-        for c in sorted(self.C, key=lambda c: -(c.t[1] + c.t[2]) * 100 - (2 * c.t[0] + 2 * c.t[2])):
+        for c in sorted(self.C, key=lambda c: (-(c.t[1] + c.t[2]), -(2 * c.t[0] + 2 * c.t[2]))):
             w, h, d = c.t
             L, Ht = 2 * (w + d), d + h
             if x + L > W:
@@ -80,264 +88,528 @@ class Modele:
             rang = max(rang, Ht)
 
     def geo(self):
+        for b in self.os.values():
+            b["cubes"] = []
         for c in self.C:
             cube = {"origin": [round(v, 3) for v in c.o], "size": c.t, "uv": list(c.uv)}
+            if c.gonfle:
+                cube["inflate"] = c.gonfle
+            if c.rot:
+                cube["rotation"] = list(c.rot)
+                cube["pivot"] = [round(v, 3) for v in c.pivot]
             self.os[c.os]["cubes"].append(cube)
         W, H = self.tex
         return {"format_version": "1.12.0", "minecraft:geometry": [{
             "description": {"identifier": f"geometry.terresoubliees.{self.ident}", "texture_width": W,
-                            "texture_height": H, "visible_bounds_width": 3, "visible_bounds_height": 3,
-                            "visible_bounds_offset": [0, 1, 0]},
+                            "texture_height": H, "visible_bounds_width": 4, "visible_bounds_height": 3.5,
+                            "visible_bounds_offset": [0, 1.25, 0]},
             "bones": list(self.os.values())}]}
 
 
 # ============================================================================================ peinture
 
-class Peintre:
-    def __init__(self, modele, couleurs, graine):
-        self.M = modele
-        self.k = couleurs
-        W, H = modele.tex
-        self.rgb = np.zeros((H * PX, W * PX, 3))
-        self.a = np.zeros((H * PX, W * PX))
-        self.rng = np.random.default_rng(graine)
+class Fourrure:
+    """Matière : dégradé (dessus clair, dessous sombre) et mèches (traits courts plus clairs ou plus sombres),
+    sur une rampe de 6 teintes (pixels nets, pas de dégradé lisse)."""
 
-    def peindre(self):
-        for c in self.M.C:
-            for face, (u, v, w, h) in c.faces().items():
-                if w <= 0 or h <= 0:
-                    continue
-                rgb = self.face(c, face, w * PX, h * PX)
-                self.rgb[v * PX:(v + h) * PX, u * PX:(u + w) * PX] = rgb
-                self.a[v * PX:(v + h) * PX, u * PX:(u + w) * PX] = 1
-        return Image.fromarray((np.dstack([np.clip(self.rgb, 0, 1), self.a]) * 255).astype(np.uint8), "RGBA")
+    def __init__(self, couleur, meches=0.22, sens="v", contraste=1.0):
+        self.r = rampe(couleur)
+        self.meches = meches
+        self.sens = sens
+        self.contraste = contraste
 
-    def poil(self, W, H, verticaux=True):
-        """Mèches de fourrure : bruit allongé, quantifié sur la rampe (pas de dégradé lisse)."""
-        r = self.rng
-        n = r.normal(0, 1, (H, W))
-        if verticaux:
-            n = (n + np.roll(n, 1, 0) + np.roll(n, 2, 0)) / 1.7
-        else:
-            n = (n + np.roll(n, 1, 1) + np.roll(n, 2, 1)) / 1.7
-        return n
-
-    def ton(self, m, valeur):
-        ramp = rampe(self.k[m])
-        i = np.clip(np.round(valeur), 0, len(ramp) - 1).astype(int)
-        return ramp[i]
-
-    def face(self, c, face, W, H):
-        m = c.m
-        yy, xx = np.mgrid[0:H, 0:W].astype(float)
-        cote = face in ("avant", "arriere", "cote_e", "cote_o")
-        base = 3.0
+    def __call__(self, face, W, H, rng):
+        yy = np.mgrid[0:H, 0:W][0].astype(float)
         if face == "dessus":
-            base = 3.8
+            val = np.full((H, W), 3.8)
         elif face == "dessous":
-            base = 1.6
-        elif cote:
-            base = 3.6 - 1.6 * (yy / max(H - 1, 1))
-        val = base + 0.75 * self.poil(W, H, verticaux=cote)
-        rgb = self.ton(m, val)
-        d = c.deco
-        # Dos d'une autre couleur (selle du loup, dos du cerf)
-        if "dos" in d and (face == "dessus" or (cote and face in ("cote_e", "cote_o"))):
-            limite = H * d.get("dos_part", 0.45) if cote else H + 1
-            sel = (yy < limite + self.rng.integers(-1, 2, (H, W))) if cote else np.ones((H, W), bool)
-            rgb2 = self.ton(d["dos"], val + 0.3)
-            rgb[sel] = rgb2[sel]
-        if "ventre" in d and (face == "dessous" or (cote and face in ("cote_e", "cote_o"))):
-            sel = np.ones((H, W), bool) if face == "dessous" else (yy > H * 0.72 + self.rng.integers(-1, 2, (H, W)))
-            rgb[sel] = self.ton(d["ventre"], val + 0.6)[sel]
-        if d.get("taches") and face in ("dessus", "cote_e", "cote_o"):
-            for _ in range(max(1, W * H // 90)):
-                x, y = self.rng.integers(0, W), self.rng.integers(0, max(1, int(H * 0.6)))
-                rgb[y:y + PX, x:x + PX] = self.ton(d["taches"], 4.6)
-        # Pieds : sabots ou pattes sombres
-        if "pied" in d and cote:
-            hp = d.get("pied_h", 2) * PX
-            rgb[H - hp:] = self.ton(d["pied"], 2.0 + 0.5 * self.poil(W, hp)[:hp])
-        if "pied" in d and face == "dessous":
-            rgb[:] = self.ton(d["pied"], 1.5)
-        # Visage
-        if face == "avant" and "yeux" in d:
-            self.visage(rgb, W, H, d)
-        if face == "avant" and "nez" in d:
-            couleur, forme = d["nez"]
-            cx = W // 2
-            if forme == "truffe":
-                rgb[0:PX, cx - PX:cx + PX] = hexa(couleur)
-                rgb[0:1, cx - PX:cx - PX + 1] = hexa(couleur) * 0.6 + 0.4
-                rgb[H - PX:H, PX:W - PX] = self.ton("dos", 1.2)  # babines sombres
-            elif forme == "groin":
-                rgb[:, :] = self.ton("groin", 3.2 + 0.4 * self.poil(W, H))
-                rgb[H // 2 - PX // 2:H // 2 + PX // 2 + 1, PX:PX * 2] = hexa(couleur)
-                rgb[H // 2 - PX // 2:H // 2 + PX // 2 + 1, W - PX * 2:W - PX] = hexa(couleur)
-            elif forme == "museau":
-                rgb[0:PX, cx - PX:cx + PX] = hexa(couleur)
-        if face == "avant" and d.get("crocs"):
-            rgb[H - PX:H, PX:PX * 2] = hexa("#f0ece0")
-            rgb[H - PX:H, W - PX * 2:W - PX] = hexa("#f0ece0")
-        if d.get("oreille_int") and face == "avant":
-            rgb[PX:H, PX // 2:W - PX // 2] = self.ton(d["oreille_int"], 2.5)
-        if m in ("ivoire", "bois_cerf"):
-            rgb[:] = self.ton(m, 3.2 + 0.9 * (1 - yy / max(H - 1, 1)) + 0.3 * self.poil(W, H))
-        return rgb
+            val = np.full((H, W), 1.5)
+        else:
+            val = 3.9 - 2.2 * self.contraste * (yy / max(H - 1, 1)) ** 1.3
+        val = val + rng.normal(0, 0.18, (H, W))
+        for _ in range(int(W * H * self.meches / 6)):
+            x, y = rng.integers(0, W), rng.integers(0, H)
+            long = rng.integers(2, 5)
+            d = rng.choice([-1.1, 0.9])
+            if self.sens == "v" or face in ("dessus", "dessous"):
+                val[y:y + long, x] += d
+            else:
+                val[y, x:x + long] += d
+        return self.r[np.clip(np.round(val), 0, 5).astype(int)]
 
-    def visage(self, rgb, W, H, d):
-        couleur, hauteur = d["yeux"]
+
+class Uni(Fourrure):
+    """Matière lisse (corne, ivoire, sabot) : dégradé doux de haut en bas, presque sans mèches."""
+
+    def __init__(self, couleur):
+        super().__init__(couleur, meches=0.02, contraste=0.7)
+
+
+def peindre(modele, graine):
+    W, H = modele.tex
+    rgb = np.zeros((H * PX, W * PX, 3))
+    a = np.zeros((H * PX, W * PX))
+    rng = np.random.default_rng(graine)
+    for c in modele.C:
+        for face, (u, v, w, h) in c.faces().items():
+            if w <= 0 or h <= 0:
+                continue
+            rgb[v * PX:(v + h) * PX, u * PX:(u + w) * PX] = c.peau(face, w * PX, h * PX, rng)
+            a[v * PX:(v + h) * PX, u * PX:(u + w) * PX] = 1
+    return Image.fromarray((np.dstack([np.clip(rgb, 0, 1), a]) * 255).astype(np.uint8), "RGBA")
+
+
+def avec(base, **decor):
+    """Matière de base + décorations par face (« cotes » = les quatre côtés, « toutes » = toutes les faces)."""
+    def peau(face, W, H, rng):
+        img = base(face, W, H, rng)
+        liste = list(decor.get(face, [])) + list(decor.get("toutes", []))
+        if face in ("est", "ouest", "avant", "arriere"):
+            liste += list(decor.get("cotes", []))
+        for f in liste:
+            img = f(img, face, W, H, rng)
+        return img
+    return peau
+
+
+# ---- décorations
+
+def bande_dessus(couleur, part=0.4, irregulier=1):
+    """Dos d'une autre couleur : la face du dessus et le haut des côtés, bord déchiqueté."""
+    r = rampe(couleur)
+
+    def f(img, face, W, H, rng):
+        img = img.copy()
+        if face == "dessus":
+            return r[np.clip(np.round(3.4 + rng.normal(0, 0.35, (H, W))), 0, 5).astype(int)]
+        if face in ("est", "ouest", "avant", "arriere"):
+            for x in range(W):
+                lim = max(0, int(H * part) + int(rng.integers(-irregulier, irregulier + 1)) * PX // 2)
+                col = 3.2 - 1.2 * np.arange(lim) / max(H, 1) + rng.normal(0, 0.3, lim)
+                img[:lim, x] = r[np.clip(np.round(col), 0, 5).astype(int)]
+        return img
+    return f
+
+
+def bas_clair(couleur, part=0.3):
+    """Ventre, gorge, bas des flancs plus clairs."""
+    r = rampe(couleur)
+
+    def f(img, face, W, H, rng):
+        img = img.copy()
+        if face == "dessous":
+            return r[np.clip(np.round(3.2 + rng.normal(0, 0.3, (H, W))), 0, 5).astype(int)]
+        if face in ("est", "ouest", "avant", "arriere"):
+            for x in range(W):
+                lim = int(H * (1 - part)) + int(rng.integers(-1, 2)) * PX // 2
+                n = H - lim
+                if n > 0:
+                    img[lim:, x] = r[np.clip(np.round(3.4 + rng.normal(0, 0.3, n)), 0, 5).astype(int)]
+        return img
+    return f
+
+
+def bout_sombre(couleur, part=0.25, cote="bas"):
+    """Pattes ou oreilles à bout sombre (sabots, chaussettes, pointes)."""
+    r = rampe(couleur)
+
+    def f(img, face, W, H, rng):
+        img = img.copy()
+        if face in ("est", "ouest", "avant", "arriere"):
+            n = max(1, int(round(H * part)))
+            zone = slice(H - n, H) if cote == "bas" else slice(0, n)
+            img[zone] = r[np.clip(np.round(2.2 + rng.normal(0, 0.3, (n, W))), 0, 5).astype(int)]
+        elif (face == "dessous" and cote == "bas") or (face == "dessus" and cote == "haut"):
+            img[:] = r[2]
+        return img
+    return f
+
+
+def yeux(iris, hauteur=0.35, ecart=1.0, sourcil=None, cerne=None):
+    """Deux yeux sur la face avant : contour sombre, iris, reflet blanc, sourcil ou cerne éventuels."""
+    def f(img, face, W, H, rng):
+        img = img.copy()
         y = int(H * hauteur)
-        ecart = d.get("ecart", 1)
-        for x in (ecart * PX, W - (ecart + 1) * PX):
-            rgb[y:y + PX, x:x + PX] = hexa(couleur)
-            rgb[y:y + 1, x:x + 1] = np.array([1.0, 1.0, 0.95])
-            if d.get("sourcils"):
-                rgb[max(y - 1, 0):y, max(x - 1, 0):x + PX + 1] = self.ton(d["sourcils"], 1.0)
+        for x in (int(ecart * PX), W - int(ecart * PX) - 2 * PX):
+            if cerne is not None:
+                img[max(y - 1, 0):y + PX + 1, max(x - 1, 0):x + 2 * PX + 1] = hexa(cerne)
+            img[y:y + PX, x:x + 2 * PX] = hexa("#16121a")
+            img[y:y + PX, x + (PX if x < W / 2 else 0):x + (2 * PX if x < W / 2 else PX)] = hexa(iris)
+            img[y:y + 1, x + (PX if x < W / 2 else 0):x + (PX if x < W / 2 else 0) + 1] = np.array([1.0, 1.0, 0.96])
+            if sourcil is not None:
+                img[max(y - 1, 0):y, x:x + 2 * PX] = hexa(sourcil)
+        return img
+    return f
+
+
+def truffe(couleur, hauteur=0.0, largeur=0.5, epaisseur=1):
+    def f(img, face, W, H, rng):
+        img = img.copy()
+        l = max(PX, int(W * largeur) // PX * PX)
+        x0 = (W - l) // 2
+        y0 = int(H * hauteur)
+        e = epaisseur * PX
+        img[y0:y0 + e, x0:x0 + l] = hexa(couleur)
+        img[y0:y0 + 1, x0 + 1:x0 + l - 1] = hexa(couleur) * 0.5 + 0.35
+        if l >= 2 * PX:
+            img[y0 + e - 1:y0 + e, x0:x0 + 1] = hexa(couleur) * 0.4
+            img[y0 + e - 1:y0 + e, x0 + l - 1:x0 + l] = hexa(couleur) * 0.4
+        return img
+    return f
+
+
+def narines(couleur):
+    def f(img, face, W, H, rng):
+        img = img.copy()
+        for x in (PX, W - 2 * PX):
+            img[H // 2 - PX // 2:H // 2 + PX // 2, x:x + PX] = hexa(couleur)
+        return img
+    return f
+
+
+def bouche(couleur="#2a1e1e", dents=None):
+    def f(img, face, W, H, rng):
+        img = img.copy()
+        img[0:1, :] = hexa(couleur)
+        if dents:
+            for x in (PX // 2, W - PX // 2 - 1):
+                img[0:PX, x:x + 1] = hexa(dents)
+        return img
+    return f
+
+
+def taches(couleur, densite=0.02, zone=(0.0, 0.55)):
+    def f(img, face, W, H, rng):
+        img = img.copy()
+        if face == "dessous":
+            return img
+        for _ in range(max(1, int(W * H * densite / (PX * PX)))):
+            x = int(rng.integers(0, max(1, W - PX)))
+            y = int(rng.integers(int(H * zone[0]), max(int(H * zone[0]) + 1, int(H * zone[1]))))
+            img[y:y + PX, x:x + PX] = hexa(couleur)
+        return img
+    return f
+
+
+def miroir(couleur):
+    """Arrière-train blanc (miroir du cerf), bordé de sombre."""
+    def f(img, face, W, H, rng):
+        img = img.copy()
+        if face == "arriere":
+            r = rampe(couleur)
+            img[:, :] = r[np.clip(np.round(3.6 + rng.normal(0, 0.3, (H, W))), 0, 5).astype(int)]
+            img[:, :PX // 2] = r[1] * 0.4
+            img[:, W - PX // 2:] = r[1] * 0.4
+        return img
+    return f
+
+
+def interieur_oreille(couleur):
+    def f(img, face, W, H, rng):
+        img = img.copy()
+        if face == "avant" and W > PX and H > PX:
+            img[PX // 2:H - PX // 2, PX // 2:W - PX // 2] = hexa(couleur)
+        return img
+    return f
+
+
+def griffes(couleur="#d8d2c4"):
+    def f(img, face, W, H, rng):
+        img = img.copy()
+        if face == "avant":
+            for x in range(1, W, max(2, W // 3)):
+                img[H - 2:H, x:x + 1] = hexa(couleur)
+        return img
+    return f
 
 
 # ============================================================================================ créatures
 
-def _pattes(M, positions, taille, mat, **deco):
-    for nom, (x, y, z) in positions.items():
-        M.os_(nom, (x, y, z), "root")
-        w, h, d = taille
-        M.cube(nom, (x - w / 2, y - h, z - d / 2), taille, mat, **deco)
+def _patte(M, nom, pivot, cubes, rot=None):
+    M.os_(nom, pivot, "corps_racine", rot)
+    for o, t, peau in cubes:
+        M.cube(nom, o, t, peau)
 
 
 def loup_des_neiges():
-    M = Modele("loup_des_neiges", (64, 64))
-    M.os_("root", (0, 0, 0))
-    M.os_("body", (0, 11, 0), "root")
-    M.cube("body", (-4, 8, -6), (8, 7, 14), "fourrure", dos="dos", dos_part=0.4, ventre="ventre")
-    M.cube("body", (-5, 7, -10), (10, 10, 6), "fourrure", dos="dos", dos_part=0.3)
-    M.os_("head", (0, 14, -10), "body")
-    M.cube("head", (-3.5, 11, -16), (7, 7, 6), "fourrure", yeux=("#2a3c58", 0.38), sourcils="dos", dos="dos",
-           dos_part=0.25)
-    M.cube("head", (-2, 11, -20), (4, 4, 4), "fourrure", nez=("#1c1a1e", "truffe"), crocs=True)
-    M.cube("head", (-3.5, 18, -13), (2, 3, 2), "dos", oreille_int="ventre")
-    M.cube("head", (1.5, 18, -13), (2, 3, 2), "dos", oreille_int="ventre")
-    M.cube("head", (-4.5, 10.5, -12), (9, 4, 2), "fourrure")
-    M.os_("tail", (0, 14, 8), "body")
-    M.cube("tail", (-1.5, 11, 8), (3, 3, 4), "fourrure", dos="dos")
-    M.cube("tail", (-1.5, 8, 11), (3, 4, 3), "fourrure", dos="dos")
-    _pattes(M, {"leg_front_left": (-2.5, 9, -6), "leg_front_right": (2.5, 9, -6), "leg_back_left": (-2.5, 9, 5.5),
-                "leg_back_right": (2.5, 9, 5.5)}, (3, 9, 3), "fourrure", pied="dos", pied_h=1)
-    return M, {"fourrure": "#e6ecef", "dos": "#8a98a8", "ventre": "#f6f6f2", "groin": "#000000"}
+    M = Modele("loup_des_neiges", (128, 128))
+    blanc, dos, ombre = "#e9eef2", "#8696ab", "#5d6a7c"
+    corps = avec(Fourrure(blanc, meches=0.25), cotes=[bande_dessus(dos, 0.42), bas_clair("#f7f8f6", 0.25)],
+                 dessus=[bande_dessus(dos)])
+    collerette = avec(Fourrure(blanc, meches=0.35), cotes=[bande_dessus(dos, 0.25)], dessus=[bande_dessus(dos)])
+    tete = avec(Fourrure(blanc, meches=0.15), dessus=[bande_dessus(dos)], cotes=[bande_dessus(dos, 0.3)],
+                avant=[yeux("#86d0ff", 0.42, ecart=1.0, sourcil="#4d5868")])
+    museau = avec(Fourrure("#f2f4f2", meches=0.08), avant=[truffe("#1a1a20", 0.0, 0.6)], dessus=[bande_dessus("#9aa8b8")])
+    machoire = avec(Fourrure("#f4f4f0", meches=0.05), avant=[bouche("#3a2a2e", "#f4efe2")])
+    oreille = avec(Fourrure(dos, meches=0.1), avant=[interieur_oreille("#c9b4b4")], cotes=[bout_sombre(ombre, 0.3, "haut")])
+    patte = avec(Fourrure(blanc, meches=0.18), cotes=[bout_sombre("#cfd6dc", 0.2)], avant=[griffes()])
+    queue = avec(Fourrure(blanc, meches=0.3), cotes=[bande_dessus(dos, 0.55)], dessus=[bande_dessus(dos)])
+    M.os_("corps_racine", (0, 0, 0))
+    M.os_("body", (0, 13, 0), "corps_racine")
+    M.cube("body", (-5, 9, -9), (10, 10, 9), corps)
+    M.cube("body", (-4, 9.5, -1), (8, 8, 10), corps)
+    M.cube("body", (-6, 10.5, -11), (12, 10, 5), collerette)
+    M.cube("body", (-2, 18.5, -7), (4, 2, 8), collerette)
+    M.os_("head", (0, 16, -10), "body", (6, 0, 0))
+    M.cube("head", (-4, 13, -17), (8, 7, 7), tete)
+    M.cube("head", (-5, 12, -14), (10, 5, 3), collerette)
+    M.cube("head", (-2, 14, -22), (4, 3, 5), museau)
+    M.os_("jaw", (0, 14, -16), "head")
+    M.cube("jaw", (-2, 12, -21), (4, 2, 5), machoire)
+    for s, nom in ((-1, "ear_left"), (1, "ear_right")):
+        M.os_(nom, (s * 2.5, 20, -14), "head", (0, 0, s * 12))
+        M.cube(nom, (s * 2.5 - 1.5, 20, -15), (3, 4, 2), oreille)
+        M.cube(nom, (s * 2.5 - 1, 24, -14.5), (2, 2, 1), oreille)
+    for s, nom in ((-1, "leg_front_left"), (1, "leg_front_right")):
+        x = s * 2.75
+        _patte(M, nom, (x, 11, -5), [((x - 2, 5, -7), (4, 7, 4), patte), ((x - 1.5, 1, -6.5), (3, 5, 3), patte),
+                                     ((x - 2, 0, -7.5), (4, 2, 4), patte)])
+    for s, nom in ((-1, "leg_back_left"), (1, "leg_back_right")):
+        x = s * 2.5
+        _patte(M, nom, (x, 12, 6), [((x - 2.5, 6, 3), (5, 7, 6), corps), ((x - 1.5, 1, 6), (3, 6, 3), patte),
+                                    ((x - 2, 0, 5), (4, 2, 4), patte)])
+    M.os_("tail", (0, 16, 9), "body", (-35, 0, 0))
+    M.cube("tail", (-2, 14, 9), (4, 4, 6), queue)
+    M.os_("tail_tip", (0, 16, 15), "tail", (-15, 0, 0))
+    M.cube("tail_tip", (-1.5, 14.5, 15), (3, 3, 5), avec(Fourrure("#f4f6f8", meches=0.2), dessus=[bande_dessus(ombre)]))
+    return M, 501
 
 
 def sanglier():
-    M = Modele("sanglier", (64, 64))
-    M.os_("root", (0, 0, 0))
-    M.os_("body", (0, 10, 0), "root")
-    M.cube("body", (-5, 6, -7), (10, 9, 15), "soies", ventre="ventre", taches="soies_claires")
-    M.cube("body", (-1.5, 15, -7), (3, 2, 11), "crete")
-    M.os_("head", (0, 12, -7), "body")
-    M.cube("head", (-4, 6, -14), (8, 8, 7), "soies", yeux=("#1a1210", 0.32), sourcils="crete", ecart=1)
-    M.cube("head", (-2.5, 6, -17), (5, 4, 3), "soies", nez=("#3a1e1e", "groin"))
-    M.cube("head", (-3.5, 9, -17), (1, 3, 1), "ivoire")
-    M.cube("head", (2.5, 9, -17), (1, 3, 1), "ivoire")
-    M.cube("head", (-4.5, 13, -10), (2, 3, 1), "crete")
-    M.cube("head", (2.5, 13, -10), (2, 3, 1), "crete")
-    M.os_("tail", (0, 13, 8), "body")
-    M.cube("tail", (-0.5, 9, 8), (1, 4, 1), "crete")
-    _pattes(M, {"leg_front_left": (-3, 6, -4.5), "leg_front_right": (3, 6, -4.5), "leg_back_left": (-3, 6, 5),
-                "leg_back_right": (3, 6, 5)}, (3, 6, 3), "soies", pied="sabot", pied_h=1)
-    return M, {"soies": "#5a4030", "soies_claires": "#7a5a40", "crete": "#2c221c", "ventre": "#6e5644",
-               "groin": "#b58a80", "ivoire": "#ece2c8", "sabot": "#2a2420"}
+    M = Modele("sanglier", (128, 128))
+    poil, sombre, gris, groin = "#4d3d31", "#261e18", "#7a6656", "#b88d84"
+    corps = avec(Fourrure(poil, meches=0.4, contraste=1.1), cotes=[taches(gris, 0.03, (0.0, 0.6))],
+                 dessus=[bande_dessus(sombre)])
+    tete = avec(Fourrure(poil, meches=0.3), avant=[yeux("#3a2410", 0.25, ecart=1.0, sourcil=sombre)],
+                dessus=[bande_dessus(sombre)])
+    museau = avec(Fourrure(gris, meches=0.15), dessus=[bande_dessus(poil)])
+    disque = avec(Uni(groin), avant=[narines("#3a2226")])
+    ivoire = avec(Uni("#efe6cf"), cotes=[bout_sombre("#a89a7c", 0.3, "bas")])
+    crete = Fourrure(sombre, meches=0.5)
+    patte = avec(Fourrure(poil, meches=0.25), cotes=[bout_sombre("#1c1714", 0.3)])
+    oreille = avec(Fourrure(poil, meches=0.2), avant=[interieur_oreille("#7a5048")])
+    M.os_("corps_racine", (0, 0, 0))
+    M.os_("body", (0, 10, 0), "corps_racine")
+    M.cube("body", (-5, 5, -8), (10, 11, 9), corps)
+    M.cube("body", (-4.5, 5, 0), (9, 9, 9), corps)
+    M.cube("body", (-1.5, 15, -8), (3, 3, 9), crete)
+    M.cube("body", (-1, 13, 1), (2, 2, 6), crete)
+    M.os_("head", (0, 11, -8), "body", (16, 0, 0))
+    M.cube("head", (-4, 5, -15), (8, 8, 7), tete)
+    M.cube("head", (-4.5, 4, -12), (9, 2, 4), crete)
+    M.cube("head", (-2.5, 5, -20), (5, 5, 5), museau)
+    M.cube("head", (-3, 5.5, -21), (6, 4, 1), disque)
+    for s in (-1, 1):
+        x = s * 3.5
+        M.cube("head", (x - 0.5, 6, -19.5), (1, 5, 1), ivoire)
+        M.cube("head", (x - 0.5 + s * 0.5, 10, -18.5), (1, 2, 1), ivoire)
+    for s, nom in ((-1, "ear_left"), (1, "ear_right")):
+        M.os_(nom, (s * 3.5, 13, -11), "head", (-10, 0, s * 25))
+        M.cube(nom, (s * 3.5 - 1, 13, -11.5), (2, 3, 1), oreille)
+    for s, nom in ((-1, "leg_front_left"), (1, "leg_front_right")):
+        x = s * 3
+        _patte(M, nom, (x, 6, -4), [((x - 1.5, 0, -5.5), (3, 6, 3), patte)])
+    for s, nom in ((-1, "leg_back_left"), (1, "leg_back_right")):
+        x = s * 2.75
+        _patte(M, nom, (x, 7, 5.5), [((x - 2, 3, 3.5), (4, 5, 5), corps), ((x - 1.5, 0, 5), (3, 4, 3), patte)])
+    M.os_("tail", (0, 13, 9), "body", (25, 0, 0))
+    M.cube("tail", (-0.5, 8, 9), (1, 5, 1), crete)
+    M.cube("tail", (-1, 6, 9), (2, 2, 1), crete)
+    return M, 502
 
 
 def cerf():
-    M = Modele("cerf", (64, 64))
-    M.os_("root", (0, 0, 0))
-    M.os_("body", (0, 14, 0), "root")
-    M.cube("body", (-3.5, 12, -7), (7, 7, 14), "pelage", ventre="gorge", taches="gorge")
-    M.cube("body", (-1, 16, 7), (2, 3, 1), "gorge")
-    M.os_("head", (0, 18, -6), "body")
-    M.cube("head", (-2, 16, -9), (4, 9, 4), "pelage", ventre="gorge")
-    M.cube("head", (-2.5, 23, -14), (5, 5, 6), "pelage", yeux=("#16100c", 0.3), ecart=0)
-    M.cube("head", (-1.5, 23, -17), (3, 3, 3), "pelage", nez=("#1a1412", "museau"))
-    M.cube("head", (-5, 26, -11), (3, 1, 1), "pelage", oreille_int="gorge")
-    M.cube("head", (2, 26, -11), (3, 1, 1), "pelage", oreille_int="gorge")
-    for s in (-1, 1):
-        x = -2 if s < 0 else 1
-        M.cube("head", (x, 28, -11), (1, 4, 1), "bois_cerf")
-        M.cube("head", (x - 2 if s < 0 else x, 31, -11), (3, 1, 1), "bois_cerf")
-        M.cube("head", (x - 3 if s < 0 else x + 3, 31, -11), (1, 4, 1), "bois_cerf")
-        M.cube("head", (x - 1 if s < 0 else x + 1, 33, -12), (1, 3, 1), "bois_cerf")
-        M.cube("head", (x, 31, -13), (1, 1, 2), "bois_cerf")
-    _pattes(M, {"leg_front_left": (-2, 12, -5), "leg_front_right": (2, 12, -5), "leg_back_left": (-2, 12, 5),
-                "leg_back_right": (2, 12, 5)}, (2, 12, 2), "pelage", pied="sabot", pied_h=1)
-    return M, {"pelage": "#9a6a40", "gorge": "#ecdcc0", "bois_cerf": "#d8c8a4", "sabot": "#2a2420",
-               "groin": "#000000"}
+    M = Modele("cerf", (128, 128))
+    robe, sombre, blanc, bois = "#9c6a42", "#5b3c26", "#f1e8d8", "#dacca8"
+    corps = avec(Fourrure(robe, meches=0.18), cotes=[taches(blanc, 0.012, (0.1, 0.45)), bas_clair(blanc, 0.22)],
+                 dessus=[bande_dessus(sombre)], arriere=[miroir(blanc)])
+    cou = avec(Fourrure(robe, meches=0.15), avant=[bas_clair(blanc, 0.9)], cotes=[bande_dessus(sombre, 0.15)])
+    tete = avec(Fourrure(robe, meches=0.1), avant=[yeux("#24180f", 0.3, ecart=0.5, cerne="#efe6d6")],
+                dessus=[bande_dessus(sombre)])
+    museau = avec(Fourrure("#8c5e3a", meches=0.08), avant=[truffe("#16100c", 0.0, 0.7)])
+    oreille = avec(Fourrure(robe, meches=0.08), avant=[interieur_oreille("#e6d2bc")])
+    ramure = avec(Uni(bois), cotes=[bout_sombre("#8a7a5a", 0.25, "bas")])
+    patte = avec(Fourrure(robe, meches=0.12), cotes=[bout_sombre("#1c1612", 0.18)])
+    cuisse = avec(Fourrure(robe, meches=0.15), dessus=[bande_dessus(sombre)], arriere=[miroir(blanc)])
+    M.os_("corps_racine", (0, 0, 0))
+    M.os_("body", (0, 15, 0), "corps_racine")
+    M.cube("body", (-4, 13, -8), (8, 8, 16), corps)
+    M.cube("body", (-3.5, 12.5, -9), (7, 8, 3), corps)
+    M.os_("tail", (0, 20, 8), "body", (-20, 0, 0))
+    M.cube("tail", (-1, 17, 8), (2, 3, 1), avec(Fourrure(robe), arriere=[miroir(blanc)]))
+    M.os_("neck", (0, 18, -7), "body", (28, 0, 0))
+    M.cube("neck", (-2, 16, -10), (4, 10, 4), cou)
+    M.os_("head", (0, 26, -9), "neck", (-28, 0, 0))
+    M.cube("head", (-2.5, 25, -14), (5, 5, 6), tete)
+    M.cube("head", (-1.5, 25, -18), (3, 3, 4), museau)
+    for s, nom in ((-1, "ear_left"), (1, "ear_right")):
+        M.os_(nom, (s * 2.5, 29, -11), "head", (0, 0, -s * 30))
+        M.cube(nom, (s * 2.5 + (0 if s > 0 else -3), 28.5, -11.5), (3, 2, 1), oreille)
+    for s, nom in ((-1, "antler_left"), (1, "antler_right")):
+        M.os_(nom, (s * 1.5, 30, -11), "head", (-12, 0, s * 22))
+        x = s * 1.5 - 0.5
+        M.cube(nom, (x, 30, -11.5), (1, 6, 1), ramure)
+        M.cube(nom, (x, 32, -13.5), (1, 1, 2), ramure)
+        M.cube(nom, (x, 36, -11.5), (1, 4, 1), ramure)
+        M.cube(nom, (x + s * 1, 35, -11.5), (1, 1, 1), ramure)
+        M.cube(nom, (x + s * 2, 35, -11.5), (1, 3, 1), ramure)
+        M.cube(nom, (x, 38, -13.5), (1, 1, 2), ramure)
+        M.cube(nom, (x, 40, -11.5), (1, 2, 1), ramure)
+    for s, nom in ((-1, "leg_front_left"), (1, "leg_front_right")):
+        x = s * 2.2
+        _patte(M, nom, (x, 13, -6), [((x - 1.5, 7, -7.5), (3, 6, 3), cuisse), ((x - 1, 0, -7), (2, 8, 2), patte)])
+    for s, nom in ((-1, "leg_back_left"), (1, "leg_back_right")):
+        x = s * 2.2
+        _patte(M, nom, (x, 15, 6), [((x - 2, 7, 3.5), (4, 8, 5), cuisse), ((x - 1, 0, 6), (2, 8, 2), patte)])
+    return M, 503
 
 
-CREATURES = {"loup_des_neiges": (loup_des_neiges, 501), "sanglier": (sanglier, 502), "cerf": (cerf, 503)}
+CREATURES = {"loup_des_neiges": loup_des_neiges, "sanglier": sanglier, "cerf": cerf}
 
 
 # ============================================================================================ animations
 
 def _cle(temps, valeurs):
-    return {f"{t:.2f}".rstrip("0").rstrip(".") if t else "0.0": list(v) for t, v in zip(temps, valeurs)}
+    return {(f"{t:.3f}".rstrip("0").rstrip(".") if t else "0.0"): [round(v, 2) for v in val] for t, val in zip(temps, valeurs)}
 
 
-def _balancement(ampl, duree, phase=0.0, axe=0, n=8):
+def _onde(ampl, duree, phase=0.0, axe=0, n=12):
     temps = [duree * i / n for i in range(n + 1)]
     vals = []
     for t in temps:
-        a = ampl * math.sin(2 * math.pi * (t / duree) + phase)
         v = [0.0, 0.0, 0.0]
-        v[axe] = round(a, 2)
+        v[axe] = ampl * math.sin(2 * math.pi * t / duree + phase)
         vals.append(v)
     return _cle(temps, vals)
 
 
 def animations(ident):
-    pattes = ["leg_front_left", "leg_front_right", "leg_back_left", "leg_back_right"]
-    phases = {"leg_front_left": 0.0, "leg_back_right": 0.0, "leg_front_right": math.pi, "leg_back_left": math.pi}
-    marche, course = {}, {}
-    for p in pattes:
-        marche[p] = {"rotation": _balancement(28, 1.0, phases[p])}
-        course[p] = {"rotation": _balancement(42, 0.5, phases[p])}
-    marche["head"] = {"rotation": _balancement(3, 0.5)}
-    course["head"] = {"rotation": _balancement(5, 0.25)}
-    course["body"] = {"rotation": _balancement(3, 0.5, 0.5)}
-    if ident != "cerf":
-        marche["tail"] = {"rotation": _balancement(12, 1.0, axe=1)}
-        course["tail"] = {"rotation": _balancement(20, 0.5, axe=1)}
-    repos = {"head": {"rotation": _balancement(4, 4.0, axe=1)}, "body": {"rotation": _balancement(1.2, 4.0)}}
-    if ident != "cerf":
-        repos["tail"] = {"rotation": _balancement(6, 2.0, axe=1)}
+    pattes = {"leg_front_left": 0.0, "leg_back_right": 0.0, "leg_front_right": math.pi, "leg_back_left": math.pi}
+    repos, marche, course = {}, {}, {}
+    if ident == "cerf":
+        repos["neck"] = {"rotation": _onde(2.5, 5.0)}
+        repos["tail"] = {"rotation": _onde(8, 1.5)}
+        marche["neck"] = {"rotation": _onde(4, 0.6)}
+    else:
+        repos["head"] = {"rotation": _onde(3, 4.0, 0, 1)}
+        repos["tail"] = {"rotation": _onde(6, 2.4, 0, 1)}
+        marche["head"] = {"rotation": _onde(3, 0.5)}
+        marche["tail"] = {"rotation": _onde(10, 1.0, 0, 1)}
+        course["tail"] = {"rotation": _onde(18, 0.5, 0, 1)}
+    repos["ear_left"] = {"rotation": _onde(6, 3.0, 0, 2)}
+    repos["ear_right"] = {"rotation": _onde(6, 3.0, 2.0, 2)}
+    repos["body"] = {"position": _onde(0.25, 4.0, 0, 1)}
+    duree = 1.2 if ident == "cerf" else 1.0
+    for p, ph in pattes.items():
+        marche[p] = {"rotation": _onde(26, duree, ph)}
+        course[p] = {"rotation": _onde(44, duree / 2, ph)}
+    marche["body"] = {"position": _onde(0.4, duree / 2, 0, 1)}
+    course["body"] = {"rotation": _onde(4, duree / 2, 0.6)}
     anims = {
-        "misc.idle": {"loop": True, "animation_length": 4.0, "bones": repos},
-        "move.walk": {"loop": True, "animation_length": 1.0, "bones": marche},
-        "move.run": {"loop": True, "animation_length": 0.5, "bones": course},
+        "misc.idle": {"loop": True, "animation_length": 5.0 if ident == "cerf" else 4.0, "bones": repos},
+        "move.walk": {"loop": True, "animation_length": duree, "bones": marche},
+        "move.run": {"loop": True, "animation_length": duree / 2, "bones": course},
     }
     if ident == "loup_des_neiges":
-        anims["attack.bite"] = {"loop": False, "animation_length": 0.4, "bones": {
-            "head": {"rotation": _cle([0, 0.1, 0.2, 0.4], [[0, 0, 0], [-25, 0, 0], [12, 0, 0], [0, 0, 0]]),
-                     "position": _cle([0, 0.1, 0.2, 0.4], [[0, 0, 0], [0, 0, -2], [0, -1, -3], [0, 0, 0]])}}}
+        anims["attack.bite"] = {"loop": False, "animation_length": 0.45, "bones": {
+            "head": {"rotation": _cle([0, 0.12, 0.25, 0.45], [[0, 0, 0], [-22, 0, 0], [14, 0, 0], [0, 0, 0]]),
+                     "position": _cle([0, 0.12, 0.25, 0.45], [[0, 0, 0], [0, 1, -1], [0, -1, -3], [0, 0, 0]])},
+            "jaw": {"rotation": _cle([0, 0.12, 0.22, 0.45], [[0, 0, 0], [32, 0, 0], [0, 0, 0], [0, 0, 0]])}}}
     if ident == "sanglier":
         anims["attack.strike"] = {"loop": False, "animation_length": 0.5, "bones": {
-            "head": {"rotation": _cle([0, 0.15, 0.3, 0.5], [[0, 0, 0], [22, 0, 0], [-30, 0, 0], [0, 0, 0]])}}}
+            "head": {"rotation": _cle([0, 0.15, 0.3, 0.5], [[0, 0, 0], [22, 0, 0], [-32, 0, 0], [0, 0, 0]])},
+            "body": {"position": _cle([0, 0.15, 0.3, 0.5], [[0, 0, 0], [0, 0, 1], [0, 0, -2], [0, 0, 0]])}}}
     if ident == "cerf":
-        anims["misc.graze"] = {"loop": False, "animation_length": 3.0, "bones": {
-            "head": {"rotation": _cle([0, 0.5, 2.5, 3.0], [[0, 0, 0], [60, 0, 0], [60, 0, 0], [0, 0, 0]])}}}
+        anims["misc.eat"] = {"loop": False, "animation_length": 3.0, "bones": {
+            "neck": {"rotation": _cle([0, 0.5, 2.5, 3.0], [[0, 0, 0], [70, 0, 0], [70, 0, 0], [0, 0, 0]])},
+            "head": {"rotation": _cle([0, 0.5, 2.5, 3.0], [[0, 0, 0], [-15, 0, 0], [-15, 0, 0], [0, 0, 0]])}}}
     return {"format_version": "1.8.0", "animations": anims}
 
 
 def construire(ident):
-    fn, graine = CREATURES[ident]
-    M, couleurs = fn()
+    M, graine = CREATURES[ident]()
     M.placer_uv()
-    tex = Peintre(M, couleurs, graine).peindre()
+    tex = peindre(M, graine)
     return M.geo(), tex, animations(ident), M
+
+
+# ============================================================================================ aperçus
+
+def _mat(rx, ry, rz):
+    """Rotation dans le repère « Java » de Blockbench (x inversé par rapport au Bedrock) : R = Rz·Ry·Rx."""
+    ax, ay, az = math.radians(-rx), math.radians(-ry), math.radians(rz)
+    cx, sx, cy, sy, cz, sz = math.cos(ax), math.sin(ax), math.cos(ay), math.sin(ay), math.cos(az), math.sin(az)
+    Rx = np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]])
+    Ry = np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]])
+    Rz = np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]])
+    return Rz @ Ry @ Rx
+
+
+def transformations(M, pose=None):
+    """Matrice et translation de chaque os (repère Java : x = −x du Bedrock), avec une pose éventuelle
+    (os → rotation supplémentaire en degrés, comme une image clé d'animation)."""
+    pose = pose or {}
+    T = {}
+
+    def calc(nom):
+        if nom in T:
+            return T[nom]
+        b = M.os[nom]
+        p = np.array([-b["pivot"][0], b["pivot"][1], b["pivot"][2]])
+        r = np.array(b.get("rotation", [0, 0, 0]), float) + np.array(pose.get(nom, [0, 0, 0]), float)
+        R = _mat(*r)
+        local = (R, p - R @ p)
+        if "parent" in b:
+            Rp, tp = calc(b["parent"])
+            T[nom] = (Rp @ local[0], Rp @ local[1] + tp)
+        else:
+            T[nom] = local
+        return T[nom]
+    for n in M.os:
+        calc(n)
+    return T
+
+
+def dessiner(r, ident, pose=None, decalage=(0, 0, 0), lacet=0.0):
+    """Dessine la créature dans une scène rendu3d (unités : blocs ; lacet en degrés autour de la verticale)."""
+    geo, tex, _, M = construire(ident)
+    t = np.asarray(tex).astype(float) / 255
+    W, H = tex.size
+    T = transformations(M, pose)
+    k = 1 / 16
+    ca, sa = math.cos(math.radians(lacet)), math.sin(math.radians(lacet))
+    Ry = np.array([[ca, 0, sa], [0, 1, 0], [-sa, 0, ca]])
+    dx = np.array(decalage, float)
+
+    def uv(rect):
+        u, v, ww, hh = rect
+        return (u * PX / W, v * PX / H, (u + ww) * PX / W, (v + hh) * PX / H)
+    for c in M.C:
+        R, tr = T[c.os]
+        x0, x1 = -(c.o[0] + c.t[0]), -c.o[0]
+        y0, y1 = c.o[1], c.o[1] + c.t[1]
+        z0, z1 = c.o[2], c.o[2] + c.t[2]
+
+        def P(x, y, z):
+            return Ry @ ((R @ np.array([x, y, z]) + tr) * k) + dx
+        f = c.faces()
+        quads = {
+            "avant": (P(x1, y1, z0), P(x0, y1, z0), P(x1, y0, z0)),
+            "arriere": (P(x0, y1, z1), P(x1, y1, z1), P(x0, y0, z1)),
+            "est": (P(x1, y1, z1), P(x1, y1, z0), P(x1, y0, z1)),
+            "ouest": (P(x0, y1, z0), P(x0, y1, z1), P(x0, y0, z0)),
+            "dessus": (P(x1, y1, z1), P(x0, y1, z1), P(x1, y1, z0)),
+            "dessous": (P(x1, y0, z0), P(x0, y0, z0), P(x1, y0, z1)),
+        }
+        for nom, (p0, p1, p2) in quads.items():
+            r.quad(p0, p1 - p0, p2 - p0, t, uv(f[nom]))
 
 
 # ============================================================================================ œufs
 
-def oeuf(fond, taches, graine):
+def oeuf(fond, taches_, graine):
     """Œuf d'apparition 32×32 dessiné en pixel art (forme, ombrage, taches, contour sombre)."""
+    from scipy import ndimage
     rng = np.random.default_rng(graine)
     N = 32
     yy, xx = np.mgrid[0:N, 0:N].astype(float) + 0.5
@@ -347,17 +619,14 @@ def oeuf(fond, taches, graine):
     dedans = ((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2 <= 1
     lum = 0.55 + 0.6 * np.clip(1 - np.hypot((xx - cx + 3.5) / 9, (yy - cy + 5) / 12), 0, 1)
     r = rampe(fond, 5)
-    i = np.clip(np.round(lum * 4 - 0.6), 0, 4).astype(int)
-    rgb = r[i]
-    rt = rampe(taches, 3)
+    rgb = r[np.clip(np.round(lum * 4 - 0.6), 0, 4).astype(int)]
+    rt = rampe(taches_, 3)
     for _ in range(9):
         x, y = rng.integers(9, 23), rng.integers(8, 28)
         t = rng.integers(1, 3)
         rgb[y:y + t + 1, x:x + t + 1] = rt[1]
         rgb[y:y + 1, x:x + 1] = rt[2]
     a = dedans.astype(float)
-    # contour : pixel transparent voisin d'un pixel plein
-    from scipy import ndimage
     bord = ndimage.binary_dilation(dedans) & ~dedans
     rgb[bord] = rampe(fond, 5)[0] * 0.45
     a[bord] = 1
@@ -366,7 +635,7 @@ def oeuf(fond, taches, graine):
 
 if __name__ == "__main__":
     for ident in CREATURES:
-        g, t, a, _ = construire(ident)
+        g, t, a, M = construire(ident)
         t.save(f"/tmp/{ident}.png")
-        print(ident, t.size, sum(len(b["cubes"]) for b in g["minecraft:geometry"][0]["bones"]))
-    print(json.dumps(animations("loup_des_neiges"))[:200])
+        print(ident, t.size, len(M.C), "cubes")
+    print(json.dumps(animations("loup_des_neiges"))[:120])

@@ -269,6 +269,8 @@ CONSTRUCTION = {
     "colombage_croix": lambda: M.colombage(141, "croix"),
     "colombage_diagonale": lambda: M.colombage(142, "diagonale"),
     "bardeaux": lambda: M.bardeaux(151),
+    "poutre": lambda: M.finir(*M.poutre(161, "v"), contraste=0.9, ao=(2.0, 0.1), cavite=0.2, portee=None),
+    "poutre_bout": lambda: M.cernes(171, ecorce_rgb=M.hexa("#3a2d22"), tons=("#6e5238", "#5d4530")),
 }
 
 

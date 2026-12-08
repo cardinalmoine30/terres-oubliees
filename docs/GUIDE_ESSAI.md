@@ -1,4 +1,4 @@
-# Guide de la version d'essai 0.2.0
+# Guide de la version d'essai 0.2.1
 
 Ce guide permet de tout essayer en une heure environ. Les tests automatiques passent sur un serveur, mais l'affichage
 (textures, animations, écrans) ne se vérifie qu'en jouant : notez ce qui vous gêne au fil du guide.
@@ -6,7 +6,7 @@ Ce guide permet de tout essayer en une heure environ. Les tests automatiques pas
 ## 1. Installer
 
 1. Installer **Minecraft Java 26.3** et **NeoForge 26.3** (installateur sur neoforged.net, profil « NeoForge »).
-2. Copier `terresoubliees-0.2.0.jar` dans le dossier `mods` du jeu
+2. Copier `terresoubliees-0.2.1.jar` dans le dossier `mods` du jeu
    (Windows : `%appdata%\.minecraft\mods`).
    Ou bien : importer `TerresOubliees.mrpack` dans **Modrinth App** ou **Prism Launcher**, qui installent tout seuls.
 3. Lancer le jeu. Le pack **« Terres Oubliées — Rustique »** s'active au premier lancement : il habille aussi
@@ -39,7 +39,7 @@ travailler (sa fiche l'indique en rouge).
 
 ## 4. Construire avec un plan
 
-1. Fabriquer un plan : 2 papiers + 1 charbon + torchis (chaumière), blé (grenier) ou moellons (tour de guet).
+1. Fabriquer un plan : 2 papiers + 1 charbon + torchis (maison à colombages), blé (grange) ou moellons (tour de guet).
 2. Se placer **là où sera la porte**, regarder vers l'endroit où la maison doit s'étendre, et faire
    **clic droit sur le sol** avec le plan (à moins de 32 blocs de la pierre de fondation).
 3. Le chat affiche la **liste des matériaux** : les mettre dans le coffre du village.
@@ -51,7 +51,8 @@ Raccourcis (commandes) :
 - `/village terminer <x y z de la pierre>` : construit tout d'un coup (pour voir le résultat) ;
 - `/village info <x y z de la pierre>` : fiche du village.
 
-Chaque **chaumière** ajoute 2 places, la **tour de guet** 1 place ; le **grenier** fait manger deux fois moins.
+Chaque **maison à colombages** ajoute 2 places, la **tour de guet** 1 place ; la **grange** fait manger deux fois moins.
+Les poutres des colombages se fabriquent avec 2 bûches (bloc « Poutre de chêne »).
 Le village passe **hameau** avec 2 bâtiments et 5 habitants.
 
 ## 5. Explorer

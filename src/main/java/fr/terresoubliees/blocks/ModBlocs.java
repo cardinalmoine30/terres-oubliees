@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.function.UnaryOperator;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.DropExperienceBlock;
@@ -71,6 +72,9 @@ public final class ModBlocs {
         }
         construction("bardeaux", p -> p.mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)
                 .ignitedByLava(), true);
+        // Poutre de charpente, orientable comme une bûche
+        PAR_ID.put("poutre", BLOCS.<Block>registerBlock("poutre", RotatedPillarBlock::new,
+                p -> p.mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()));
         for (Metal metal : Metal.TOUS) {
             ajouter(metal.bloc(), p -> p.mapColor(MapColor.METAL).strength(5.0F, 6.0F)
                     .requiresCorrectToolForDrops().sound(SoundType.METAL));

@@ -895,6 +895,22 @@ def generer(racine: Path) -> None:
         lang_fr[f"block.{MODID}.{dal}"] = f"Dalle {fr_de}"
         lang_en[f"block.{MODID}.{esc}"] = f"{en_pl} Stairs"
         lang_en[f"block.{MODID}.{dal}"] = f"{en_pl} Slab"
+    # Poutre de charpente (bloc orienté comme une bûche) : colombages, encorbellements, hourds
+    ecrire_json(assets / "blockstates/poutre.json", {"variants": {
+        "axis=y": {"model": q("block/poutre")},
+        "axis=z": {"model": q("block/poutre_horizontale"), "x": 90},
+        "axis=x": {"model": q("block/poutre_horizontale"), "x": 90, "y": 90}}})
+    colonne = {"end": q("block/poutre_bout"), "side": q("block/poutre")}
+    ecrire_json(assets / "models/block/poutre.json", {"parent": "minecraft:block/cube_column", "textures": colonne})
+    ecrire_json(assets / "models/block/poutre_horizontale.json", {"parent": "minecraft:block/cube_column_horizontal",
+                                                                  "textures": colonne})
+    ecrire_json(assets / "items/poutre.json", {"model": {"type": "minecraft:model", "model": q("block/poutre")}})
+    ecrire_json(data / "loot_table/blocks/poutre.json", butin_simple("poutre"))
+    ecrire_json(rec / "poutre.json", {"type": "minecraft:crafting_shaped", "category": "building", "pattern": ["#", "#"],
+                                      "key": {"#": "#minecraft:logs"}, "result": {"id": q("poutre"), "count": 2}})
+    hache.append("poutre")
+    lang_fr[f"block.{MODID}.poutre"] = "Poutre de chêne"
+    lang_en[f"block.{MODID}.poutre"] = "Oak Beam"
     recettes_construction(rec, q)
     lang_fr[f"pack.{MODID}.rustique"] = "Terres Oubliées — Rustique"
     lang_en[f"pack.{MODID}.rustique"] = "Forgotten Lands — Rustic"

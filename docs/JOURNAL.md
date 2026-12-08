@@ -269,3 +269,21 @@ développement (villages, biomes et structures, créatures et combat, compétenc
 
 **Tests** : créatures et butins, objets, gabarits et recherche des structures, maçon qui pose les premiers blocs,
 fermier qui récolte et replante, garde qui tue un zombie, chaumière terminée, fiche du village, commandes.
+
+---
+
+## 0.2.1 — nouveaux designs (créatures, bâtiments, ruines)
+
+Retour du joueur sur les aperçus de la 0.2.0 : créatures, bâtiments et ruines jugés moches ; style visé : celui des
+mods populaires (Alex's Mobs, MineColonies).
+
+**Travail effectué**
+- Moteur d'aperçu `outils/rendu3d.py` + `outils/apercu_monde.py` : perspective, ombrage de Minecraft, occlusion
+  ambiante, teintes de biome, modèles des blocs (escaliers, vitres, portes, trappes, lanternes…). Les aperçus
+  ressemblent désormais à des captures du jeu.
+- Créatures (`outils/creatures.py`) refaites : os inclinés (convention Blockbench/GeckoLib), 22 à 30 cubes,
+  peinture par matières et décors (mèches, dos, ventre, yeux, truffe, sabots, miroir), mâchoire animée.
+- Bâtiments (`outils/batiments.py`) refaits : maison à colombages en encorbellement avec lucarnes, grange avec
+  appentis, tour de guet à hourd ; nouveau bloc « poutre » ; ruines dérivées des bâtiments (lierre, toiles,
+  éboulis, plus de blocs flottants : `Grille.retirer_flottants`).
+- Les lanternes suspendues sont posées par le maçon après le bloc qui les porte.

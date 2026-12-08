@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "terresoubliees:block/poutre_bout",
+    "side": "terresoubliees:block/poutre"
+  }
+}
