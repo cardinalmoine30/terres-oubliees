@@ -91,3 +91,7 @@ for f in $(echo "$CP" | tr ':' '\n' | grep -E 'minecraft|client' ); do
     break
   fi
 done
+# Version 0.2 : créatures, IA, compétences, plans de construction, structures
+for f in $(echo "$CP" | tr ':' '\n' | grep -E 'neoforge|minecraft|geckolib' ); do
+  unzip -l "$f" 2>/dev/null | grep -oE '[A-Za-z/]+/(Animal|Monster|SpawnEggItem|SpawnPlacements|SpawnPlacementTypes|CropBlock|AgeableMob|NearestAttackableTargetGoal|MeleeAttackGoal|AvoidEntityGoal|LeapAtTargetGoal|PanicGoal|BreedGoal|TemptGoal|FollowParentGoal|HurtByTargetGoal|BlockStateParser|AttachmentType|RegisterSpawnPlacementsEvent|TradeWithVillagerEvent|LivingDeathEvent|RegisterCommandsEvent|GeoEntityRenderer|DefaultedEntityGeoModel|EntityRenderersEvent|DoorBlock|DoubleBlockHalf|Rotation|UseOnContext|TargetingConditions|AttributeModifier|AttributeInstance|Attributes|NeoForgeRegistries|ItemCraftedEvent|PlayerEvent|StructureTemplate|Wolf|Pig)(\$[A-Za-z]+)?\.class' ;
+done | sort -u > ci-out/classes_v02.txt
