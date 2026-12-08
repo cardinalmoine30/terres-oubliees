@@ -25,8 +25,6 @@ public class TravailFermier extends Goal {
     private static final int SAC_PLEIN = 24;
     private static final int DUREE = 15;
     private static final int PATIENCE = 300;
-    /** Diagnostic : les trois premières récoltes de chaque partie sont écrites dans le journal. */
-    private static final java.util.concurrent.atomic.AtomicInteger TRACES = new java.util.concurrent.atomic.AtomicInteger();
 
     private enum Etape { CHERCHER, MARCHER, TRAVAILLER, RENTRER }
 
@@ -188,10 +186,6 @@ public class TravailFermier extends Goal {
             }
             if (replante) {
                 niveau.setBlock(cible, culture.getStateForAge(0), Block.UPDATE_ALL);
-            }
-            if (TRACES.getAndIncrement() < 3) {
-                fr.terresoubliees.core.TerresOubliees.LOGGER.info("[Terres Oubliées] fermier : récolte en {}, graine {}, butin {}, replanté {} -> {}",
-                        cible.toShortString(), graine, recolte, replante, niveau.getBlockState(cible));
             }
         } else if (etat.isAir() && niveau.getBlockState(cible.below()).getBlock() instanceof FarmlandBlock) {
             ItemStack graine = prendreGraine();
