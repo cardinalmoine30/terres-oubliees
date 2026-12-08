@@ -9,14 +9,14 @@ Mod Minecraft médiéval-fantastique : explorez une île immense, fondez un vill
 | Minecraft | Java Edition **26.3** |
 | Chargeur | **NeoForge** 26.3.0.115 |
 | Dépendance | GeckoLib (déjà incluse dans le .jar) |
-| Version | 0.1.3 — version de test (armures en volume) |
+| Version | 0.1.4 — version de test (esthétique : armures variées, ateliers, interface) |
 
 ![Carte d'Eldoria](docs/images/carte_eldoria.png)
 
 ## Jouer
 
 1. Installer Minecraft Java 26.3 avec NeoForge 26.3.
-2. Télécharger `terresoubliees-0.1.3.jar` dans la dernière release (onglet *Releases*).
+2. Télécharger `terresoubliees-0.1.4.jar` dans la dernière release (onglet *Releases*).
    La release **dev** contient toujours la toute dernière compilation.
 3. Le placer dans le dossier `mods` du jeu, puis créer un monde de type **« Eldoria (Terres Oubliées) »**.
 
@@ -30,7 +30,11 @@ Options → Packs de ressources.
 
 ![Armures en volume](docs/images/armures.png)
 
-![Chaumière à pans de bois](docs/images/campement.png)
+![Chaumière à pans de bois et ateliers](docs/images/campement.png)
+
+![Ateliers du pack Rustique](docs/images/ateliers.png)
+
+![Écran de la fonderie](docs/images/fonderie.png)
 
 ![Blocs du mod](docs/images/blocs.png)
 
@@ -65,7 +69,9 @@ Options → Packs de ressources.
 - **Mithril** (montagnes) et **adamantite** (fond du monde) : nouveaux minerais rares.
 - **Construction médiévale** : moellons (et moussus), torchis, trois colombages (pans de bois), bardeaux ;
   escaliers et dalles de moellons et de bardeaux.
-- **Pack « Rustique »** intégré : 94 blocs de Minecraft repeints en 128×128.
+- **Pack « Rustique »** intégré : 142 blocs de Minecraft repeints en 128×128 (dont les ateliers de village)
+  et les armures de Minecraft.
+- **Interface peinte** de la fonderie (pierre de forge, cadre de bois et de fer, carnet sur parchemin).
 - **Village (prototype)** : pierre de fondation, recrutement contre 3 pains, habitant bûcheron qui coupe les arbres
   et remplit le coffre du village.
 

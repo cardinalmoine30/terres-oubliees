@@ -233,3 +233,17 @@ mithril et adamantite en minerais rares.
 
 **Tests** : set complet sur un porte-armure, une pièce de chacun des sets, minerais et lingots des nouveaux métaux.
 Le rendu porté (client) n'est pas testable sur le serveur de test : à vérifier en jeu.
+
+---
+
+## 0.1.4 (version de test) — esthétique
+
+Demande du joueur : continuer le design et l'esthétique, avec des designs **plus variés**.
+
+**Travail effectué**
+- Armures : un plan de construction propre à chaque set (silhouettes et matières différentes : roche et lave,
+  crâne et champignons, turban et voile, bois de cerf, auréole et ailes, couronne, chapeau de sorcier, sac à dos,
+  carapace, asymétrie de l'armure corrompue…) ; icônes rendues depuis les modèles 3D.
+- Pack Rustique : 48 textures d'ateliers et d'objets de village, chacun avec son style (four à arche de brique,
+  fumoir en rondins, haut fourneau riveté, verre au plomb…).
+- Fonderie : interface peinte (au lieu des aplats) et carnet des alliages sur parchemin.

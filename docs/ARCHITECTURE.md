@@ -67,7 +67,11 @@ Tout est dans `outils/rustique/` :
   blocs de construction) ;
 - `pack_vanilla.py` : **pack intégré « Rustique »** pour les blocs de Minecraft (`src/main/resources/resourcepacks/rustique`) ;
   les textures teintées par le jeu (herbe, feuillages) restent en niveaux de gris, calibrées à la luminosité de Minecraft ;
-- `objets_reels.py` : objets, armures portées et habitant (formes de `outils/hd/`, matières réalistes, rendu lissé).
+- `objets_reels.py` : objets, armures portées et habitant (formes de `outils/hd/`, matières réalistes, rendu lissé) ;
+- `ateliers.py` : ateliers et objets de village du pack (établi, fours, tonneau, bibliothèque, foin, tables de
+  métiers, métier à tisser, verre au plomb, échelle, trappe, portes) ;
+- `interface.py` : interfaces peintes à 4 px par pixel d'interface (fonderie, flamme, flèche, parchemin),
+  affichées par `EcranFonderie` avec `blit(RenderPipelines.GUI_TEXTURED, …)` mis à l'échelle.
 
 Le pack est déclaré par `ui/client/PackRustique.java` (`AddPackFindersEvent`) et activé **une seule fois** au premier
 lancement (fichier repère `config/terresoubliees-pack-rustique.txt`) : le joueur peut ensuite le retirer dans
@@ -94,10 +98,14 @@ modèle 3D commun aux quatre pièces du set, dessiné par `ui/client/RenduArmure
 de Minecraft. L'apparence de Minecraft (`assets/terresoubliees/equipment/<set>.json`) n'a aucune couche.
 
 Tout est produit par `outils/armures/` :
-- `donnees.py` : les sets (recette métal + emblème, couleurs, volumes, motif, bonus) ;
-- `modeles.py` : cubes (cimier, cornes, capuche, cape, tabard, épaulières, fourrure, tassettes…), UV « boîte »
-  rangées automatiquement dans une texture 128×128 texels peinte à 4 px/texel (512×512) ;
-- `icones.py` : icônes 128×128 et armures de Minecraft repeintes pour le pack (icônes + textures portées) ;
+- `donnees.py` : les sets (recette métal + emblème, couleurs, bonus) ;
+- `modeles.py` : un **plan de construction par set** (`FORMES`, vocabulaire de la classe `Plan` : heaumes et
+  visages, capuche, turban, chapeau, cornes, bois de cerf, couronne, auréole, panache, capes, tabard, sac à dos,
+  carapace, épaulières variées…) ; UV « boîte » rangées dans une texture 128×128 texels peinte à 4 px/texel ;
+  matières peintes (métal en lames, écailles, roche et lave, écorce, cristal, os, mousse, chitine, ardoise…) ;
+- `apercu3d.py` : petit moteur de rendu (projection orthographique + tampon de profondeur) pour les aperçus
+  et pour les **icônes**, rendues depuis le modèle 3D de chaque pièce ;
+- `icones.py` : icônes (rendu 3D), nouveaux métaux, armures de Minecraft repeintes (icônes + textures portées) ;
 - `ressources.py` : objets, recettes, tags de réparation, langues (accords des adjectifs), animations vides.
 
 Bonus des sets complets : `items/BonusArmures.java` (événement `PlayerTickEvent.Post`, effets renouvelés chaque seconde).
