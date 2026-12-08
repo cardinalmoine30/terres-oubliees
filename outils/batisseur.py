@@ -125,13 +125,16 @@ class Grille:
             if e not in index:
                 index[e] = len(palette)
                 nom, props = decouper(e)
-                entree = {"Name": Chaine(nom)}
+                # Format 26.3 (relevé sur igloo/top.nbt) : « id » et « properties » (plus « Name » / « Properties »)
+                entree = {"id": Chaine(nom)}
                 if props:
-                    entree["Properties"] = {k: Chaine(v) for k, v in props.items()}
+                    entree["properties"] = {k: Chaine(v) for k, v in props.items()}
                 palette.append(entree)
             bloc = {"pos": ListeEntiers([x - x0, y - y0, z - z0]), "state": Entier(index[e])}
             if (x, y, z) in self.nbt:
-                bloc["nbt"] = {k: Chaine(v) for k, v in self.nbt[(x, y, z)].items()}
+                donnees = {"id": Chaine(decouper(e)[0])}
+                donnees.update({k: Chaine(v) for k, v in self.nbt[(x, y, z)].items()})
+                bloc["nbt"] = donnees
             blocs.append(bloc)
         racine = {"DataVersion": Entier(VERSION_DONNEES),
                   "size": ListeEntiers([x1 - x0 + 1, y1 - y0 + 1, z1 - z0 + 1]),
