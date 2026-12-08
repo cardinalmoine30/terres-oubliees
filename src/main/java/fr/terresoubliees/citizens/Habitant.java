@@ -7,6 +7,7 @@ import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.object.PlayState;
 import com.geckolib.constant.DefaultAnimations;
 import com.geckolib.util.GeckoLibUtil;
+import fr.terresoubliees.production.Commerce;
 import fr.terresoubliees.production.Production;
 import fr.terresoubliees.production.Stockage;
 import fr.terresoubliees.skills.Branche;
@@ -20,6 +21,7 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
@@ -46,6 +48,9 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.trading.Merchant;
+import net.minecraft.world.item.trading.MerchantOffer;
+import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -59,7 +64,7 @@ import net.minecraft.world.level.storage.ValueOutput;
  *   <li>Le garde chasse les monstres du territoire ; les autres habitants les fuient.</li>
  * </ul>
  */
-public class Habitant extends PathfinderMob implements GeoEntity {
+public class Habitant extends PathfinderMob implements GeoEntity, Merchant {
     /** Taille du sac de l'habitant. */
     public static final int SAC = 9;
     /** Durée entre deux repas (un jour de Minecraft). */
@@ -132,6 +137,7 @@ public class Habitant extends PathfinderMob implements GeoEntity {
         this.goalSelector.addGoal(2, new TravailBucheron(this));
         this.goalSelector.addGoal(2, new TravailFermier(this));
         this.goalSelector.addGoal(2, new TravailMacon(this));
+        this.goalSelector.addGoal(2, new TravailAtelier(this));
         this.goalSelector.addGoal(3, new PatrouilleGarde(this));
         this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.6));
         this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 6.0F));
@@ -293,11 +299,97 @@ public class Habitant extends PathfinderMob implements GeoEntity {
                 donnerOutil(sp, tenu, nouveau);
             } else if (nouveau != null && village == null) {
                 sp.sendSystemMessage(Component.translatable("message.terresoubliees.habitant.vagabond").withStyle(ChatFormatting.RED));
+            } else if (metier == Metier.MARCHAND && village != null && !joueur.isShiftKeyDown()) {
+                commercer(sp); // accroupi : la fiche de l'habitant, comme pour les autres
             } else {
                 fiche(sp);
             }
         }
         return InteractionResult.SUCCESS;
+    }
+
+    // ------------------------------------------------------------------ commerce (marchand)
+
+    private Player commercant;
+    private MerchantOffers offres;
+
+    private void commercer(ServerPlayer joueur) {
+        if (commercant != null && commercant != joueur && commercant.isAlive()) {
+            joueur.sendSystemMessage(Component.translatable("message.terresoubliees.marchand.occupe", nom).withStyle(ChatFormatting.GRAY));
+            return;
+        }
+        offres = Commerce.offres((ServerLevel) level(), fondation());
+        setTradingPlayer(joueur);
+        openTradingScreen(joueur, getDisplayName(), 1);
+    }
+
+    @Override
+    public void setTradingPlayer(Player joueur) {
+        this.commercant = joueur;
+    }
+
+    @Override
+    public Player getTradingPlayer() {
+        return commercant;
+    }
+
+    @Override
+    public MerchantOffers getOffers() {
+        if (offres == null) {
+            offres = level() instanceof ServerLevel serveur ? Commerce.offres(serveur, fondation()) : new MerchantOffers();
+        }
+        return offres;
+    }
+
+    @Override
+    public void overrideOffers(MerchantOffers nouvelles) {
+        this.offres = nouvelles;
+    }
+
+    @Override
+    public void notifyTrade(MerchantOffer offre) {
+        offre.increaseUses();
+        if (level() instanceof ServerLevel serveur) {
+            Commerce.apresEchange(serveur, fondation(), offre);
+            serveur.sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER, getX(), getY() + 2.0, getZ(),
+                    3, 0.3, 0.2, 0.3, 0.0);
+        }
+        if (commercant instanceof ServerPlayer sp) {
+            ModCompetences.gagner(sp, Branche.COMMERCE, 5);
+        }
+    }
+
+    @Override
+    public void notifyTradeUpdated(ItemStack pile) {
+    }
+
+    @Override
+    public int getVillagerXp() {
+        return 0;
+    }
+
+    @Override
+    public void overrideXp(int xp) {
+    }
+
+    @Override
+    public boolean showProgressBar() {
+        return false;
+    }
+
+    @Override
+    public SoundEvent getNotifyTradeSound() {
+        return SoundEvents.VILLAGER_YES;
+    }
+
+    @Override
+    public boolean isClientSide() {
+        return level().isClientSide();
+    }
+
+    @Override
+    public boolean stillValid(Player joueur) {
+        return commercant == joueur && isAlive() && distanceToSqr(joueur) < 64.0;
     }
 
     private void donnerOutil(ServerPlayer joueur, ItemStack tenu, Metier nouveau) {

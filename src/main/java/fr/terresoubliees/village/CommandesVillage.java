@@ -3,6 +3,7 @@ package fr.terresoubliees.village;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import fr.terresoubliees.citizens.TravailMacon;
+import fr.terresoubliees.production.Commerce;
 import fr.terresoubliees.production.Production;
 import fr.terresoubliees.core.TerresOubliees;
 import net.minecraft.commands.CommandSourceStack;
@@ -37,6 +38,8 @@ public final class CommandesVillage {
                         .executes(CommandesVillage::terminer)))
                 .then(Commands.literal("produire").then(Commands.argument("pierre", BlockPosArgument.blockPos())
                         .executes(CommandesVillage::produire)))
+                .then(Commands.literal("offres").then(Commands.argument("pierre", BlockPosArgument.blockPos())
+                        .executes(CommandesVillage::offres)))
                 .then(Commands.literal("chantier").then(Commands.argument("pierre", BlockPosArgument.blockPos())
                         .then(Commands.argument("plan", StringArgumentType.word())
                                 .suggests((ctx, b) -> {
@@ -91,6 +94,24 @@ public final class CommandesVillage {
         TravailMacon.toutConstruire(ctx.getSource().getLevel(), f);
         ctx.getSource().sendSuccess(() -> Component.literal("Chantier termine : " + plan), true);
         return 1;
+    }
+
+    /** Liste les offres qu'un marchand de ce village ferait maintenant (vérification, tests). */
+    private static int offres(CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        EntiteFondation f = fondation(ctx);
+        if (f == null) {
+            return 0;
+        }
+        var liste = Commerce.offres(ctx.getSource().getLevel(), f);
+        StringBuilder sb = new StringBuilder();
+        for (var o : liste) {
+            sb.append(o.getCostA().getCount()).append(' ').append(o.getCostA().getItem()).append(" -> ")
+                    .append(o.getResult().getCount()).append(' ').append(o.getResult().getItem()).append("; ");
+        }
+        int n = liste.size();
+        ctx.getSource().sendSuccess(() -> Component.literal((n >= 8 ? "Offres du marchand OK" : "Offres du marchand")
+                + " (" + n + " offres) : " + sb), true);
+        return n;
     }
 
     /** Fait tourner tout de suite les ateliers du village (boulangerie, scierie). */

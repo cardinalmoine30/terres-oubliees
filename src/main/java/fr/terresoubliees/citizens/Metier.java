@@ -1,19 +1,24 @@
 package fr.terresoubliees.citizens;
 
+import fr.terresoubliees.items.ObjetsVillage;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 
 /**
  * Métiers des habitants (GDD, section 8). On donne un métier à un habitant en lui tendant l'outil du métier
- * (clic droit) : hache → bûcheron, houe → fermier, épée → garde, pelle → maçon.
+ * (clic droit) : hache → bûcheron, houe → fermier, épée → garde, pelle → maçon, pelle à enfourner → boulanger,
+ * scie → scieur, balance → marchand.
  */
 public enum Metier {
     SANS_METIER("sans_metier"),
     BUCHERON("bucheron"),
     FERMIER("fermier"),
     GARDE("garde"),
-    MACON("macon");
+    MACON("macon"),
+    BOULANGER("boulanger"),
+    SCIEUR("scieur"),
+    MARCHAND("marchand");
 
     private final String id;
 
@@ -52,6 +57,15 @@ public enum Metier {
         }
         if (outil.is(ItemTags.SHOVELS)) {
             return MACON;
+        }
+        if (outil.is(ObjetsVillage.PELLE_A_PAIN.get())) {
+            return BOULANGER;
+        }
+        if (outil.is(ObjetsVillage.SCIE.get())) {
+            return SCIEUR;
+        }
+        if (outil.is(ObjetsVillage.BALANCE.get())) {
+            return MARCHAND;
         }
         return null;
     }

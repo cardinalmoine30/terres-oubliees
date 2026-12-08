@@ -326,3 +326,22 @@ Suite de la demande « encore davantage de production sur les graphismes ».
 **Tests** : sur le serveur de test 26.3, les trois ateliers sont bâtis par `/village chantier` +
 `/village terminer`, puis `/village produire` change 6 blés en pain et 4 bûches de chêne en planches.
 
+---
+
+## 0.2.4 — boulanger, scieur, marchand
+
+Demande du joueur : « fais la suite » (métiers des ateliers).
+
+**Travail effectué**
+- Trois métiers (`Metier` : BOULANGER, SCIEUR, MARCHAND) et leurs outils (pelle à enfourner, scie, balance), avec
+  icônes et recettes ; tenues dessinées dans `outils/habitants.py` (toque et farine, feutre et sciure, pourpoint
+  galonné et béret à plume).
+- `TravailAtelier` : l'artisan va à son atelier (ancre du bâtiment), y travaille 5 secondes, puis rapporte au
+  coffre ; `Production.artisan` applique son rendement (2 blés → 1 pain ; 1 bûche → 5 planches, lots de 16,
+  plafond 128).
+- Marchand : `Habitant` implémente `Merchant` ; `Commerce` construit les offres à partir du coffre du village et
+  range les achats dans le coffre (ou retire ce qui est vendu) après chaque échange.
+
+**Tests** : sur le serveur de test 26.3, un boulanger et un scieur font leur tournée (au moins 5 pains pour
+10 blés, 20 planches pour 4 bûches), et `/village offres` liste les offres du marchand (au moins 8).
+

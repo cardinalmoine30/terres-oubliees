@@ -104,6 +104,71 @@ def venaison(cuite):
     return image(rgb, a)
 
 
+def _masque(dessiner):
+    """Masque 32×32 tracé avec PIL (polygones, traits)."""
+    from PIL import ImageDraw
+    im = Image.new("L", (32, 32), 0)
+    dessiner(ImageDraw.Draw(im))
+    return np.asarray(im) > 0
+
+
+def pelle_a_pain():
+    """Pelle à enfourner : long manche de bois, large pelle plate arrondie."""
+    from PIL import ImageDraw
+    manche = _masque(lambda d: d.line([(3, 29), (19, 13)], fill=1, width=3))
+    im = Image.new("L", (32, 32), 0)
+    ImageDraw.Draw(im).rounded_rectangle([(15, 2), (28, 13)], radius=3, fill=255)
+    pelle = np.asarray(im.rotate(45, resample=Image.NEAREST, center=(21, 8))) > 0
+    rgb, a = icone(manche, "#8a6238", graine=31)
+    r2, a2 = icone(pelle, "#d2aa70", relief=np.full((32, 32), 0.5), graine=32, grain=0.4)
+    farine = pelle & ndimage.binary_erosion(pelle) & (np.random.default_rng(33).random((32, 32)) < 0.10)
+    r2[farine] = np.array([0.95, 0.93, 0.88])
+    return image(*superposer((rgb, a), (r2, a2)))
+
+
+def scie():
+    """Scie égoïne : lame d'acier dentée en diagonale, poignée de bois ajourée."""
+    lame = _masque(lambda d: d.polygon([(3, 9), (6, 4), (21, 17), (16, 23)], fill=1))
+    poignee = _masque(lambda d: d.polygon([(17, 17), (22, 13), (29, 21), (25, 28), (18, 24)], fill=1))
+    trou = _masque(lambda d: d.ellipse([(21, 18), (24, 22)], fill=1))
+    rgb, a = icone(lame, "#b8bcc2", graine=34, grain=0.2)
+    # dents le long du bord inférieur gauche (de (3, 9) à (16, 23)) : petits crans clairs et sombres
+    for k in range(0, 14, 2):
+        x, y = 3 + k, 10 + k
+        if 0 <= x < 32 and 0 <= y < 32:
+            rgb[y, x] = rampe("#b8bcc2")[0] * 0.55
+            a[y, x] = 1
+            if x - 1 >= 0 and y + 1 < 32:
+                rgb[y + 1, x - 1] = rampe("#b8bcc2")[0] * 0.4
+                a[y + 1, x - 1] = 1
+    r2, a2 = icone(poignee & ~trou, "#7a4a2a", graine=35)
+    return image(*superposer((rgb, a), (r2, a2)))
+
+
+def balance():
+    """Balance du marchand : fléau de laiton sur un pied, deux plateaux suspendus."""
+    pied = _masque(lambda d: (d.rectangle([(15, 7), (16, 26)], fill=1), d.rectangle([(10, 26), (21, 28)], fill=1)))
+    fleau = _masque(lambda d: d.rectangle([(4, 7), (27, 8)], fill=1))
+    fils = _masque(lambda d: (d.line([(5, 9), (3, 17)], fill=1), d.line([(5, 9), (9, 17)], fill=1),
+                              d.line([(26, 9), (22, 17)], fill=1), d.line([(26, 9), (28, 17)], fill=1)))
+    plateaux = _masque(lambda d: (d.chord([(1, 14), (11, 22)], 0, 180, fill=1), d.chord([(20, 14), (30, 22)], 0, 180, fill=1)))
+    rgb, a = icone(pied | fleau, "#c8a040", graine=36, grain=0.25)
+    r2, a2 = icone(plateaux, "#d8b450", graine=37, grain=0.2)
+    rgb, a = superposer((rgb, a), (r2, a2))
+    fil = fils & ~(pied | fleau | plateaux)
+    rgb[fil] = np.array([0.35, 0.3, 0.22])
+    a = np.where(fil, 1.0, a)
+    pomme = ellipse(16, 6, 1.6, 1.6)
+    rgb[pomme] = rampe("#e0c060")[4]
+    a = np.where(pomme, 1.0, a)
+    return image(rgb, a)
+
+
+OUTILS_METIERS = {"pelle_a_pain": (pelle_a_pain, "Pelle à enfourner", "Baker's Peel", "boulanger"),
+                  "scie": (scie, "Scie de charpentier", "Carpenter's Saw", "scieur"),
+                  "balance": (balance, "Balance de marchand", "Merchant's Scales", "marchand")}
+
+
 def plan(dessin_):
     N = 32
     papier = np.zeros((N, N), bool)
@@ -221,6 +286,30 @@ def generer(racine: Path):
             "type": "minecraft:crafting_shapeless", "category": "misc",
             "ingredients": ["minecraft:paper", "minecraft:paper", "#minecraft:coals", cle],
             "result": {"id": q(f"plan_{nom}"), "count": 1}})
+
+    # ---------------------------------------------------------------- outils des métiers d'atelier
+    recettes_outils = {
+        "pelle_a_pain": {"type": "minecraft:crafting_shaped", "category": "equipment",
+                         "pattern": ["  P", " S ", "S  "], "key": {"P": "#minecraft:planks", "S": "minecraft:stick"}},
+        "scie": {"type": "minecraft:crafting_shaped", "category": "equipment",
+                 "pattern": ["II ", " IS", "  S"], "key": {"I": "minecraft:iron_ingot", "S": "minecraft:stick"}},
+        "balance": {"type": "minecraft:crafting_shaped", "category": "equipment",
+                    "pattern": [" G ", "III", " S "], "key": {"G": "minecraft:gold_ingot", "I": "minecraft:iron_ingot",
+                                                             "S": "minecraft:stick"}},
+    }
+    for nom, (dessin, fr, en, _) in OUTILS_METIERS.items():
+        objet_simple(assets, nom, dessin())
+        lang_fr[f"item.{MODID}.{nom}"] = fr
+        lang_en[f"item.{MODID}.{nom}"] = en
+        r = dict(recettes_outils[nom])
+        r["result"] = {"id": q(nom), "count": 1}
+        ecrire(data / "recipe" / f"{nom}.json", r)
+    for metier, fr, en in (("boulanger", "Boulanger", "Baker"), ("scieur", "Scieur", "Sawyer"),
+                           ("marchand", "Marchand", "Merchant")):
+        lang_fr[f"metier.{MODID}.{metier}"] = fr
+        lang_en[f"metier.{MODID}.{metier}"] = en
+    lang_fr[f"message.{MODID}.marchand.occupe"] = "%s est déjà en affaires avec quelqu'un."
+    lang_en[f"message.{MODID}.marchand.occupe"] = "%s is already trading with someone."
 
     # ---------------------------------------------------------------- habitants (un modèle par métier, 4 apparences)
     import habitants as Hb
@@ -359,8 +448,10 @@ TRADUCTIONS = {
     "message.%m.habitant.faim": ("affamé", "hungry"),
     "message.%m.habitant.rassasie": ("rassasié", "well fed"),
     "message.%m.habitant.metier": ("%s devient %s.", "%s becomes a %s."),
-    "message.%m.habitant.outils": ("Donnez-lui une hache (bûcheron), une houe (fermier), une épée (garde) ou une pelle (maçon).",
-                                   "Give them an axe (woodcutter), hoe (farmer), sword (guard) or shovel (mason)."),
+    "message.%m.habitant.outils": ("Donnez-lui une hache (bûcheron), une houe (fermier), une épée (garde), une pelle (maçon), "
+                                   "une pelle à enfourner (boulanger), une scie (scieur) ou une balance (marchand).",
+                                   "Give them an axe (woodcutter), hoe (farmer), sword (guard), shovel (mason), baker's peel "
+                                   "(baker), saw (sawyer) or scales (merchant)."),
     "message.%m.habitant.etranger": ("%s appartient à un autre village.", "%s belongs to another village."),
     # village
     "message.%m.village.aide": ("Posez un coffre contre la pierre (stockage) ; clic droit avec %s pains pour recruter un habitant.",

@@ -1,4 +1,4 @@
-# Guide de la version d'essai 0.2.3
+# Guide de la version d'essai 0.2.4
 
 Ce guide permet de tout essayer en une heure environ. Les tests automatiques passent sur un serveur, mais l'affichage
 (textures, animations, écrans) ne se vérifie qu'en jouant : notez ce qui vous gêne au fil du guide.
@@ -6,7 +6,7 @@ Ce guide permet de tout essayer en une heure environ. Les tests automatiques pas
 ## 1. Installer
 
 1. Installer **Minecraft Java 26.3** et **NeoForge 26.3** (installateur sur neoforged.net, profil « NeoForge »).
-2. Copier `terresoubliees-0.2.3.jar` dans le dossier `mods` du jeu
+2. Copier `terresoubliees-0.2.4.jar` dans le dossier `mods` du jeu
    (Windows : `%appdata%\.minecraft\mods`).
    Ou bien : importer `TerresOubliees.mrpack` dans **Modrinth App** ou **Prism Launcher**, qui installent tout seuls.
 3. Lancer le jeu. Le pack **« Terres Oubliées — Rustique »** s'active au premier lancement : il habille aussi
@@ -31,6 +31,9 @@ L'île est immense : le givre est au nord, les terres calcinées au sud, la mer 
    - **houe** → fermier (récolte le blé, les carottes… mûrs, replante, sème) ;
    - **épée** → garde (patrouille, tue les monstres du territoire) ;
    - **pelle** → maçon (construit les plans).
+   - **pelle à enfourner** → boulanger (2 blés → 1 pain, avec une boulangerie) ;
+   - **scie de charpentier** → scieur (1 bûche → 5 planches, avec une scierie) ;
+   - **balance de marchand** → marchand (clic droit : écran de commerce ; accroupi : sa fiche).
    L'habitant change de tenue selon son métier (chapeau de paille, bonnet, chapel de fer, coiffe de lin).
 5. Clic droit à main nue sur la pierre : **fiche du village** (niveau, habitants, stock, bâtiments, chantier,
    matériau qui manque, habitants affamés, prochain niveau).

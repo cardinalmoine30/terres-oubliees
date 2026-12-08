@@ -304,6 +304,21 @@ village produire 220 230 220
 execute store result score #pain test if items block 221 230 220 container.* minecraft:bread
 execute if score #pain test matches 18.. run say Fournee OK
 execute if items block 221 230 220 container.* minecraft:oak_planks run say Sciage OK
+execute store result score #pain0 test if items block 221 230 220 container.* minecraft:bread
+item replace block 221 230 220 container.22 with minecraft:wheat 10
+item replace block 221 230 220 container.23 with minecraft:birch_log 4
+summon terresoubliees:habitant 212.5 230 217.5 {Nom:"Paul",Metier:"boulanger",Village:[I;220,230,220]}
+summon terresoubliees:habitant 222.5 230 240.5 {Nom:"Martin",Metier:"scieur",Village:[I;220,230,220]}
+summon terresoubliees:habitant 218.5 230 218.5 {Nom:"Lucas",Metier:"marchand",Village:[I;220,230,220]}
+attendre 45
+execute store result score #pain1 test if items block 221 230 220 container.* minecraft:bread
+scoreboard players operation #pain1 test -= #pain0 test
+execute if score #pain1 test matches 5.. run say Boulanger OK
+execute store result score #bouleau test if items block 221 230 220 container.* minecraft:birch_planks
+execute if score #bouleau test matches 20 run say Scieur OK
+scoreboard players get #pain1 test
+scoreboard players get #bouleau test
+village offres 220 230 220
 help competences
 help village
 

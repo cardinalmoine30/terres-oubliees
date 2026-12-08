@@ -36,46 +36,67 @@ public final class Production {
         }
         int produit = 0;
         if (f.effet("four") > 0) {
-            produit += cuire(stockage);
+            produit += cuire(stockage, BLE_PAR_PAIN);
         }
         if (f.effet("scierie") > 0) {
-            produit += scier(stockage);
+            produit += scier(stockage, 4, BUCHES_PAR_FOURNEE, PLANCHES_MAX);
         }
         return produit;
     }
 
-    private static int cuire(Container c) {
-        int pains = Stockage.compter(c, p -> p.is(Items.WHEAT)) / BLE_PAR_PAIN;
+    /**
+     * Travail d'un artisan dans son atelier, plus rentable que l'atelier seul : le boulanger fait 1 pain avec 2 blés,
+     * le scieur tire 5 planches d'une bûche, par lots de 16 bûches, jusqu'à 128 planches de chaque bois.
+     * Renvoie le nombre d'objets produits (0 si le village n'a pas l'atelier du métier).
+     */
+    public static int artisan(ServerLevel niveau, EntiteFondation f, fr.terresoubliees.citizens.Metier metier) {
+        if (f == null) {
+            return 0;
+        }
+        Container stockage = Stockage.autour(niveau, f.getBlockPos());
+        if (stockage == null) {
+            return 0;
+        }
+        return switch (metier) {
+            case BOULANGER -> f.effet("four") > 0 ? cuire(stockage, 2) : 0;
+            case SCIEUR -> f.effet("scierie") > 0 ? scier(stockage, 5, 16, 128) : 0;
+            default -> 0;
+        };
+    }
+
+    private static int cuire(Container c, int blesParPain) {
+        int pains = Stockage.compter(c, p -> p.is(Items.WHEAT)) / blesParPain;
         int faits = 0;
         for (int i = 0; i < pains; i++) {
             ItemStack reste = Stockage.inserer(c, new ItemStack(Items.BREAD));
             if (!reste.isEmpty()) {
                 break; // coffre plein : le blé attend
             }
-            Stockage.prendre(c, p -> p.is(Items.WHEAT), BLE_PAR_PAIN);
+            Stockage.prendre(c, p -> p.is(Items.WHEAT), blesParPain);
             faits++;
         }
         return faits;
     }
 
-    private static int scier(Container c) {
+    private static int scier(Container c, int parBuche, int lot, int plafond) {
         int faites = 0;
         int buches = 0;
-        for (int i = 0; i < c.getContainerSize() && buches < BUCHES_PAR_FOURNEE; i++) {
+        for (int i = 0; i < c.getContainerSize() && buches < lot; i++) {
             ItemStack pile = c.getItem(i);
             Item planche = pile.isEmpty() ? null : planchesDe(pile.getItem());
             if (planche == null) {
                 continue;
             }
-            while (!pile.isEmpty() && buches < BUCHES_PAR_FOURNEE
-                    && Stockage.compter(c, p -> p.is(planche)) + 4 <= PLANCHES_MAX) {
-                ItemStack reste = Stockage.inserer(c, new ItemStack(planche, 4));
+            while (!pile.isEmpty() && buches < lot
+                    && Stockage.compter(c, p -> p.is(planche)) + parBuche <= plafond) {
+                ItemStack reste = Stockage.inserer(c, new ItemStack(planche, parBuche));
                 if (!reste.isEmpty()) {
-                    return faites; // coffre plein
+                    Stockage.prendre(c, p -> p.is(planche), parBuche - reste.getCount()); // coffre plein : on annule
+                    return faites;
                 }
                 pile.shrink(1);
                 buches++;
-                faites += 4;
+                faites += parBuche;
             }
         }
         if (faites > 0) {

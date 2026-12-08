@@ -8,7 +8,7 @@ import numpy as np
 import creatures as C
 from creatures import PX, Fourrure, Modele, Uni, avec, hexa, rampe
 
-METIERS = ["sans_metier", "bucheron", "fermier", "garde", "macon"]
+METIERS = ["sans_metier", "bucheron", "fermier", "garde", "macon", "boulanger", "scieur", "marchand"]
 
 # Apparences : (peau, cheveux, barbe)
 APPARENCES = [
@@ -25,6 +25,10 @@ TENUES = {
     "fermier": {"tunique": "#6f7a3a", "chausses": "#9c8460", "tablier": "#d8ccae", "col": "#e8dcc0"},
     "garde": {"tunique": "#8a8f96", "chausses": "#3a3a44", "tabard": "#2f4f8a", "embleme": "#e0b84a", "col": "#6a6f78"},
     "macon": {"tunique": "#58697a", "chausses": "#5a4a3a", "tablier": "#7a5232", "col": "#3e4a56"},
+    "boulanger": {"tunique": "#d8d0bc", "chausses": "#6a5a48", "tablier": "#f4f0e6", "col": "#efe8d8", "farine": True},
+    "scieur": {"tunique": "#5e6a44", "chausses": "#4a4234", "tablier": "#6a4a2c", "col": "#c8b890", "sciure": True,
+               "bretelles": "#3a2a1c"},
+    "marchand": {"tunique": "#6e2440", "chausses": "#2a2a3a", "col": "#e8d8b0", "galon": "#d8b04a"},
 }
 
 
@@ -199,6 +203,46 @@ def bottes(couleur="#3a2a20", haut=0.35):
     return f
 
 
+def poudre(couleur, densite, graine):
+    """Farine ou sciure semée sur le vêtement, plus dense en bas."""
+    def f(img, face, W, H, rng):
+        img = img.copy()
+        if face == "dessous":
+            return img
+        r = np.random.default_rng(graine + {"avant": 0, "arriere": 1, "est": 2, "ouest": 3, "dessus": 4}.get(face, 5))
+        yy = np.mgrid[0:H, 0:W][0]
+        m = r.random((H, W)) < densite * (0.4 + yy / max(H, 1))
+        img[m] = img[m] * 0.45 + hexa(couleur) * 0.55
+        return img
+    return f
+
+
+def galon(couleur):
+    """Galon doré : bande verticale au milieu du pourpoint, boutons, ourlet."""
+    def f(img, face, W, H, rng):
+        img = img.copy()
+        r = rampe(couleur)
+        if face == "avant":
+            cx = W // 2
+            img[:, cx - PX // 2 - 1:cx + PX // 2 + 1] = r[3]
+            for y in range(PX, H - PX, 2 * PX):
+                img[y:y + PX // 2 + 1, cx - PX // 2:cx + PX // 2] = r[5]
+        if face in ("avant", "arriere", "est", "ouest"):
+            img[H - PX // 2 - 1:H, :] = r[2]
+        return img
+    return f
+
+
+def bretelles(couleur):
+    def f(img, face, W, H, rng):
+        img = img.copy()
+        if face in ("avant", "arriere"):
+            for x in (W // 4, 3 * W // 4 - PX):
+                img[:int(H * 0.62), x:x + PX] = rampe(couleur)[2]
+        return img
+    return f
+
+
 # ============================================================================================ modèle
 
 def modele(metier, apparence):
@@ -212,8 +256,16 @@ def modele(metier, apparence):
     deco_corps = [encolure(peau, t["col"]), ceinture(0.62)]
     if "carreaux" in t:
         deco_corps.insert(0, carreaux(t["carreaux"]))
+    if "bretelles" in t:
+        deco_corps.append(bretelles(t["bretelles"]))
     if "tablier" in t:
-        deco_corps.append(tablier(t["tablier"], 0.2 if metier == "macon" else 0.5))
+        deco_corps.append(tablier(t["tablier"], {"macon": 0.2, "boulanger": 0.3, "scieur": 0.45}.get(metier, 0.5)))
+    if "galon" in t:
+        deco_corps.append(galon(t["galon"]))
+    if t.get("farine"):
+        deco_corps.append(poudre("#fbf8f0", 0.10, 41))
+    if t.get("sciure"):
+        deco_corps.append(poudre("#d8b878", 0.12, 43))
     if "tabard" in t:
         tunique = Fourrure(t["tunique"], meches=0.02, contraste=0.4)
         deco_corps = [mailles(t["tunique"]), tabard(t["tabard"], t["embleme"]), ceinture(0.62)]
@@ -223,6 +275,12 @@ def modele(metier, apparence):
         jupe_deco.append(tablier(t["tablier"], 0.0))
     if "tabard" in t:
         jupe_deco = [mailles(t["tunique"]), tabard(t["tabard"])]
+    if "galon" in t:
+        jupe_deco.append(galon(t["galon"]))
+    if t.get("farine"):
+        jupe_deco.append(poudre("#fbf8f0", 0.14, 45))
+    if t.get("sciure"):
+        jupe_deco.append(poudre("#d8b878", 0.16, 47))
     jupe = avec(tunique, toutes=jupe_deco)
     manche = avec(tunique, toutes=([carreaux(t["carreaux"])] if "carreaux" in t else [])
                   + ([mailles(t["tunique"])] if metier == "garde" else []) + [main(peau)])
@@ -264,6 +322,21 @@ def modele(metier, apparence):
         lin = avec(Fourrure("#c9b994", meches=0.1, sens="h", contraste=0.4))
         M.cube("coiffe", (-4.5, 30, -4.5), (9, 2, 9), lin)
         M.cube("coiffe", (-4.5, 30, -6.5), (9, 1, 2), lin)
+    elif metier == "boulanger":
+        toile = avec(Fourrure("#f6f2ea", meches=0.08, sens="h", contraste=0.3))
+        M.cube("coiffe", (-4.5, 29.5, -4.5), (9, 2, 9), toile)            # bandeau de la toque
+        M.cube("coiffe", (-5, 31.5, -5), (10, 3, 10), avec(Fourrure("#fbf8f2", meches=0.1, contraste=0.35)))
+    elif metier == "scieur":
+        feutre = avec(Fourrure("#5a4632", meches=0.12, sens="h", contraste=0.4))
+        M.cube("coiffe", (-6, 29.5, -6), (12, 1, 12), feutre)             # bord du chapeau de feutre
+        M.cube("coiffe", (-4.5, 30, -4.5), (9, 3, 9), avec(Fourrure("#5a4632", meches=0.12, sens="h", contraste=0.4),
+                                                             cotes=[ceinture(0.55, "#2e2418", "#2e2418")]))
+        M.cube("coiffe", (4.5, 27, -1), (1, 1, 3), avec(Uni("#c8a060")))  # crayon de charpentier sur l'oreille
+    elif metier == "marchand":
+        velours = avec(Fourrure("#2a3a6a", meches=0.1, contraste=0.4))
+        M.cube("coiffe", (-5.5, 30, -5), (11, 2, 11), velours)             # béret de velours
+        M.cube("coiffe", (3.5, 31, -1), (1, 5, 2), avec(Fourrure("#b83a2a", meches=0.4, sens="v", contraste=0.5)))
+        M.cube("body", (1.5, 10.5, -2.9), (2, 2, 1), avec(Uni("#7a5230")))   # bourse à la ceinture
     else:
         capuche = avec(Fourrure("#8a7a5a", meches=0.1, contraste=0.5))
         M.cube("body", (-4.5, 21, 2), (9, 4, 1), capuche)               # capuche rabattue dans le dos
