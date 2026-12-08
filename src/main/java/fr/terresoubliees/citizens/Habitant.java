@@ -7,6 +7,7 @@ import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.object.PlayState;
 import com.geckolib.constant.DefaultAnimations;
 import com.geckolib.util.GeckoLibUtil;
+import fr.terresoubliees.production.Production;
 import fr.terresoubliees.production.Stockage;
 import fr.terresoubliees.skills.Branche;
 import fr.terresoubliees.skills.ModCompetences;
@@ -233,6 +234,7 @@ public class Habitant extends PathfinderMob implements GeoEntity {
                 sac.setItem(i, Stockage.inserer(stockage, pile));
             }
         }
+        Production.produire(niveau, fondation()); // boulangerie, scierie
     }
 
     // ------------------------------------------------------------------ faim
@@ -266,6 +268,7 @@ public class Habitant extends PathfinderMob implements GeoEntity {
     private boolean manger(ServerLevel niveau) {
         ItemStack repas = Stockage.prendre(sac, Stockage::nourriture, 1);
         if (repas.isEmpty()) {
+            Production.produire(niveau, fondation()); // la boulangerie cuit le blé avant le repas
             Container stockage = Stockage.autour(niveau, village);
             if (stockage != null) {
                 repas = Stockage.prendre(stockage, Stockage::nourriture, 1);

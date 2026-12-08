@@ -33,7 +33,7 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
  */
 public final class Plan {
     /** Plans connus, dans l'ordre d'affichage. */
-    public static final List<String> TOUS = List.of("chaumiere", "grenier", "tour_de_guet", "puits", "forge");
+    public static final List<String> TOUS = List.of("chaumiere", "grenier", "tour_de_guet", "puits", "forge", "boulangerie", "scierie", "etal");
 
     private static final Map<String, Plan> CACHE = new HashMap<>();
 

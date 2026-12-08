@@ -39,7 +39,11 @@ def sous_transparent(rgb, alpha, sombre=0.22):
 
 
 def herbe_dessus():
-    return calibrer(M.herbe_dessus(61), moyenne=0.60)
+    """Herbe en petites touffes bombées : relief lisible sans motif qui se répète."""
+    from base import ombrage
+    d = M.domes(71, 30, (7, 11))
+    s = ombrage(4.0 * d, 1.0, (3.0, 0.08), 0.0) * (0.55 + 0.45 * (0.55 + 0.6 * d))
+    return calibrer(M.herbe_dessus(61) * s[..., None], moyenne=0.60)
 
 
 def herbe_cote_parts():
@@ -77,14 +81,15 @@ def chemin_cote():
     return c * haut[..., None] + t * (1 - haut[..., None])
 
 
-def feuilles(graine, taille, nb, moyenne=0.55):
-    c, a = M.feuillage(graine, nb=nb, taille=taille, carte=bruit(graine + 7, 1.8))
+def feuilles(graine, moyenne=0.55, **reglages):
+    """Feuillage en touffes bombées (voir matieres.feuillage_touffes)."""
+    c, a = M.feuillage_touffes(graine, **reglages)
     c = calibrer(c, a, moyenne)
     return sous_transparent(c, a), a
 
 
 def aiguilles():
-    c, a = M.aiguilles(341, 300)
+    c, a = M.aiguilles_touffes(341)
     return sous_transparent(calibrer(c, a, 0.55), a), a
 
 
@@ -199,11 +204,13 @@ def catalogue():
     c["birch_log"] = lambda: M.ecorce_bouleau(311)
     c["birch_log_top"] = lambda: M.cernes(321, M.ecorce_bouleau(311), ("#d2b98a", "#e0caa0"))
     c["birch_planks"] = lambda: M.planches(97, "bouleau")
-    c["oak_leaves"] = lambda: feuilles(121, (4.0, 8.0), 560)
-    c["birch_leaves"] = lambda: feuilles(131, (3.0, 5.5), 900, 0.6)
-    c["dark_oak_leaves"] = lambda: feuilles(141, (4.5, 8.5), 680, 0.5)
-    c["jungle_leaves"] = lambda: feuilles(151, (7.0, 13.0), 300)
-    c["acacia_leaves"] = lambda: feuilles(161, (2.5, 5.0), 950)
+    c["oak_leaves"] = lambda: feuilles(121, touffes=14, rayon=(17, 26), nb=1500, trous=0.12)
+    c["birch_leaves"] = lambda: feuilles(131, 0.6, touffes=20, rayon=(12, 18), taille=(2.5, 4.5), nb=2300,
+                                         trous=0.16)
+    c["dark_oak_leaves"] = lambda: feuilles(141, 0.5, touffes=11, rayon=(20, 30), taille=(4.0, 7.5), nb=1400,
+                                            trous=0.08)
+    c["jungle_leaves"] = lambda: feuilles(151, touffes=10, rayon=(20, 30), taille=(6.0, 11.0), nb=520, trous=0.12)
+    c["acacia_leaves"] = lambda: feuilles(161, touffes=18, rayon=(11, 17), taille=(2.5, 4.5), nb=2100, trous=0.2)
     c["spruce_leaves"] = aiguilles
     c["oak_door_bottom"] = lambda: porte(False)
     c["oak_door_top"] = lambda: porte(True)

@@ -1,4 +1,4 @@
-# Guide de la version d'essai 0.2.2
+# Guide de la version d'essai 0.2.3
 
 Ce guide permet de tout essayer en une heure environ. Les tests automatiques passent sur un serveur, mais l'affichage
 (textures, animations, écrans) ne se vérifie qu'en jouant : notez ce qui vous gêne au fil du guide.
@@ -6,7 +6,7 @@ Ce guide permet de tout essayer en une heure environ. Les tests automatiques pas
 ## 1. Installer
 
 1. Installer **Minecraft Java 26.3** et **NeoForge 26.3** (installateur sur neoforged.net, profil « NeoForge »).
-2. Copier `terresoubliees-0.2.2.jar` dans le dossier `mods` du jeu
+2. Copier `terresoubliees-0.2.3.jar` dans le dossier `mods` du jeu
    (Windows : `%appdata%\.minecraft\mods`).
    Ou bien : importer `TerresOubliees.mrpack` dans **Modrinth App** ou **Prism Launcher**, qui installent tout seuls.
 3. Lancer le jeu. Le pack **« Terres Oubliées — Rustique »** s'active au premier lancement : il habille aussi
@@ -41,7 +41,7 @@ travailler (sa fiche l'indique en rouge).
 ## 4. Construire avec un plan
 
 1. Fabriquer un plan : 2 papiers + 1 charbon + torchis (maison à colombages), blé (grange), moellons (tour de guet),
-   seau (puits) ou lingot de fer (forge).
+   seau (puits), lingot de fer (forge), brique (boulangerie), hache en fer (scierie) ou émeraude (étal de marché).
 2. Se placer **là où sera la porte**, regarder vers l'endroit où la maison doit s'étendre, et faire
    **clic droit sur le sol** avec le plan (à moins de 32 blocs de la pierre de fondation).
 3. Le chat affiche la **liste des matériaux** : les mettre dans le coffre du village.
@@ -55,7 +55,12 @@ Raccourcis (commandes) :
 
 Chaque **maison à colombages** ajoute 2 places, la **tour de guet** 1 place ; la **grange** fait manger deux fois moins.
 Le **puits** soigne peu à peu les habitants blessés ; avec une **forge**, le maçon bâtit 1,5 fois plus vite.
-Noms des plans pour la commande : `chaumiere`, `grenier`, `tour_de_guet`, `puits`, `forge`.
+La **boulangerie** change le blé du coffre en pain (3 → 1) ; la **scierie** scie les bûches du coffre en planches
+(1 → 4, jusqu'à 64 de chaque bois) ; avec un **étal de marché**, recruter coûte un pain de moins. Les ateliers
+travaillent quand un habitant dépose sa récolte ou prend son repas, ou tout de suite avec
+`/village produire <pierre>`.
+Noms des plans pour la commande : `chaumiere`, `grenier`, `tour_de_guet`, `puits`, `forge`, `boulangerie`,
+`scierie`, `etal`.
 Les poutres des colombages se fabriquent avec 2 bûches (bloc « Poutre de chêne »).
 Le village passe **hameau** avec 2 bâtiments et 5 habitants.
 

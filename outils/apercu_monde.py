@@ -136,11 +136,11 @@ def _rot_boite(b, facing):
 def textures_bloc(n, p):
     """(dessus, dessous, côté) d'un bloc plein."""
     base = n
-    for suf in ("_escalier", "_dalle", "_stairs", "_slab"):
+    for suf in ("_escalier", "_dalle", "_stairs", "_slab", "_wall"):
         if base.endswith(suf):
             base = base[: -len(suf)]
     alias = {"stone_brick": "stone_bricks", "cobblestone_wall": "cobblestone", "spruce": "spruce_planks",
-             "oak": "oak_planks", "mossy_cobblestone": "mossy_cobblestone"}
+             "oak": "oak_planks", "mossy_cobblestone": "mossy_cobblestone", "brick": "bricks"}
     base = alias.get(base, base)
     if not any((d / f"{base}.png").exists() for d in DOSSIERS) and any((d / f"{base}_planks.png").exists() for d in DOSSIERS):
         base = base + "_planks"
@@ -160,6 +160,11 @@ def textures_bloc(n, p):
         "smithing_table": ("smithing_table_top", "smithing_table_bottom", "smithing_table_front"),
         "fonderie": ("fonderie_dessus", "moellons", "fonderie_cote"),
         "anvil": ("smooth_stone", "smooth_stone", "smooth_stone"),
+        "pumpkin": ("pumpkin_top", "pumpkin_top", "pumpkin_side"),
+        "melon": ("melon_top", "melon_top", "melon_side"),
+        "composter": ("spruce_planks", "spruce_planks", "spruce_planks"),
+        "stonecutter": ("smooth_stone", "smooth_stone", "smooth_stone_slab_side"),
+        "cake": ("cake_top", "cake_bottom", "cake_side"),
     }
     if base in speciaux:
         return speciaux[base]
@@ -188,6 +193,12 @@ def elements(etat, voisin=None):
                                            "est": bout, "ouest": bout}, {})]
         return [((0, 0, 0, 1, 1, 1), {"dessus": ecorce, "dessous": ecorce, "nord": bout, "sud": bout,
                                        "est": ecorce, "ouest": ecorce}, {})]
+    if n == "cake":
+        return [((1 / 16, 0, 1 / 16, 15 / 16, 0.5, 15 / 16), plein, {})]
+    if n == "stonecutter":
+        return [((0, 0, 0, 1, 9 / 16, 1), plein, {})]
+    if n.endswith("_wall") and n not in ("wall_torch",):
+        return [((0.25, 0, 0.25, 0.75, 1, 0.75), plein, {})]
     if "stairs" in n or "escalier" in n:
         if p.get("half", "bottom") == "bottom":
             bs = [(0, 0, 0, 1, 0.5, 1), _rot_boite((0, 0.5, 0, 1, 1, 0.5), f)]

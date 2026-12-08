@@ -230,7 +230,7 @@ locate structure terresoubliees:cercle_de_pierres
 locate structure terresoubliees:campement_abandonne
 
 # Village : un maçon bâtit une chaumière, un fermier récolte, un garde tue un zombie.
-forceload add 208 200 239 239
+forceload add 200 200 247 247
 attendre 3
 fill 204 229 200 243 229 243 minecraft:grass_block
 fill 204 230 200 243 246 243 minecraft:air
@@ -288,6 +288,21 @@ execute if block 230 229 236 minecraft:water run say Puits OK
 village chantier 220 230 220 forge 234 230 228 north
 village terminer 220 230 220
 execute if block 232 230 224 terresoubliees:fonderie run say Forge OK
+village chantier 220 230 220 boulangerie 211 230 215 north
+village terminer 220 230 220
+execute if block 209 230 212 minecraft:smoker run say Boulangerie OK
+village chantier 220 230 220 scierie 221 230 241 north
+village terminer 220 230 220
+execute if block 221 230 237 minecraft:stonecutter run say Scierie OK
+village chantier 220 230 220 etal 237 230 241 north
+village terminer 220 230 220
+execute if block 237 232 239 minecraft:red_wool run say Etal OK
+item replace block 221 230 220 container.20 with minecraft:wheat 6
+item replace block 221 230 220 container.21 with minecraft:oak_log 4
+village produire 220 230 220
+execute store result score #pain test if items block 221 230 220 container.* minecraft:bread
+execute if score #pain test matches 18.. run say Fournee OK
+execute if items block 221 230 220 container.* minecraft:oak_planks run say Sciage OK
 help competences
 help village
 

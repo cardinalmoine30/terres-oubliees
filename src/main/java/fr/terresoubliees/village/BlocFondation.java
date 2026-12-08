@@ -107,6 +107,9 @@ public class BlocFondation extends Block implements EntityBlock {
             return;
         }
         int cout = ModCompetences.coutRecrutement(joueur);
+        if (f.effet("marche") > 0) {
+            cout = Math.max(1, cout - 1); // le marché attire les voyageurs : un pain de moins
+        }
         if (pain.getCount() < cout && !joueur.getAbilities().instabuild) {
             joueur.sendSystemMessage(Component.translatable("message.terresoubliees.village.prix", cout)
                     .withStyle(ChatFormatting.RED));

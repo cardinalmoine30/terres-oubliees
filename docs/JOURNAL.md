@@ -307,3 +307,22 @@ Demande du joueur : « encore davantage de production sur les graphismes ».
 **Tests** : serveur de test 26.3 : le puits et la forge sont bâtis par `/village chantier` + `/village terminer`
 (eau du puits et fonderie vérifiées), en plus de tous les tests précédents.
 
+---
+
+## 0.2.3 — boulangerie, scierie, marché, feuillage
+
+Suite de la demande « encore davantage de production sur les graphismes ».
+
+**Travail effectué**
+- Trois plans (`outils/batiments.py`) : boulangerie (four bombé en briques, comptoir et gâteau), scierie (hangar
+  de charpente, banc de sciage), étal de marché (auvent rayé), avec icônes et recettes.
+- Ateliers (`production/Production.java`) : effet « four » (3 blés → 1 pain), effet « scierie » (bûches →
+  planches, plafond de 64), effet « marché » (recrutement moins cher). Ils tournent au dépôt d'une récolte, avant
+  un repas, ou avec `/village produire`.
+- Pack Rustique : feuillage en touffes bombées (`matieres.feuillage_touffes`, `aiguilles_touffes`), herbe en
+  petites touffes, nouvelles textures de citrouille, melon, gâteau et laine (16 couleurs).
+- Aperçus : vue d'ensemble du village avec arbres, vues de face des ateliers.
+
+**Tests** : sur le serveur de test 26.3, les trois ateliers sont bâtis par `/village chantier` +
+`/village terminer`, puis `/village produire` change 6 blés en pain et 4 bûches de chêne en planches.
+

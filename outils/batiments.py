@@ -520,7 +520,199 @@ def forge():
     return g.plan((3, 1, Z1), "Forge", "Smithy", {"atelier": 1})
 
 
-PLANS = {"chaumiere": maison, "grenier": grange, "tour_de_guet": tour, "puits": puits, "forge": forge}
+# ============================================================================================ boulangerie
+
+BRIQUES = "minecraft:bricks"
+
+
+def boulangerie():
+    """Boulangerie : rez-de-chaussée de pierre, pignon à colombages sur la rue, comptoir ouvert sous un auvent avec
+    un gâteau en vitrine, et le grand four à pain en briques bombé contre le mur ouest, avec sa cheminée."""
+    g = Grille("boulangerie")
+    X0, X1, Z0, Z1 = 0, 6, 0, 6
+    g.boite(X0, 0, Z0, X1, 0, Z1, MOELLONS)
+    for x in range(X0 + 1, X1):
+        for z in range(Z0 + 1, Z1):
+            g.pose(x, 0, z, PLANCHER)
+    g.vider(X0 + 1, 1, Z0 + 1, X1 - 1, 4, Z1 - 1)
+    g.murs(X0, Z0, X1, Z1, 1, 3, MOELLONS)
+    for x, z in ((X0, Z0), (X1, Z0), (X0, Z1), (X1, Z1)):
+        for y in range(1, 5):
+            g.pose(x, y, z, poutre())
+    # Sablière : poutres qui ceinturent le haut des murs
+    for x in range(X0 + 1, X1):
+        g.pose(x, 4, Z0, poutre("x"))
+        g.pose(x, 4, Z1, poutre("x"))
+    for z in range(Z0 + 1, Z1):
+        g.pose(X0, 4, z, poutre("z"))
+        g.pose(X1, 4, z, poutre("z"))
+    # Façade : fenêtre, porte, comptoir ouvert
+    g.pose(1, 2, Z1, vitre("x"))
+    porte(g, 2, 1, Z1, "south")
+    for x in (4, 5):
+        g.pose(x, 1, Z1, dalle("spruce_slab", "top"))
+        g.pose(x, 2, Z1, VIDE)
+    g.pose(4, 2, Z1, etat("cake", bites="0"))
+    for x in range(2, X1 + 2):
+        g.pose(x, 3, Z1 + 1, bardeau("south"))
+    g.pose(X1 + 1, 1, Z1 + 1, "minecraft:hay_block")
+    g.pose(X1 + 1, 2, Z1 + 1, etat("barrel", facing="up", open="false"))
+    g.pose(X1, 2, 3, vitre("z"))
+    g.pose(3, 2, Z0, vitre("x"))
+
+    def pignon(x, e):
+        if x == 3:
+            return poutre()
+        if e == 0:
+            return TORCHIS if x in (1, 5) else CROIX
+        return CROIX if e == 1 else TORCHIS
+    toit_pignon(g, X0, X1, Z0, Z1, 5, pignon)
+    # Four à pain bombé contre le mur ouest (gueule = fumoir tourné vers l'intérieur)
+    for z in range(1, 6):
+        for x in (-3, -2, -1):
+            g.pose(x, 0, z, MOELLONS)
+    for z in range(2, 5):
+        for x in (-3, -2, -1):
+            g.pose(x, 1, z, BRIQUES)
+            g.pose(x, 2, z, BRIQUES)
+    for z in range(2, 5):
+        g.pose(-3, 3, z, escalier("brick_stairs", "east"))
+        g.pose(-1, 3, z, escalier("brick_stairs", "west"))
+    g.pose(-2, 3, 2, escalier("brick_stairs", "south"))
+    g.pose(-2, 3, 4, escalier("brick_stairs", "north"))
+    for y in range(3, 8):
+        g.pose(-2, y, 3, BRIQUES)
+    g.pose(-2, 8, 3, etat("campfire", facing="north", lit="true", signal_fire="false", waterlogged="false"))
+    for z in (1, 5):  # bûches de fournil rangées de part et d'autre du four
+        g.pose(-2, 1, z, etat("oak_log", axis="x"))
+        g.pose(-1, 1, z, etat("oak_log", axis="x"))
+    g.pose(X0, 1, 3, etat("smoker", facing="east", lit="true"))
+    g.pose(X0, 2, 3, MOELLONS)
+    # Intérieur : pétrin, sacs de farine (bottes de foin), tonneaux, lanterne
+    g.pose(1, 1, 1, "minecraft:crafting_table")
+    g.pose(2, 1, 1, etat("barrel", facing="up", open="false"))
+    g.pose(5, 1, 1, "minecraft:hay_block")
+    g.pose(5, 2, 1, "minecraft:hay_block")
+    g.pose(4, 1, 1, "minecraft:hay_block")
+    g.pose(5, 1, 3, etat("composter", level="0"))
+    g.pose(1, 1, 5, etat("barrel", facing="up", open="false"))
+    g.pose(3, 3, 3, lanterne())
+    fleurs(g, [0], Z1 + 1, 1, 61)
+    return g.plan((2, 1, Z1), "Boulangerie", "Bakery", {"four": 1})
+
+
+# ============================================================================================ scierie
+
+def scierie():
+    """Scierie : grand hangar de charpente ouvert sur trois côtés, banc de sciage (tailleur de pierre entre deux
+    bûches écorcées), piles de grumes, planches empilées, mur du fond en planches, toit de bardeaux."""
+    g = Grille("scierie")
+    X0, X1, Z0, Z1 = 0, 6, 0, 8
+    g.boite(X0, 0, Z0, X1, 0, Z1, "minecraft:coarse_dirt")
+    for x in range(X0, X1 + 1):
+        for z in range(Z0, Z1 + 1):
+            if (x + z) % 3 == 0:
+                g.pose(x, 0, z, "minecraft:gravel")
+    for z in range(Z0, Z1 + 1):
+        g.pose(X0, 0, z, MOELLONS)
+        g.pose(X1, 0, z, MOELLONS)
+    g.vider(X0, 1, Z0, X1, 6, Z1)
+    # Poteaux et sablières
+    for x in (X0, X1):
+        for z in (Z0, 4, Z1):
+            for y in range(1, 4):
+                g.pose(x, y, z, poutre())
+        for z in range(Z0, Z1 + 1):
+            g.pose(x, 4, z, poutre("z"))
+    for x in range(X0 + 1, X1):
+        g.pose(x, 4, Z0, poutre("x"))
+        g.pose(x, 4, Z1, poutre("x"))
+    # Liens d'angle (escaliers renversés sous les sablières)
+    for z in (1, 3, 5, 7):
+        g.pose(X0, 3, z, escalier("spruce_stairs", "north" if z in (1, 5) else "south", "top"))
+        g.pose(X1, 3, z, escalier("spruce_stairs", "north" if z in (1, 5) else "south", "top"))
+    # Mur du fond en planches
+    for x in range(X0 + 1, X1):
+        for y in range(1, 4):
+            g.pose(x, y, Z0, "minecraft:spruce_planks" if y < 3 else etat("spruce_log", axis="x"))
+
+    def pignon(x, e):
+        if e == 0:
+            return poutre("x")
+        return "minecraft:spruce_planks" if x != 3 else poutre()
+    toit_pignon(g, X0, X1, Z0, Z1, 5, pignon)
+    for x in range(X0 + 1, X1):  # pignon avant ouvert : on garde la charpente, pas de planches
+        for y in range(5, 8):
+            if g.b.get((x, y, Z1), "").startswith("minecraft:spruce_planks"):
+                g.pose(x, y, Z1, VIDE)
+    # Banc de sciage au centre : bûche écorcée — scie — bûche écorcée
+    g.pose(3, 1, 2, etat("stripped_spruce_log", axis="z"))
+    g.pose(3, 1, 3, etat("stripped_spruce_log", axis="z"))
+    g.pose(3, 1, 4, etat("stonecutter", facing="south"))
+    g.pose(3, 1, 5, etat("stripped_spruce_log", axis="z"))
+    g.pose(3, 1, 6, etat("stripped_spruce_log", axis="z"))
+    g.pose(3, 3, 4, lanterne())
+    # Grumes empilées contre le côté ouest, planches côté est
+    for z in range(1, 4):
+        g.pose(1, 1, z, etat("spruce_log", axis="z"))
+        g.pose(1, 2, z, etat("spruce_log", axis="z"))
+    for z in range(5, 8):
+        g.pose(1, 1, z, etat("oak_log", axis="z"))
+    g.pose(1, 2, 6, etat("oak_log", axis="z"))
+    for z in (5, 6):
+        g.pose(5, 1, z, "minecraft:spruce_planks")
+        g.pose(5, 2, z, dalle("spruce_slab"))
+    g.pose(5, 1, 7, "minecraft:oak_planks")
+    g.pose(5, 1, 1, etat("barrel", facing="up", open="false"))
+    g.pose(5, 1, 2, "minecraft:crafting_table")
+    # Billot dehors
+    g.pose(X1 + 1, 0, Z1 + 1, "minecraft:coarse_dirt")
+    g.pose(X1 + 1, 1, Z1 + 1, etat("oak_log", axis="y"))
+    for z in range(Z1 - 2, Z1 + 1):
+        g.pose(X0 - 1, 1, z, etat("spruce_log", axis="z"))
+        g.pose(X0 - 1, 0, z, "minecraft:coarse_dirt")
+    return g.plan((3, 1, Z1), "Scierie", "Sawmill", {"scierie": 1})
+
+
+# ============================================================================================ étal de marché
+
+def etal():
+    """Étal de marché : quatre poteaux, auvent de toile rayée rouge et blanche, comptoir, caisses de citrouilles
+    et de melons, tonneaux, lanterne."""
+    g = Grille("etal")
+    X0, X1, Z0, Z1 = 0, 4, 0, 3
+    for x in range(X0, X1 + 1):
+        for z in range(Z0, Z1 + 2):
+            g.pose(x, 0, z, PLANCHER if z <= Z1 else "minecraft:dirt_path")
+    for x in (X0, X1):
+        for y in range(1, 4):
+            g.pose(x, y, Z0, poutre())
+        for y in range(1, 3):
+            g.pose(x, y, Z1, poutre())
+    toile = lambda x: "minecraft:red_wool" if x % 2 == 0 else "minecraft:white_wool"
+    for x in range(X0 - 1, X1 + 2):
+        g.pose(x, 4, Z0, toile(x))
+        g.pose(x, 4, Z0 + 1, toile(x))
+        g.pose(x, 3, Z0 + 2, toile(x))
+        g.pose(x, 3, Z1, toile(x))
+    # Comptoir et marchandises
+    for x in range(X0 + 1, X1):
+        g.pose(x, 1, Z1, dalle("spruce_slab", "top"))
+    g.pose(1, 2, Z1, "minecraft:melon")
+    g.pose(3, 2, Z1, "minecraft:pumpkin")
+    g.pose(1, 1, Z0, etat("barrel", facing="up", open="false"))
+    g.pose(2, 1, Z0, "minecraft:hay_block")
+    g.pose(3, 1, Z0, etat("barrel", facing="up", open="false"))
+    g.pose(3, 2, Z0, "minecraft:pumpkin")
+    g.pose(1, 1, 1, "minecraft:melon")
+    g.pose(2, 3, 1, lanterne())
+    g.pose(X1 + 1, 1, Z0, etat("barrel", facing="up", open="false"))
+    g.pose(X1 + 1, 1, Z0 + 1, "minecraft:pumpkin")
+    return g.plan((2, 1, Z1 + 1), "Étal de marché", "Market Stall", {"marche": 1})
+
+
+PLANS = {"chaumiere": maison, "grenier": grange, "tour_de_guet": tour, "puits": puits, "forge": forge,
+         "boulangerie": boulangerie, "scierie": scierie, "etal": etal}
 
 
 # ============================================================================================ structures

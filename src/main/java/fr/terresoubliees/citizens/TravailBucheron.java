@@ -1,5 +1,6 @@
 package fr.terresoubliees.citizens;
 
+import fr.terresoubliees.production.Production;
 import fr.terresoubliees.production.Stockage;
 import java.util.EnumSet;
 import java.util.HashMap;
@@ -175,6 +176,7 @@ public class TravailBucheron extends Goal {
                 habitant.sac().setItem(i, Stockage.inserer(stockage, pile));
             }
         }
+        Production.produire(niveau, habitant.fondation()); // la scierie débite les bûches en planches
     }
 
     // ------------------------------------------------------------------ outils

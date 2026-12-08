@@ -428,6 +428,89 @@ def feuillage(graine=121, nb=520, taille=(4.0, 8.0), carte=None, couleurs=None):
     return np.clip(val, 0, 1), alpha
 
 
+def domes(graine, touffes, rayon):
+    """Champ de dômes raccordables (hauteur 0..~1) : la forme des touffes de feuillage."""
+    rng = np.random.default_rng(graine)
+    xx, yy = grille()
+    dome = np.zeros((N, N))
+    for _ in range(touffes):
+        cx, cy = rng.random(2) * N
+        r = rng.uniform(*rayon)
+        dx = (xx - cx + N / 2) % N - N / 2
+        dy = (yy - cy + N / 2) % N - N / 2
+        dome = np.maximum(dome, np.sqrt(np.clip(1 - (dx ** 2 + dy ** 2) / r ** 2, 0, 1)) * rng.uniform(0.85, 1.15))
+    return dome
+
+
+def aiguilles_touffes(graine=341, nb=420, touffes=13, rayon=(16.0, 24.0), trous=0.14):
+    """Rameaux d'épicéa regroupés en touffes éclairées, creux sombres et quelques trous."""
+    c, a = aiguilles(graine, nb)
+    dome = domes(graine + 50, touffes, rayon)
+    v = np.where(a > 0, c[..., 0], 0.30 + 0.06 * bruit(graine + 51, 1.0))
+    s = ombrage(5.0 * dome + 0.8 * a, 1.1, (3.0, 0.10), 0.3)
+    v = v * s * (0.42 + 0.66 * dome)
+    creux = 1 - lisse(0.0, 0.35, dome)
+    alpha = np.where((creux > 1 - trous) & (a == 0), 0.0, 1.0)
+    return np.clip(np.dstack([v] * 3), 0, 1), alpha
+
+
+def feuillage_touffes(graine=121, touffes=12, rayon=(16.0, 24.0), taille=(3.5, 6.5), nb=900, trous=0.22,
+                      couleurs=None):
+    """Feuillage en touffes : des bouquets bombés éclairés en haut à gauche, faits de petites feuilles ovales,
+    séparés par des creux sombres où s'ouvrent quelques trous. Plus lisible que des feuilles semées au hasard."""
+    dome = domes(graine, touffes, rayon)
+    rng = np.random.default_rng(graine + 1)
+    # feuilles posées sur les dômes (z-buffer), les plus hautes devant
+    val = np.zeros((N, N))
+    hh = np.full((N, N), -1e9)
+    pose = 0
+    essais = 0
+    while pose < nb and essais < nb * 20:
+        essais += 1
+        px, py = rng.random(2) * N
+        d0 = dome[int(py) % N, int(px) % N]
+        if d0 < 0.12 and rng.random() > 0.15:
+            continue
+        pose += 1
+        L = rng.uniform(*taille)
+        W = L * rng.uniform(0.42, 0.6)
+        a = rng.uniform(0, np.pi)
+        x0, x1 = int(px - L - 1), int(px + L + 2)
+        y0, y1 = int(py - L - 1), int(py + L + 2)
+        ys = np.arange(y0, y1) % N
+        xs = np.arange(x0, x1) % N
+        gx, gy = np.meshgrid(np.arange(x0, x1) - px, np.arange(y0, y1) - py)
+        u = gx * np.cos(a) + gy * np.sin(a)
+        v = -gx * np.sin(a) + gy * np.cos(a)
+        dedans = (np.abs(u) < L) & (np.abs(v) / W < np.clip(1 - (u / L) ** 2, 0, 1) ** 0.7)
+        bombe = np.sqrt(np.clip(1 - (u / L) ** 2 - (v / W) ** 2, 0, 1))
+        z = 6.0 * d0 + 1.2 * bombe + rng.normal(0, 0.15)
+        sub = hh[np.ix_(ys, xs)]
+        maj = dedans & (z > sub)
+        ton = np.clip(0.62 + rng.normal(0, 0.07), 0.4, 0.85)
+        nerv = lisse(0.16, 0.0, np.abs(v / W)) * (np.abs(u) < 0.8 * L)
+        bloc = val[np.ix_(ys, xs)]
+        bloc[maj] = (ton * (1 - 0.10 * nerv))[maj]
+        val[np.ix_(ys, xs)] = bloc
+        sub[maj] = z[maj]
+        hh[np.ix_(ys, xs)] = sub
+    couvert = hh > -1e8
+    fond = 6.0 * dome - 1.5
+    h = np.where(couvert, hh, fond)
+    s = ombrage(h, 1.25, (3.0, 0.10), 0.35)
+    prof = np.clip(dome, 0, 1)
+    v = np.where(couvert, val, 0.34 + 0.08 * bruit(graine + 5, 1.0)) * s * (0.40 + 0.70 * prof)
+    # trous : dans les creux les plus profonds entre les touffes
+    creux = (1 - lisse(0.0, 0.35, dome)) * (0.6 + 0.4 * (bruit(graine + 3, 1.2) > 0))
+    alpha = np.where(creux > 1 - trous, 0.0, 1.0)
+    if couleurs is None:
+        rgb = np.dstack([v, v, v])
+    else:
+        teinte = hexa(couleurs[0])
+        rgb = v[..., None] * teinte[None, None, :] / max(teinte.mean(), 1e-6)
+    return np.clip(rgb, 0, 1), alpha
+
+
 # ---------------------------------------------------------------------------------------------- construction
 
 def torchis(graine=131, teinte="#d9cfb8"):

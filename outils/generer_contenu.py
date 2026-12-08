@@ -141,6 +141,18 @@ DESSINS_PLANS = {
     + _ligne([(11, 9), (8, 16), (11, 23), (11, 9)]) + _ligne([(13, 16), (16, 16)]),
     "forge": _ligne([(23, 8), (14, 8), (9, 15), (14, 22), (23, 22), (23, 8)]) + _ligne([(23, 11), (17, 11), (17, 19), (23, 19)])
     + _ligne([(13, 19), (6, 19), (6, 21), (12, 21)]) + _ligne([(21, 13), (20, 14), (20, 16), (21, 17)]),
+    # maison + four bombé et sa cheminée à gauche
+    "boulangerie": _ligne([(23, 12), (15, 12), (10, 18), (15, 24), (23, 24), (23, 12)]) + _ligne([(23, 16), (19, 16), (19, 18), (23, 18)])
+    + _ligne([(23, 6), (19, 6), (17, 8), (17, 10), (19, 11), (23, 11)]) + _ligne([(17, 8), (11, 8), (11, 9), (17, 9)])
+    + _ligne([(21, 8), (21, 9)]),
+    # hangar ouvert + lame de scie circulaire
+    "scierie": _ligne([(23, 8), (14, 8), (8, 16), (14, 24), (23, 24)]) + _ligne([(14, 8), (14, 24)]) + _ligne([(23, 8), (23, 24)])
+    + _ligne([(14, 12), (23, 12)]) + _ligne([(14, 20), (23, 20)])
+    + _ligne([(17, 16), (18, 14), (20, 14), (21, 16), (20, 18), (18, 18), (17, 16)]) + _ligne([(19, 16), (19, 16)]),
+    # étal : auvent rayé, poteaux, comptoir
+    "etal": _ligne([(12, 8), (9, 11), (9, 21), (12, 24), (12, 8)]) + _ligne([(9, 13), (12, 13)]) + _ligne([(9, 17), (12, 17)])
+    + _ligne([(9, 21), (12, 21)]) + _ligne([(12, 10), (23, 10)]) + _ligne([(12, 22), (23, 22)])
+    + _ligne([(18, 10), (18, 22)]) + _ligne([(16, 13), (17, 14)]) + _ligne([(16, 18), (17, 19)]),
 }
 
 
@@ -202,7 +214,8 @@ def generer(racine: Path):
         lang_fr[f"plan.{MODID}.{nom}"] = p["titre"]["fr"]
         lang_en[f"plan.{MODID}.{nom}"] = p["titre"]["en"]
     cles = {"chaumiere": q("torchis"), "grenier": "minecraft:wheat", "tour_de_guet": q("moellons"),
-            "puits": "minecraft:bucket", "forge": "minecraft:iron_ingot"}
+            "puits": "minecraft:bucket", "forge": "minecraft:iron_ingot", "boulangerie": "minecraft:brick",
+            "scierie": "minecraft:iron_axe", "etal": "minecraft:emerald"}
     for nom, cle in cles.items():
         ecrire(data / "recipe" / f"plan_{nom}.json", {
             "type": "minecraft:crafting_shapeless", "category": "misc",

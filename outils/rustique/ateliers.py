@@ -634,4 +634,119 @@ def catalogue():
     for ess, g in (("spruce", 1140), ("birch", 1150), ("dark_oak", 1160)):
         c[f"{ess}_door_bottom"] = (lambda e=ess, g=g: porte_essence(e, False, g))
         c[f"{ess}_door_top"] = (lambda e=ess, g=g: porte_essence(e, True, g))
+    c.update(catalogue_marche())
+    return c
+
+
+# ---------------------------------------------------------------------------------------------- marché
+
+def laine(teinte, graine):
+    """Laine : mailles tricotées en petits chevrons, fibres douces."""
+    c = np.broadcast_to(hexa(teinte), (N, N, 3)).copy()
+    maille = np.abs(((XX % 16) - 8)) * 0.5 + (YY % 10)
+    rang = (YY // 10) % 2
+    chevron = np.sin((YY + np.abs((XX % 16) - 8)) * np.pi / 5.0)
+    h = 1.2 * chevron + 0.5 * bruit(graine, 1.2) + 0.3 * rang
+    c = M.valeur(c, bruit(graine + 1, 0.9), 0.06)
+    c = M.valeur(c, bruit(graine + 2, 2.0, fmin=2), 0.05)
+    return M.finir(c, h, contraste=0.7, ao=(2, 0.12), cavite=0.15, portee=None)
+
+
+def citrouille(face):
+    """Citrouille : côtes bombées orange, sillons sombres ; dessus avec le pédoncule."""
+    if face == "top":
+        dx, dy = XX - 64, YY - 64
+        ang = np.arctan2(dy, dx)
+        r = np.hypot(dx, dy)
+        cote = np.cos(ang * 10)
+        c = np.broadcast_to(hexa("#d0761e"), (N, N, 3)).copy()
+        c = M.valeur(c, bruit(990, 1.5), 0.06)
+        h = 2.0 * np.clip(cote, -0.4, 1) - 0.02 * r
+        tige = r < 14
+        c = np.where(tige[..., None], hexa("#6b5a2a") * (1 + 0.15 * bruit(991, 1.0))[..., None], c)
+        h = np.where(tige, 4.0 - 0.15 * r, h)
+        return M.finir(c, h, contraste=1.0, ao=(3, 0.15), cavite=0.3, portee=(4, 0.1))
+    phase = (XX + 3.0 * np.sin(YY / N * np.pi)) / N * 3 * 2 * np.pi
+    cote = np.cos(phase)
+    c = np.broadcast_to(hexa("#d27a20"), (N, N, 3)).copy()
+    c = c * (0.80 + 0.22 * cote)[..., None]
+    c = M.valeur(c, bruit(992, 1.6), 0.05)
+    c = M.valeur(c, bruit(993, 0.8), 0.04)
+    sillon = lisse(-0.80, -0.99, cote)
+    c = c * (1 - 0.40 * sillon[..., None])
+    h = 2.2 * cote + 0.4 * bruit(994, 1.4)
+    return M.finir(c, h, contraste=1.0, ao=(3, 0.12), cavite=0.25, portee=None)
+
+
+def melon(face):
+    """Melon : vert sombre zébré de bandes claires sinueuses."""
+    if face == "top":
+        dx, dy = XX - 64, YY - 64
+        ang = np.arctan2(dy, dx)
+        r = np.hypot(dx, dy)
+        bande_ = np.cos(ang * 8 + 0.04 * r) > 0.55
+        c = np.where(bande_[..., None], hexa("#8bb448"), hexa("#3f6b22"))
+        c = M.valeur(c, bruit(995, 1.5), 0.08)
+        tache = r < 9
+        c = np.where(tache[..., None], hexa("#8a8a4a"), c)
+        h = 0.6 * bruit(996, 1.6) - 0.01 * r
+        return M.finir(c, h, contraste=0.8, ao=(2, 0.1), cavite=0.2, portee=None)
+    onde = XX + 3.0 * np.sin(YY / 14.0 * np.pi / 2) + 1.5 * bruit(997, 2.2)
+    bande_ = (onde % 32) < 14 + 2.0 * np.sin(YY / 5.0)
+    c = np.where(bande_[..., None], hexa("#8bb448"), hexa("#3d6a21"))
+    c = M.valeur(c, bruit(998, 1.4), 0.08)
+    c = M.valeur(c, bruit(999, 0.8), 0.05)
+    h = 0.8 * bruit(1000, 1.6) + 0.5 * bande_
+    return M.finir(c, h, contraste=0.8, ao=(2, 0.1), cavite=0.2, portee=None)
+
+
+def gateau(face):
+    """Gâteau : glaçage crème et cerises dessus, génoise dorée sur les côtés."""
+    rng = np.random.default_rng(1010)
+    if face in ("top", "inner"):
+        c = np.broadcast_to(hexa("#f2ead8"), (N, N, 3)).copy()
+        c = M.valeur(c, bruit(1011, 1.4), 0.04)
+        h = 0.8 * bruit(1012, 1.8)
+        if face == "top":
+            for _ in range(7):
+                x, y = rng.uniform(16, 112, 2)
+                d = np.hypot(XX - x, YY - y)
+                k = d < 7
+                c = np.where(k[..., None], hexa("#b8242a") * (1.15 - 0.03 * d)[..., None], c)
+                h = np.where(k, 3 - 0.3 * d, h)
+        else:
+            mie = YY > 56
+            c = np.where(mie[..., None], hexa("#d8a860") * (1 + 0.12 * bruit(1013, 0.7))[..., None], c)
+        return M.finir(c, h, contraste=0.8, ao=(2, 0.12), cavite=0.2, portee=None)
+    if face == "bottom":
+        c = np.broadcast_to(hexa("#c89048"), (N, N, 3)) * (1 + 0.1 * bruit(1014, 1.0))[..., None]
+        return np.clip(c, 0, 1)
+    # côté : glaçage qui coule sur le haut, génoise dessous
+    coule = 70 + 10 * np.sin(XX / 7.0) + 6 * bruit(1015, 2.0)[0][None, :]
+    glacage = YY < coule
+    c = np.where(glacage[..., None], hexa("#f2ead8"), hexa("#d09a52"))
+    c = M.valeur(c, bruit(1016, 0.8), 0.08)
+    trous = (bruit(1017, 0.5) > 1.6) & ~glacage
+    c = c * (1 - 0.25 * trous[..., None])
+    h = 1.5 * glacage + 0.5 * bruit(1018, 1.2)
+    return M.finir(c, h, contraste=0.8, ao=(2, 0.15), cavite=0.25, portee=None)
+
+
+def catalogue_marche():
+    c = {
+        "pumpkin_side": lambda: citrouille("side"),
+        "pumpkin_top": lambda: citrouille("top"),
+        "melon_side": lambda: melon("side"),
+        "melon_top": lambda: melon("top"),
+        "cake_top": lambda: gateau("top"),
+        "cake_side": lambda: gateau("side"),
+        "cake_inner": lambda: gateau("inner"),
+        "cake_bottom": lambda: gateau("bottom"),
+    }
+    couleurs = {"white": "#e8e4dc", "red": "#a8302c", "light_gray": "#9a9890", "gray": "#55534e",
+                "black": "#26252a", "brown": "#6e4a2e", "orange": "#d8742a", "yellow": "#e0c040",
+                "lime": "#78b438", "green": "#4e6a26", "cyan": "#2e8a90", "light_blue": "#5a9ad0",
+                "blue": "#34448e", "purple": "#7a3aa0", "magenta": "#b04ab0", "pink": "#e090a8"}
+    for i, (nom, teinte) in enumerate(couleurs.items()):
+        c[f"{nom}_wool"] = (lambda t=teinte, g=1020 + 7 * i: laine(t, g))
     return c

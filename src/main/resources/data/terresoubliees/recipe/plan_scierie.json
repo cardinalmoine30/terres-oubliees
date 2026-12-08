@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:paper",
+  "minecraft:paper",
+  "#minecraft:coals",
+  "minecraft:iron_axe"
+ ],
+ "result": {
+  "id": "terresoubliees:plan_scierie",
+  "count": 1
+ }
+}

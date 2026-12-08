@@ -3,6 +3,7 @@ package fr.terresoubliees.village;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import fr.terresoubliees.citizens.TravailMacon;
+import fr.terresoubliees.production.Production;
 import fr.terresoubliees.core.TerresOubliees;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -34,6 +35,8 @@ public final class CommandesVillage {
                         .executes(CommandesVillage::info)))
                 .then(Commands.literal("terminer").then(Commands.argument("pierre", BlockPosArgument.blockPos())
                         .executes(CommandesVillage::terminer)))
+                .then(Commands.literal("produire").then(Commands.argument("pierre", BlockPosArgument.blockPos())
+                        .executes(CommandesVillage::produire)))
                 .then(Commands.literal("chantier").then(Commands.argument("pierre", BlockPosArgument.blockPos())
                         .then(Commands.argument("plan", StringArgumentType.word())
                                 .suggests((ctx, b) -> {
@@ -88,6 +91,17 @@ public final class CommandesVillage {
         TravailMacon.toutConstruire(ctx.getSource().getLevel(), f);
         ctx.getSource().sendSuccess(() -> Component.literal("Chantier termine : " + plan), true);
         return 1;
+    }
+
+    /** Fait tourner tout de suite les ateliers du village (boulangerie, scierie). */
+    private static int produire(CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        EntiteFondation f = fondation(ctx);
+        if (f == null) {
+            return 0;
+        }
+        int n = Production.produire(ctx.getSource().getLevel(), f);
+        ctx.getSource().sendSuccess(() -> Component.literal("Production : " + n + " objets"), true);
+        return n;
     }
 
     private static int chantier(CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
