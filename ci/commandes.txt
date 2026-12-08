@@ -232,6 +232,10 @@ forceload add 208 200 239 239
 attendre 3
 fill 204 229 200 243 229 243 minecraft:grass_block
 fill 204 230 200 243 246 243 minecraft:air
+fill 204 230 200 243 231 200 minecraft:barrier
+fill 204 230 243 243 231 243 minecraft:barrier
+fill 204 230 200 204 231 243 minecraft:barrier
+fill 243 230 200 243 231 243 minecraft:barrier
 setblock 220 230 220 terresoubliees:pierre_de_fondation
 setblock 221 230 220 minecraft:chest
 item replace block 221 230 220 container.0 with terresoubliees:moellons 64
@@ -259,9 +263,9 @@ setblock 212 229 232 minecraft:water
 fill 210 230 230 214 230 234 minecraft:wheat[age=7]
 setblock 212 230 232 minecraft:air
 summon terresoubliees:habitant 212.5 230 236.5 {Nom:"Jeanne",Metier:"fermier",Village:[I;220,230,220]}
-summon terresoubliees:habitant 226.5 230 214.5 {Nom:"Gaspard",Metier:"garde",Village:[I;220,230,220],Tags:["t_garde"]}
+summon terresoubliees:habitant 230.5 230 212.5 {Nom:"Gaspard",Metier:"garde",Village:[I;220,230,220],Tags:["t_garde"]}
 item replace entity @e[tag=t_garde,limit=1] weapon.mainhand with minecraft:iron_sword
-summon minecraft:zombie 232.5 230 206.5 {Tags:["t_zombie"],PersistenceRequired:1b}
+summon minecraft:zombie 235.5 230 210.5 {Tags:["t_zombie"],PersistenceRequired:1b}
 item replace entity @e[tag=t_zombie,limit=1] armor.head with minecraft:iron_helmet
 attendre 40
 execute if block 217 229 222 terresoubliees:moellons run say Macon OK
@@ -271,6 +275,8 @@ execute store result score #mur test run fill 210 230 230 214 230 234 minecraft:
 execute if score #mur test matches ..20 run say Fermier recolte OK
 execute if items block 221 230 220 container.* minecraft:wheat run say Fermier stockage OK
 execute unless entity @e[tag=t_zombie] run say Garde OK
+data get entity @e[tag=t_zombie,limit=1] Pos
+data get entity @e[tag=t_garde,limit=1] Pos
 village terminer 220 230 220
 execute if block 220 231 228 minecraft:spruce_door[half=upper] if block 220 229 225 minecraft:spruce_planks run say Chaumiere OK
 village info 220 230 220
