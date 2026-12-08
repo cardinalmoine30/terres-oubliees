@@ -143,3 +143,11 @@ net.minecraft.network.syncher.SynchedEntityData
 net.minecraft.network.syncher.SynchedEntityData$Builder
 net.minecraft.network.syncher.EntityDataSerializers
 net.minecraft.network.syncher.EntityDataAccessor
+net.minecraft.world.item.trading.Merchant
+net.minecraft.world.item.trading.MerchantOffer
+net.minecraft.world.item.trading.MerchantOffers
+net.minecraft.world.item.trading.ItemCost
+net.minecraft.world.inventory.MerchantMenu
+net.minecraft.world.entity.npc.villager.AbstractVillager
+net.minecraft.world.entity.ai.goal.Goal
+net.minecraft.core.particles.ParticleTypes
