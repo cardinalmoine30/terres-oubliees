@@ -17,7 +17,7 @@
   "minecraft:barrel[facing=up,open=false]",
   "terresoubliees:moellons_dalle[type=bottom,waterlogged=false]",
   "terresoubliees:poutre[axis=y]",
-  "minecraft:chain[axis=y,waterlogged=false]",
+  "minecraft:iron_chain[axis=y,waterlogged=false]",
   "terresoubliees:bardeaux_escalier[facing=south,half=bottom,shape=straight,waterlogged=false]",
   "terresoubliees:bardeaux_escalier[facing=north,half=bottom,shape=straight,waterlogged=false]",
   "terresoubliees:poutre[axis=x]",

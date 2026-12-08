@@ -213,7 +213,7 @@ def elements(etat, voisin=None):
     if n == "water_cauldron":
         fer = {k: "chaudron" for k in plein}
         return [((0, 3 / 16, 0, 1, 1, 1), fer, {}), ((2 / 16, 3 / 16, 2 / 16, 14 / 16, 15 / 16, 14 / 16), {"dessus": "eau"}, {})]
-    if n == "chain":
+    if n in ("chain", "iron_chain"):
         return [((7 / 16, 0, 7 / 16, 9 / 16, 1, 9 / 16), {k: "chaudron" for k in plein}, {})]
     if n == "anvil":
         fer = {k: "chaudron" for k in plein}

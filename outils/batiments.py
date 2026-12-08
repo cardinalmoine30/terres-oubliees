@@ -437,8 +437,8 @@ def puits():
             g.pose(x, y, 2, poutre())
     for x in range(0, 5):
         g.pose(x, 5, 2, poutre("x"))
-    g.pose(2, 4, 2, etat("chain", axis="y", waterlogged="false"))
-    g.pose(2, 3, 2, etat("chain", axis="y", waterlogged="false"))
+    g.pose(2, 4, 2, etat("iron_chain", axis="y", waterlogged="false"))
+    g.pose(2, 3, 2, etat("iron_chain", axis="y", waterlogged="false"))
     for x in range(0, 5):
         g.pose(x, 4, 0, bardeau("south"))
         g.pose(x, 5, 1, bardeau("south"))
@@ -513,7 +513,7 @@ def forge():
         g.pose(X1 + 2, 0, z, MOELLONS)
     g.pose(X1 + 1, 1, 1, "minecraft:coal_block")
     g.pose(X1 + 1, 1, 2, "minecraft:coal_block")
-    g.pose(X1 + 1, 2, 1, dalle("smooth_stone"))
+    g.pose(X1 + 1, 2, 1, dalle("smooth_stone_slab"))
     g.pose(X1 + 1, 1, 3, etat("spruce_log", axis="z"))
     g.pose(X1 + 1, 1, 4, etat("spruce_log", axis="z"))
     g.pose(X1 + 2, 1, 3, etat("spruce_log", axis="z"))

@@ -24,7 +24,7 @@
   "minecraft:anvil[facing=east]",
   "minecraft:spruce_log[axis=z]",
   "minecraft:water_cauldron[level=3]",
-  "minecraft:smooth_stone[type=bottom,waterlogged=false]",
+  "minecraft:smooth_stone_slab[type=bottom,waterlogged=false]",
   "minecraft:glass_pane[east=false,north=true,south=true,waterlogged=false,west=false]",
   "terresoubliees:bardeaux_dalle[type=bottom,waterlogged=false]",
   "terresoubliees:torchis",
