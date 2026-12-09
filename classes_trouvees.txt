@@ -1,0 +1,8 @@
+net/minecraft/client/gui/screens/inventory/AbstractContainerScreen.class
+net/minecraft/world/MenuProvider.class
+net/minecraft/world/entity/npc/villager/AbstractVillager.class
+net/minecraft/world/inventory/AbstractContainerMenu.class
+net/minecraft/world/inventory/MenuType.class
+net/minecraft/world/item/trading/ItemCost.class
+net/minecraft/world/item/trading/Merchant.class
+net/minecraft/world/item/trading/MerchantOffer.class

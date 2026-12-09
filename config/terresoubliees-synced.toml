@@ -1,0 +1,12 @@
+#Écrit dans le journal la liste du contenu chargé au démarrage du serveur (aide au débogage).
+journalDetaille = false
+#Raids de pillards sur les villages, la nuit (village d'au moins 4 habitants).
+raids = true
+#Nombre minimal de jours entre deux raids sur un même village.
+# Default: 3
+# Range: 1 ~ 100
+raidsIntervalle = 3
+#Chance qu'un raid ait lieu une nuit où il est possible (0 à 1).
+# Default: 0.5
+# Range: 0.0 ~ 1.0
+raidsChance = 0.5

@@ -1,0 +1,123 @@
+Compiled from "AddPackFindersEvent.java"
+public class net.neoforged.neoforge.event.AddPackFindersEvent extends net.neoforged.bus.api.Event implements net.neoforged.fml.event.IModBusEvent {
+  private final net.minecraft.server.packs.PackType packType;
+
+  private final java.util.function.Consumer<net.minecraft.server.packs.repository.RepositorySource> sources;
+
+  private final boolean trusted;
+
+  public net.neoforged.neoforge.event.AddPackFindersEvent(net.minecraft.server.packs.PackType, java.util.function.Consumer<net.minecraft.server.packs.repository.RepositorySource>, boolean);
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method net/neoforged/bus/api/Event."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #7                  // Field packType:Lnet/minecraft/server/packs/PackType;
+         9: aload_0
+        10: aload_2
+        11: putfield      #13                 // Field sources:Ljava/util/function/Consumer;
+        14: aload_0
+        15: iload_3
+        16: putfield      #17                 // Field trusted:Z
+        19: return
+
+  public void addRepositorySource(net.minecraft.server.packs.repository.RepositorySource);
+    Code:
+         0: aload_0
+         1: getfield      #13                 // Field sources:Ljava/util/function/Consumer;
+         4: aload_1
+         5: invokeinterface #21,  2           // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+        10: return
+
+  public net.minecraft.server.packs.PackType getPackType();
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field packType:Lnet/minecraft/server/packs/PackType;
+         4: areturn
+
+  public void addPackFinders(net.minecraft.resources.Identifier, net.minecraft.server.packs.PackType, net.minecraft.network.chat.Component, net.minecraft.server.packs.repository.PackSource, boolean, net.minecraft.server.packs.repository.Pack$Position);
+    Code:
+         0: aload_0
+         1: invokevirtual #27                 // Method getPackType:()Lnet/minecraft/server/packs/PackType;
+         4: aload_2
+         5: if_acmpne     152
+         8: invokestatic  #31                 // Method net/neoforged/fml/ModList.get:()Lnet/neoforged/fml/ModList;
+        11: aload_1
+        12: invokevirtual #37                 // Method net/minecraft/resources/Identifier.getNamespace:()Ljava/lang/String;
+        15: invokevirtual #43                 // Method net/neoforged/fml/ModList.getModContainerById:(Ljava/lang/String;)Ljava/util/Optional;
+        18: aload_1
+        19: invokedynamic #47,  0             // InvokeDynamic #0:get:(Lnet/minecraft/resources/Identifier;)Ljava/util/function/Supplier;
+        24: invokevirtual #50                 // Method java/util/Optional.orElseThrow:(Ljava/util/function/Supplier;)Ljava/lang/Object;
+        27: checkcast     #56                 // class net/neoforged/fml/ModContainer
+        30: invokevirtual #58                 // Method net/neoforged/fml/ModContainer.getModInfo:()Lnet/neoforged/neoforgespi/language/IModInfo;
+        33: astore        7
+        35: aload         7
+        37: invokeinterface #62,  1           // InterfaceMethod net/neoforged/neoforgespi/language/IModInfo.getVersion:()Lorg/apache/maven/artifact/versioning/ArtifactVersion;
+        42: astore        8
+        44: aload_1
+        45: invokevirtual #68                 // Method net/minecraft/resources/Identifier.getPath:()Ljava/lang/String;
+        48: astore        9
+        50: new           #71                 // class net/minecraft/server/packs/PackLocationInfo
+        53: dup
+        54: aload_1
+        55: invokestatic  #73                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+        58: invokedynamic #79,  0             // InvokeDynamic #1:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        63: aload_3
+        64: aload         4
+        66: new           #83                 // class net/minecraft/server/packs/repository/KnownPack
+        69: dup
+        70: ldc           #85                 // String neoforge
+        72: aload_1
+        73: invokestatic  #73                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+        76: invokedynamic #79,  0             // InvokeDynamic #1:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        81: aload         8
+        83: invokeinterface #87,  1           // InterfaceMethod org/apache/maven/artifact/versioning/ArtifactVersion.toString:()Ljava/lang/String;
+        88: invokespecial #92                 // Method net/minecraft/server/packs/repository/KnownPack."<init>":(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+        91: invokestatic  #95                 // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+        94: invokespecial #99                 // Method net/minecraft/server/packs/PackLocationInfo."<init>":(Ljava/lang/String;Lnet/minecraft/network/chat/Component;Lnet/minecraft/server/packs/repository/PackSource;Ljava/util/Optional;)V
+        97: new           #102                // class net/neoforged/neoforge/resource/JarContentsPackResources$JarContentsResourcesSupplier
+       100: dup
+       101: aload         7
+       103: invokeinterface #104,  1          // InterfaceMethod net/neoforged/neoforgespi/language/IModInfo.getOwningFile:()Lnet/neoforged/neoforgespi/language/IModFileInfo;
+       108: invokeinterface #108,  1          // InterfaceMethod net/neoforged/neoforgespi/language/IModFileInfo.getFile:()Lnet/neoforged/neoforgespi/locating/IModFile;
+       113: invokeinterface #114,  1          // InterfaceMethod net/neoforged/neoforgespi/locating/IModFile.getContents:()Lnet/neoforged/fml/jarcontents/JarContents;
+       118: aload         9
+       120: invokespecial #120                // Method net/neoforged/neoforge/resource/JarContentsPackResources$JarContentsResourcesSupplier."<init>":(Lnet/neoforged/fml/jarcontents/JarContents;Ljava/lang/String;)V
+       123: aload_2
+       124: new           #123                // class net/minecraft/server/packs/PackSelectionConfig
+       127: dup
+       128: iload         5
+       130: aload         6
+       132: iconst_0
+       133: invokespecial #125                // Method net/minecraft/server/packs/PackSelectionConfig."<init>":(ZLnet/minecraft/server/packs/repository/Pack$Position;Z)V
+       136: invokestatic  #128                // Method net/minecraft/server/packs/repository/Pack.readMetaAndCreate:(Lnet/minecraft/server/packs/PackLocationInfo;Lnet/minecraft/server/packs/repository/Pack$ResourcesSupplier;Lnet/minecraft/server/packs/PackType;Lnet/minecraft/server/packs/PackSelectionConfig;)Lnet/minecraft/server/packs/repository/Pack;
+       139: astore        10
+       141: aload_0
+       142: aload         10
+       144: invokedynamic #134,  0            // InvokeDynamic #2:loadPacks:(Lnet/minecraft/server/packs/repository/Pack;)Lnet/minecraft/server/packs/repository/RepositorySource;
+       149: invokevirtual #138                // Method addRepositorySource:(Lnet/minecraft/server/packs/repository/RepositorySource;)V
+       152: return
+
+  public boolean isTrusted();
+    Code:
+         0: aload_0
+         1: getfield      #17                 // Field trusted:Z
+         4: ireturn
+
+  private static void lambda$addPackFinders$1(net.minecraft.server.packs.repository.Pack, java.util.function.Consumer);
+    Code:
+         0: aload_1
+         1: aload_0
+         2: invokeinterface #21,  2           // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+         7: return
+
+  private static java.lang.IllegalArgumentException lambda$addPackFinders$0(net.minecraft.resources.Identifier);
+    Code:
+         0: new           #142                // class java/lang/IllegalArgumentException
+         3: dup
+         4: aload_0
+         5: invokevirtual #37                 // Method net/minecraft/resources/Identifier.getNamespace:()Ljava/lang/String;
+         8: invokedynamic #144,  0            // InvokeDynamic #3:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        13: invokespecial #145                // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+        16: areturn
+}

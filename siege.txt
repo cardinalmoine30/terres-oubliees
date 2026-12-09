@@ -1,0 +1,40 @@
+  private int nextSpawnTime;
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         1: invokevirtual #18                 // Method net/minecraft/server/level/ServerLevel.isBrightOutside:()Z
+        12: invokevirtual #28                 // Method net/minecraft/server/level/ServerLevel.dimensionType:()Lnet/minecraft/world/level/dimension/DimensionType;
+        15: invokevirtual #32                 // Method net/minecraft/world/level/dimension/DimensionType.defaultClock:()Ljava/util/Optional;
+        20: invokevirtual #38                 // Method java/util/Optional.isPresent:()Z
+        27: invokevirtual #43                 // Method net/minecraft/server/level/ServerLevel.clockManager:()Lnet/minecraft/world/clock/ServerClockManager;
+        31: invokevirtual #47                 // Method java/util/Optional.get:()Ljava/lang/Object;
+        37: getstatic     #53                 // Field net/minecraft/world/clock/ClockTimeMarkers.ROLL_VILLAGE_SIEGE:Lnet/minecraft/resources/ResourceKey;
+        40: invokevirtual #59                 // Method net/minecraft/world/clock/ServerClockManager.isAtTimeMarker:(Lnet/minecraft/core/Holder;Lnet/minecraft/resources/ResourceKey;)Z
+        48: invokevirtual #65                 // Method net/minecraft/server/level/ServerLevel.getRandom:()Lnet/minecraft/util/RandomSource;
+        53: invokeinterface #69,  2           // InterfaceMethod net/minecraft/util/RandomSource.nextInt:(I)I
+        92: invokevirtual #78                 // Method tryToSetupSiege:(Lnet/minecraft/server/level/ServerLevel;)Z
+       105: getfield      #82                 // Field nextSpawnTime:I
+       113: getfield      #82                 // Field nextSpawnTime:I
+       118: putfield      #82                 // Field nextSpawnTime:I
+       126: putfield      #82                 // Field nextSpawnTime:I
+       138: invokevirtual #89                 // Method trySpawn:(Lnet/minecraft/server/level/ServerLevel;)V
+         1: invokevirtual #65                 // Method net/minecraft/server/level/ServerLevel.getRandom:()Lnet/minecraft/util/RandomSource;
+         6: invokevirtual #93                 // Method net/minecraft/server/level/ServerLevel.players:()Ljava/util/List;
+         9: invokeinterface #97,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        16: invokeinterface #103,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        25: invokeinterface #108,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        37: invokevirtual #113                // Method net/minecraft/world/entity/player/Player.isSpectator:()Z
+        45: invokevirtual #116                // Method net/minecraft/world/entity/player/Player.blockPosition:()Lnet/minecraft/core/BlockPos;
+        53: invokevirtual #120                // Method net/minecraft/server/level/ServerLevel.isVillage:(Lnet/minecraft/core/BlockPos;)Z
+        62: invokevirtual #124                // Method net/minecraft/server/level/ServerLevel.getBiome:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/Holder;
+        68: invokeinterface #134,  2          // InterfaceMethod net/minecraft/core/Holder.is:(Lnet/minecraft/tags/TagKey;)Z
+        87: invokeinterface #138,  1          // InterfaceMethod net/minecraft/util/RandomSource.nextFloat:()F
+       100: invokevirtual #145                // Method net/minecraft/core/BlockPos.getX:()I
+       106: invokestatic  #151                // Method net/minecraft/util/Mth.cos:(D)F
+       112: invokestatic  #156                // Method net/minecraft/util/Mth.floor:(F)I
+       122: invokevirtual #163                // Method net/minecraft/core/BlockPos.getY:()I
+       131: invokevirtual #169                // Method net/minecraft/core/BlockPos.getZ:()I
+       137: invokestatic  #172                // Method net/minecraft/util/Mth.sin:(D)F
+       143: invokestatic  #156                // Method net/minecraft/util/Mth.floor:(F)I
+       168: invokespecial #178                // Method net/minecraft/core/BlockPos."<init>":(III)V
+       171: invokevirtual #181                // Method findRandomSpawnPos:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/Vec3;
+       194: invokespecial #327                // Method net/neoforged/neoforge/event/village/VillageSiegeEvent."<init>":(Lnet/minecraft/world/entity/ai/village/VillageSiege;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/phys/Vec3;)V
+       197: invokeinterface #333,  2          // InterfaceMethod net/neoforged/bus/api/IEventBus.post:(Lnet/neoforged/bus/api/Event;)Lnet/neoforged/bus/api/Event;

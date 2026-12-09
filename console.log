@@ -1,0 +1,708 @@
+2026-12-09T14:50:39.599946633Z main WARN Advanced terminal features are not available in this environment
+[14:50:39] [main/INFO] [ne.ne.fm.st.Entrypoint/]: JVM Uptime at startup: 72ms
+[14:50:39] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Starting FancyModLoader version 12.0.16 (DEDICATED_SERVER in PROD)
+[14:50:39] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Game directory: /home/runner/work/terres-oubliees/terres-oubliees/srv
+[14:50:39] [main/INFO] [ne.ne.fm.lo.EarlyServiceDiscovery/]: Found 2 early service jars (out of 67) in 18ms
+[14:50:39] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Early Services:
+[14:50:39] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - libraries/net/neoforged/fancymodloader/earlydisplay/12.0.16/earlydisplay-12.0.16.jar
+[14:50:39] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - libraries/net/neoforged/fancymodloader/loader/12.0.16/loader-12.0.16.jar
+[14:50:39] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: Not loading early display in headless mode.
+[14:50:39] [main/INFO] [ne.ne.fm.lo.mo.lo.GameLocator/]: Failed to find common Minecraft classes and resources on the classpath. Assuming we're launching production.
+[14:50:40] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 3 dependencies adding them to mods collection
+[14:50:40] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		GeckoLib 5 5.5.7 (geckolib)
+		Les Terres Oubliées 0.4.0 (terresoubliees)
+		Minecraft 26.3 (minecraft)
+		NeoForge 26.3.0.115 (neoforge)
+[14:50:40] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/work/terres-oubliees/terres-oubliees/srv/libraries/net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=FML Env=SERVER
+[14:50:40] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Plugins:
+[14:50:40] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - ~libraries/net/neoforged/neoforge/26.3.0.115/neoforge-26.3.0.115-universal.jar > net.neoforged.neoforge-coremods-26.3.0.115.jar
+[14:50:40] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Building game content classloader:
+ - geckolib (jar(mods/terresoubliees-0.4.0.jar > geckolib-neoforge-26.3-5.5.7.jar))
+ - minecraft (jar(~libraries/net/neoforged/minecraft-server-patched/26.3.0.115/minecraft-server-patched-26.3.0.115.jar))
+ - mixinextras.neoforge (jar(~libraries/net/neoforged/neoforge/26.3.0.115/neoforge-26.3.0.115-universal.jar > mixinextras-neoforge-0.5.5.jar))
+ - neoforge (jar(~libraries/net/neoforged/neoforge/26.3.0.115/neoforge-26.3.0.115-universal.jar))
+ - net.neoforged.fml.generated (empty(VirtualJar/net.neoforged.fml.generated))
+ - terresoubliees (jar(mods/terresoubliees-0.4.0.jar))
+[14:50:40] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Built game content classloader in 40ms
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sun.jna.Native in an unnamed module (file:/home/runner/work/terres-oubliees/terres-oubliees/srv/libraries/net/java/dev/jna/jna/5.17.0/jna-5.17.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[14:50:41] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.joml.MemUtil$MemUtilUnsafe (file:/home/runner/work/terres-oubliees/terres-oubliees/srv/libraries/org/joml/joml/1.10.9/joml-1.10.9.jar)
+WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[14:50:46] [modloading-worker-2/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 26.3.0.115, for MC 26.3
+[14:50:47] [modloading-worker-2/INFO] [fr.te.co.TerresOubliees/]: [Terres Oubliées] Initialisation : 58 blocs, 196 objets
+[14:50:47] [modloading-worker-2/INFO] [ne.ne.ne.co.VersionChecker/]: No mods enabled for version check
+[14:50:47] [main/INFO] [mojang/MinecraftServicesDiscoveryService]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[14:50:48] [Worker-Main-2/INFO] [minecraft/Main]: No existing world data, creating new world
+[14:50:49] [Worker-Main-1/INFO] [minecraft/AdvancementTree]: Loaded 1866 advancements
+[14:50:50] [main/INFO] [ne.ne.ne.co.cr.RecipePriorityManager/]: Loaded 0 recipe priority overrides
+[14:50:50] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 26.3
+[14:50:50] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[14:50:50] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[14:50:50] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[14:50:50] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+2026-12-09T14:50:50.354234106Z Server thread ERROR An exception occurred processing Appender DebugFile
+org.apache.logging.log4j.core.appender.AppenderLoggingException: java.lang.NoClassDefFoundError: Could not initialize class io.netty.channel.kqueue.Native
+	at org.apache.logging.log4j.core.config.AppenderControl.tryCallAppender(AppenderControl.java:164)
+	at org.apache.logging.log4j.core.config.AppenderControl.callAppender0(AppenderControl.java:133)
+	at org.apache.logging.log4j.core.config.AppenderControl.callAppenderPreventRecursion(AppenderControl.java:124)
+	at org.apache.logging.log4j.core.config.AppenderControl.callAppender(AppenderControl.java:88)
+	at org.apache.logging.log4j.core.config.LoggerConfig.callAppenders(LoggerConfig.java:807)
+	at org.apache.logging.log4j.core.config.LoggerConfig.processLogEvent(LoggerConfig.java:765)
+	at org.apache.logging.log4j.core.config.LoggerConfig.log(LoggerConfig.java:741)
+	at org.apache.logging.log4j.core.config.LoggerConfig.log(LoggerConfig.java:650)
+	at org.apache.logging.log4j.core.config.AwaitCompletionReliabilityStrategy.log(AwaitCompletionReliabilityStrategy.java:67)
+	at org.apache.logging.log4j.core.Logger.logMessage(Logger.java:173)
+	at org.apache.logging.slf4j.Log4jLogger.log(Log4jLogger.java:374)
+	at io.netty.util.internal.logging.LocationAwareSlf4JLogger.log(LocationAwareSlf4JLogger.java:46)
+	at io.netty.util.internal.logging.LocationAwareSlf4JLogger.debug(LocationAwareSlf4JLogger.java:129)
+	at io.netty.channel.kqueue.KQueue.<clinit>(KQueue.java:54)
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.network.EventLoopGroupHolder.remote(EventLoopGroupHolder.java:60)
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.network.ServerConnectionListener.startTcpServerListener(ServerConnectionListener.java:66)
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:219)
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:719)
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:300)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: java.lang.NoClassDefFoundError: Could not initialize class io.netty.channel.kqueue.Native
+	at java.base/java.lang.Class.forName0(Native Method)
+	at java.base/java.lang.Class.forName(Class.java:547)
+	at org.apache.logging.log4j.util.LoaderUtil.loadClass(LoaderUtil.java:212)
+	at org.apache.logging.log4j.core.pattern.ThrowableExtendedStackTraceRenderer.lambda$static$1(ThrowableExtendedStackTraceRenderer.java:196)
+	at org.apache.logging.log4j.core.pattern.ThrowableExtendedStackTraceRenderer$ExtendedContext.loadClass(ThrowableExtendedStackTraceRenderer.java:180)
+	at org.apache.logging.log4j.core.pattern.ThrowableExtendedStackTraceRenderer$ExtendedContext.createClassResourceInfoByName(ThrowableExtendedStackTraceRenderer.java:166)
+	at org.apache.logging.log4j.core.pattern.ThrowableExtendedStackTraceRenderer$ExtendedContext.ofThrowable(ThrowableExtendedStackTraceRenderer.java:96)
+	at org.apache.logging.log4j.core.pattern.ThrowableExtendedStackTraceRenderer$ExtendedContext.access$000(ThrowableExtendedStackTraceRenderer.java:81)
+	at org.apache.logging.log4j.core.pattern.ThrowableExtendedStackTraceRenderer.createContext(ThrowableExtendedStackTraceRenderer.java:43)
+	at org.apache.logging.log4j.core.pattern.ThrowableExtendedStackTraceRenderer.createContext(ThrowableExtendedStackTraceRenderer.java:34)
+	at org.apache.logging.log4j.core.pattern.ThrowableStackTraceRenderer.renderThrowable(ThrowableStackTraceRenderer.java:55)
+	at org.apache.logging.log4j.core.pattern.ThrowablePatternConverter.format(ThrowablePatternConverter.java:130)
+	at org.apache.logging.log4j.core.layout.PatternLayout$NoFormatPatternSerializer.toSerializable(PatternLayout.java:354)
+	at org.apache.logging.log4j.core.layout.PatternLayout.toText(PatternLayout.java:251)
+	at org.apache.logging.log4j.core.layout.PatternLayout.encode(PatternLayout.java:237)
+	at org.apache.logging.log4j.core.layout.PatternLayout.encode(PatternLayout.java:57)
+	at org.apache.logging.log4j.core.appender.AbstractOutputStreamAppender.directEncodeEvent(AbstractOutputStreamAppender.java:227)
+	at org.apache.logging.log4j.core.appender.AbstractOutputStreamAppender.tryAppend(AbstractOutputStreamAppender.java:220)
+	at org.apache.logging.log4j.core.appender.AbstractOutputStreamAppender.append(AbstractOutputStreamAppender.java:211)
+	at org.apache.logging.log4j.core.appender.RollingRandomAccessFileAppender.append(RollingRandomAccessFileAppender.java:395)
+	at org.apache.logging.log4j.core.config.AppenderControl.tryCallAppender(AppenderControl.java:160)
+	... 19 more
+Caused by: java.lang.ExceptionInInitializerError: Exception java.lang.IllegalStateException: Only supported on OSX/BSD [in thread "Server thread"]
+	at io.netty.channel.kqueue.Native.loadNativeLibrary(Native.java:159)
+	at io.netty.channel.kqueue.Native.<clinit>(Native.java:76)
+	at io.netty.channel.kqueue.KQueue.<clinit>(KQueue.java:38)
+	... 6 more
+
+[14:50:50] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[14:50:50] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[14:50:50] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[14:50:50] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[14:50:50] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[14:50:50] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Selecting global world spawn...
+[14:50:53] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 0 persistent chunks...
+[14:50:53] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 100%
+[14:50:53] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Time elapsed: 2957 ms
+[14:50:53] [Server thread/INFO] [minecraft/DedicatedServer]: Done (3.178s)! For help, type "help"
+[14:50:53] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[14:50:53] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[14:50:53] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[14:50:53] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[14:50:53] [Server thread/INFO] [fr.te.co.TerresOubliees/]: TERRES_OK serveur demarre avec Les Terres Oubliees
+[14:50:54] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Marked chunk [0, 0] in minecraft:overworld to be force loaded
+[14:50:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Created new objective [test]
+[14:51:03] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 1, -40, 1
+[14:51:05] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 2, 20, 2
+[14:51:07] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 3, 100, 3
+[14:51:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 4, 100, 4
+[14:51:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Blocs etain OK
+[14:51:13] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 6, -40, 6
+[14:51:15] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 7, 10, 7
+[14:51:17] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 8, 100, 8
+[14:51:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 9, 100, 9
+[14:51:21] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 10, 100, 10
+[14:51:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Blocs argent bronze OK
+[14:51:25] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 5, 100, 5
+[14:51:27] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 5, 100, 5 with [Tin Ingot]
+[14:51:29] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 5, 100, 5 with [Raw Tin]
+[14:51:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Objets etain OK
+[14:51:33] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 5, 100, 5 with [Bronze Pickaxe]
+[14:51:35] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 5, 100, 5 with [Bronze Axe]
+[14:51:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 5, 100, 5 with [Bronze Shovel]
+[14:51:39] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 5, 100, 5 with [Bronze Hoe]
+[14:51:41] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Outils bronze OK
+[14:51:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 3, 101, 3
+[14:51:45] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 3, 101, 3 with [Bronze Short Sword]
+[14:51:47] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 3, 101, 3 with [Steel Longsword]
+[14:51:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 3, 101, 3 with [Bronze Mace]
+[14:51:51] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 3, 101, 3 with [Steel Spear]
+[14:51:53] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 3, 101, 3 with [Bronze Helmet]
+[14:51:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Armes OK
+[14:51:57] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Armor Stand
+[14:51:59] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Armor Stand with [Steel Helmet]
+[14:52:01] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Armor Stand with [Steel Chestplate]
+[14:52:03] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Armor Stand with [Bronze Leggings]
+[14:52:05] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Armor Stand with [Bronze Boots]
+[14:52:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Armure OK
+[14:52:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 12, 100, 12
+[14:52:11] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 12, 100, 12 with [Copper Ingot]
+[14:52:13] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 12, 100, 12 with [Tin Ingot]
+[14:52:15] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 12, 100, 12 with [Coal]
+[14:52:17] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 14, 100, 14
+[14:52:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 14, 100, 14 with [Coal]
+[14:52:21] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 14, 100, 14 with [Iron Ingot]
+[14:52:23] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 14, 100, 14 with [Charcoal]
+[14:52:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Fonderie allumee OK
+[14:52:53] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Fonderie bronze OK
+[14:52:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Fonderie acier OK
+[14:52:57] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Fonderie consomme OK
+[14:53:00] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Marked chunk [6, 6] in minecraft:overworld to be force loaded
+[14:53:04] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 400 block(s)
+[14:53:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 4602 block(s)
+[14:53:08] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 100, 100, 100
+[14:53:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 101, 100, 100
+[14:53:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 27 block(s)
+[14:53:14] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 5 block(s)
+[14:53:16] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Testeur · Woodcutter
+[14:53:20] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Habitant OK
+[14:53:22] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Ermengarde · Jobless
+[14:54:34] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Bucheron OK
+[14:54:36] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Arbre coupe OK
+[14:54:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 0, 110, 0
+[14:54:40] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 1, 110, 0
+[14:54:42] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 2, 110, 0
+[14:54:44] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 3, 110, 0
+[14:54:46] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 4, 110, 0
+[14:54:48] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 5, 110, 0
+[14:54:50] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 6, 110, 0
+[14:54:52] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 7, 110, 0
+[14:54:54] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 8, 110, 0
+[14:54:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 9, 110, 0
+[14:54:58] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Blocs eldoria OK
+[14:55:00] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Centre tempere OK
+[14:55:02] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: The nearest terresoubliees:marches_du_givre is at [-2240, 175, -1120] (2504 blocks away)
+[14:55:02] [Server thread/INFO] [minecraft/LocateCommand]: Locating element terresoubliees:marches_du_givre took 314 ms
+[14:55:04] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: The nearest terresoubliees:terres_calcinees is at [1696, 175, 1696] (2398 blocks away)
+[14:55:04] [Server thread/INFO] [minecraft/LocateCommand]: Locating element terresoubliees:terres_calcinees took 165 ms
+[14:55:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: The nearest terresoubliees:profondeurs_luminescentes is at [-1120, -17, -1120] (1595 blocks away)
+[14:55:06] [Server thread/INFO] [minecraft/LocateCommand]: Locating element terresoubliees:profondeurs_luminescentes took 68 ms
+[14:55:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Marked 2 chunks in Overworld from [562, 0] to [563, 0] to be force loaded
+[14:55:18] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Ocean OK
+[14:55:20] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Marked chunk [8, 8] in minecraft:overworld to be force loaded
+[14:55:25] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 4096 block(s)
+[14:55:27] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Placed "terresoubliees:minerai_fer_gele" at 136, 157, 136
+[14:55:29] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 6 block(s)
+[14:55:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Fer gele naturel OK
+[14:55:33] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: An objective already exists by that name
+[14:55:35] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Marked chunk [2, 2] in minecraft:overworld to be force loaded
+[14:55:42] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 14 block(s)
+[14:55:44] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 31 block(s)
+[14:55:46] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Filon naturel OK
+[14:55:50] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 17 block(s)
+[14:55:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Filon argent OK
+[14:55:54] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Marked chunk [4, 4] in minecraft:overworld to be force loaded
+[14:55:59] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 4096 block(s)
+[14:56:01] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Placed "terresoubliees:minerai_etain" at 72, 157, 72
+[14:56:03] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 12 block(s)
+[14:56:05] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Filon place OK
+[14:56:07] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 30, 100, 30
+[14:56:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 31, 100, 30
+[14:56:11] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 32, 100, 30
+[14:56:13] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 33, 100, 30
+[14:56:15] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 34, 100, 30
+[14:56:17] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 35, 100, 30
+[14:56:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 36, 100, 30
+[14:56:21] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 37, 100, 30
+[14:56:23] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 38, 100, 30
+[14:56:25] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Construction OK
+[14:56:27] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 30, 100, 32
+[14:56:29] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 31, 100, 32
+[14:56:31] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dropped 2 [Shingle Slab] from loot table terresoubliees:blocks/bardeaux_dalle
+[14:56:33] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: 31, 100, 32 has the following block data: 2
+[14:56:35] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Dalle double OK
+[14:56:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 30, 100, 34
+[14:56:39] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dropped 1 [Rubble Stone Stairs]
+[14:56:41] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Butin escalier OK
+[14:56:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Armor Stand
+[14:56:45] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Armor Stand with [Glacial Helmet]
+[14:56:47] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Armor Stand with [Glacial Chestplate]
+[14:56:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Armor Stand with [Glacial Leggings]
+[14:56:51] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Armor Stand with [Glacial Boots]
+[14:56:53] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Armure glaciaire OK
+[14:56:55] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 41, 100, 41
+[14:56:57] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 41, 100, 41 with [Mithril Helmet]
+[14:56:59] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 41, 100, 41 with [Adamantite Chestplate]
+[14:57:01] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 41, 100, 41 with [Volcanic Leggings]
+[14:57:03] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 41, 100, 41 with [Sylvan Boots]
+[14:57:05] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 41, 100, 41 with [Marsh Helmet]
+[14:57:07] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 41, 100, 41 with [Desert Chestplate]
+[14:57:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 41, 100, 41 with [Coastal Leggings]
+[14:57:11] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 41, 100, 41 with [Corrupted Boots]
+[14:57:13] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 41, 100, 41 with [Runic Helmet]
+[14:57:15] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 41, 100, 41 with [Sacred Chestplate]
+[14:57:17] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 41, 100, 41 with [Ancient Leggings]
+[14:57:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 41, 100, 41 with [Ultimate Boots]
+[14:57:21] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 41, 100, 41 with [Royal Guard Helmet]
+[14:57:23] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 41, 100, 41 with [Explorer Jacket]
+[14:57:25] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 41, 100, 41 with [Wizard Hose]
+[14:57:27] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 41, 100, 41 with [Storm Boots]
+[14:57:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Armures sets OK
+[14:57:31] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 42, 100, 42
+[14:57:33] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 43, -50, 43
+[14:57:35] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 41, 100, 41 with [Mithril Ingot]
+[14:57:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 41, 100, 41 with [Adamantite Ingot]
+[14:57:39] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Mithril adamantite OK
+[14:57:41] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Marked chunk [10, 10] in minecraft:overworld to be force loaded
+[14:57:46] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 400 block(s)
+[14:57:48] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 4934 block(s)
+[14:57:50] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Snow Wolf
+[14:57:52] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Wild Boar
+[14:57:54] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Deer
+[14:57:57] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Creatures OK
+[14:57:59] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 168, 100, 162
+[14:58:01] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dropped 2 items
+[14:58:03] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dropped 2 items
+[14:58:05] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Butin creatures OK
+[14:58:07] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 169, 100, 162
+[14:58:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 169, 100, 162 with [Snow Wolf Spawn Egg]
+[14:58:11] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 169, 100, 162 with [Roasted Venison]
+[14:58:13] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 169, 100, 162 with [Plan: Timber-framed house]
+[14:58:15] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 169, 100, 162 with [Snow Wolf Pelt]
+[14:58:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Objets village OK
+[14:58:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 170, 100, 162
+[14:58:21] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dropped 6 items
+[14:58:23] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dropped 3 items
+[14:58:25] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Butin coffres OK
+[14:58:27] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed 3 entities
+[14:58:29] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 2659 block(s)
+[14:58:31] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Loaded template "minecraft:igloo/top" at 168, 100, 168
+[14:58:33] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Diag igloo coin vide
+[14:58:35] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 94 block(s)
+[14:58:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Diag igloo OK
+[14:58:39] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Loaded template "terresoubliees:tour_ruinee" at 160, 100, 160
+[14:58:41] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Gabarit tour OK
+[14:58:45] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 362 block(s)
+[14:58:47] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Loaded template "terresoubliees:campement_abandonne" at 160, 100, 160
+[14:58:49] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Gabarit campement OK
+[14:58:51] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 462 block(s)
+[14:58:53] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Loaded template "terresoubliees:cercle_de_pierres" at 160, 100, 160
+[14:58:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Gabarit cercle OK
+[14:58:57] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 175, 110, 175
+[14:58:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Poutre OK
+[14:59:01] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: The nearest terresoubliees:tour_ruinee is at [256, ~, 240] (350 blocks away)
+[14:59:01] [Server thread/INFO] [minecraft/LocateCommand]: Locating element terresoubliees:tour_ruinee took 0 ms
+[14:59:03] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: The nearest terresoubliees:cercle_de_pierres is at [-336, ~, 96] (349 blocks away)
+[14:59:03] [Server thread/INFO] [minecraft/LocateCommand]: Locating element terresoubliees:cercle_de_pierres took 7 ms
+[14:59:05] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: The nearest terresoubliees:campement_abandonne is at [208, ~, 16] (208 blocks away)
+[14:59:05] [Server thread/INFO] [minecraft/LocateCommand]: Locating element terresoubliees:campement_abandonne took 0 ms
+[14:59:08] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Marked 16 chunks in Overworld from [12, 12] to [15, 15] to be force loaded
+[14:59:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 1760 block(s)
+[14:59:14] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: No blocks were filled
+[14:59:16] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 80 block(s)
+[14:59:18] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 80 block(s)
+[14:59:20] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 84 block(s)
+[14:59:22] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 84 block(s)
+[14:59:24] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 220, 230, 220
+[14:59:26] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 221, 230, 220
+[14:59:28] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 221, 230, 220 with [Rubble Stone]
+[14:59:30] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 221, 230, 220 with [Spruce Planks]
+[14:59:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 221, 230, 220 with [Spruce Log]
+[14:59:34] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 221, 230, 220 with [Wattle and Daub]
+[14:59:36] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 221, 230, 220 with [Cross Timber Framing]
+[14:59:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 221, 230, 220 with [Diagonal Timber Framing]
+[14:59:40] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 221, 230, 220 with [Timber Framing]
+[14:59:42] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 221, 230, 220 with [Glass Pane]
+[14:59:44] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 221, 230, 220 with [Shingle Stairs]
+[14:59:46] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 221, 230, 220 with [Shingle Stairs]
+[14:59:48] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 221, 230, 220 with [Shingle Slab]
+[14:59:50] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 221, 230, 220 with [Rubble Stone Slab]
+[14:59:52] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 221, 230, 220 with [Spruce Door]
+[14:59:54] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 221, 230, 220 with [Red Bed]
+[14:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 221, 230, 220 with [Crafting Table]
+[14:59:58] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 221, 230, 220 with [Barrel]
+[15:00:00] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 221, 230, 220 with [Torch]
+[15:00:02] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 221, 230, 220 with [Bread]
+[15:00:04] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pierre · Mason
+[15:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Construction site opened: Timber-framed house for Fontainecourt. Materials:
+[15:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 107 × Rubble Stone
+[15:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 91 × Spruce Planks
+[15:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 6 × Dirt
+[15:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 89 × Oak Beam
+[15:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Smoker
+[15:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Crafting Table
+[15:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Barrel
+[15:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 3 × Oxeye Daisy
+[15:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 3 × Poppy
+[15:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 4 × Ladder
+[15:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Spruce Door
+[15:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 20 × Glass Pane
+[15:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 2 × Torch
+[15:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 6 × Spruce Trapdoor
+[15:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 4 × Dark Oak Stairs
+[15:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 2 × Lantern
+[15:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 8 × Diagonal Timber Framing
+[15:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 16 × Cross Timber Framing
+[15:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 2 × Red Bed
+[15:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 76 × Wattle and Daub
+[15:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 8 × Timber Framing
+[15:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 126 × Shingle Stairs
+[15:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 8 × Wooden Shingles
+[15:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 19 × Shingle Slab
+[15:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Campfire
+[15:00:08] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 25 block(s)
+[15:00:11] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 212, 229, 232
+[15:00:13] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 25 block(s)
+[15:00:15] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Could not set the block
+[15:00:17] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Jeanne · Farmer
+[15:00:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Gaspard · Guard
+[15:00:21] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Gaspard · Guard with [Iron Sword]
+[15:00:23] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Zombie
+[15:00:25] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Zombie with [Iron Helmet]
+[15:01:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Macon OK
+[15:01:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 21 block(s)
+[15:01:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Fermier replante OK
+[15:01:13] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: No blocks were filled
+[15:01:15] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Fermier recolte OK
+[15:01:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Fermier stockage OK
+[15:01:19] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Garde OK
+[15:01:21] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: No entity was found
+[15:01:23] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Gaspard · Guard has the following entity data: [220.87944925271222d, 230.0d, 214.97873971279125d]
+[15:01:25] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Chantier termine : chaumiere
+[15:01:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Chaumiere OK
+[15:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Village Fontainecourt : niveau 1, 3 habitants, 1 batiments, chantier aucun (0 %), 0 recherches, capacite 7
+[15:01:31] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Construction site opened: Well for Fontainecourt. Materials:
+[15:01:31] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 10 × Mossy Rubble Stone
+[15:01:31] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 22 × Rubble Stone
+[15:01:31] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Cauldron
+[15:01:31] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Barrel
+[15:01:31] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 6 × Rubble Stone Slab
+[15:01:31] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 11 × Oak Beam
+[15:01:31] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 2 × Iron Chain
+[15:01:31] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 20 × Shingle Stairs
+[15:01:31] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Lantern
+[15:01:31] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 5 × Shingle Slab
+[15:01:33] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Chantier termine : puits
+[15:01:35] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Puits OK
+[15:01:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Construction site opened: Smithy for Fontainecourt. Materials:
+[15:01:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 94 × Rubble Stone
+[15:01:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 4 × Gravel
+[15:01:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 47 × Oak Beam
+[15:01:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Foundry
+[15:01:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Rubble Stone Stairs
+[15:01:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Grindstone
+[15:01:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Smithing Table
+[15:01:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 2 × Block of Coal
+[15:01:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 4 × Spruce Fence
+[15:01:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Barrel
+[15:01:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Anvil
+[15:01:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 3 × Spruce Log
+[15:01:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Cauldron
+[15:01:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Smooth Stone Slab
+[15:01:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 2 × Glass Pane
+[15:01:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 16 × Shingle Slab
+[15:01:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 11 × Wattle and Daub
+[15:01:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 81 × Shingle Stairs
+[15:01:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 2 × Lantern
+[15:01:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 6 × Cross Timber Framing
+[15:01:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Rubble Stone Slab
+[15:01:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Campfire
+[15:01:39] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Chantier termine : forge
+[15:01:41] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Forge OK
+[15:01:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Construction site opened: Bakery for Fontainecourt. Materials:
+[15:01:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 89 × Rubble Stone
+[15:01:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 25 × Spruce Planks
+[15:01:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Dirt
+[15:01:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 44 × Oak Beam
+[15:01:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 4 × Oak Log
+[15:01:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Crafting Table
+[15:01:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 3 × Barrel
+[15:01:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 4 × Hay Bale
+[15:01:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 23 × Bricks
+[15:01:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Smoker
+[15:01:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Composter
+[15:01:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 2 × Spruce Slab
+[15:01:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Oxeye Daisy
+[15:01:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Spruce Door
+[15:01:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Cake
+[15:01:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 3 × Glass Pane
+[15:01:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 8 × Brick Stairs
+[15:01:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 90 × Shingle Stairs
+[15:01:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Lantern
+[15:01:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 16 × Cross Timber Framing
+[15:01:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 8 × Wattle and Daub
+[15:01:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Campfire
+[15:01:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 9 × Shingle Slab
+[15:01:45] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Chantier termine : boulangerie
+[15:01:47] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Boulangerie OK
+[15:01:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Construction site opened: Sawmill for Fontainecourt. Materials:
+[15:01:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 18 × Rubble Stone
+[15:01:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 34 × Coarse Dirt
+[15:01:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 15 × Gravel
+[15:01:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 66 × Oak Beam
+[15:01:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 18 × Spruce Planks
+[15:01:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 14 × Spruce Log
+[15:01:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Barrel
+[15:01:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 4 × Stripped Spruce Log
+[15:01:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Crafting Table
+[15:01:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Stonecutter
+[15:01:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 5 × Oak Log
+[15:01:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Oak Planks
+[15:01:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 2 × Spruce Slab
+[15:01:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 8 × Spruce Stairs
+[15:01:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Lantern
+[15:01:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 100 × Shingle Stairs
+[15:01:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 11 × Shingle Slab
+[15:01:51] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Chantier termine : scierie
+[15:01:53] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Scierie OK
+[15:01:55] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Construction site opened: Market Stall for Fontainecourt. Materials:
+[15:01:55] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 20 × Spruce Planks
+[15:01:55] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 5 × Dirt Path
+[15:01:55] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 10 × Oak Beam
+[15:01:55] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 3 × Barrel
+[15:01:55] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Hay Bale
+[15:01:55] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 2 × Melon
+[15:01:55] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 3 × Pumpkin
+[15:01:55] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 3 × Spruce Slab
+[15:01:55] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 16 × White Wool
+[15:01:55] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 12 × Red Wool
+[15:01:55] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Lantern
+[15:01:57] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Chantier termine : etal
+[15:01:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Etal OK
+[15:02:01] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 221, 230, 220 with [Wheat]
+[15:02:03] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 221, 230, 220 with [Air]
+[15:02:05] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 221, 230, 220 with [Oak Log]
+[15:02:07] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Production : 25 objets
+[15:02:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Test passed. Count: 25
+[15:02:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Fournee OK
+[15:02:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Sciage OK
+[15:02:15] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Test passed. Count: 25
+[15:02:17] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 221, 230, 220 with [Wheat]
+[15:02:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 221, 230, 220 with [Birch Log]
+[15:02:21] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Paul · Baker
+[15:02:23] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Martin · Sawyer
+[15:02:25] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Lucas · Merchant
+[15:03:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Test passed. Count: 31
+[15:03:14] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Set [test] for #pain1 to 6
+[15:03:16] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Boulanger OK
+[15:03:18] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Test passed. Count: 20
+[15:03:20] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Scieur OK
+[15:03:22] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: #pain1 has 6 [test]
+[15:03:24] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: #bouleau has 20 [test]
+[15:03:26] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Offres du marchand OK (10 offres) : 1 minecraft:emerald -> 6 minecraft:bread; 1 minecraft:emerald -> 16 minecraft:birch_planks; 20 minecraft:wheat -> 1 minecraft:emerald; 12 minecraft:oak_log -> 1 minecraft:emerald; 12 minecraft:spruce_log -> 1 minecraft:emerald; 2 terresoubliees:fourrure_de_loup -> 1 minecraft:emerald; 4 terresoubliees:venaison_crue -> 1 minecraft:emerald; 2 minecraft:emerald -> 1 terresoubliees:parchemin_rumeur; 3 minecraft:emerald -> 1 terresoubliees:plan_chaumiere; 4 minecraft:emerald -> 1 terresoubliees:plan_boulangerie; 
+[15:03:28] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 111 block(s)
+[15:03:30] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 255 block(s)
+[15:03:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Brigand
+[15:03:34] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Brigand Archer
+[15:03:36] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Revenant
+[15:03:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new The Revenant King
+[15:03:41] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Ennemis OK
+[15:03:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Mort-vivant OK
+[15:03:45] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed 4 entities
+[15:03:47] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 168, 100, 162
+[15:03:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dropped 4 items
+[15:03:51] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Butin roi OK
+[15:03:53] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 170, 100, 162
+[15:03:55] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dropped 5 items
+[15:03:57] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dropped 5 items
+[15:03:59] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dropped 11 [Arrow]
+[15:04:01] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Butin crypte OK
+[15:04:03] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 170, 100, 162 with [Scroll of Rumours]
+[15:04:05] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 170, 100, 162 with [Revenant King Spawn Egg]
+[15:04:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Objets aventure OK
+[15:04:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 67 block(s)
+[15:04:11] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Brigand Archer
+[15:04:13] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cible · Jobless
+[15:04:21] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Cible · Jobless has the following entity data: 18.0f
+[15:04:23] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Cibles : Chicken -> personne; Brigand Archer -> Cible · Jobless; Cible · Jobless -> personne;
+[15:04:25] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Archer vise seul OK
+[15:04:29] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Applied 1.0 damage to Brigand Archer
+[15:04:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Cible · Jobless has the following entity data: 14.0f
+[15:04:39] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Cibles : Chicken -> personne; Brigand Archer -> Cible · Jobless; Cible · Jobless -> personne;
+[15:04:41] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Archer OK
+[15:04:45] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed Brigand Archer
+[15:04:47] [Server thread/INFO] [minecraft/LivingEntity]: Named entity Habitant['Cible · Jobless'/360, l='ServerLevel[world]', x=176.00, y=100.00, z=173.09] died: Cible · Jobless was killed
+[15:04:47] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed Cible · Jobless
+[15:04:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed 11 entities
+[15:04:51] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Raid lance : 5 pillards
+[15:04:57] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Raid pillards OK
+[15:04:57] [Server thread/INFO] [minecraft/LivingEntity]: Named entity Habitant['Gaspard · Guard'/307, l='ServerLevel[world]', x=235.50, y=230.00, z=215.06] died: Gaspard · Guard was slain by Brigand
+[15:04:59] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed 4 entities
+[15:05:01] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed Brigand Archer
+[15:05:06] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Victoire raid OK
+[15:05:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Marked 16 chunks in Overworld from [18, 18] to [21, 21] to be force loaded
+[15:05:13] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Generated structure "terresoubliees:crypte_du_roi" at 320, 0, 320
+[15:05:18] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Crypte OK
+[15:05:20] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Test passed. Count: 7
+[15:05:22] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Revenants crypte OK
+[15:05:24] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 4 block(s)
+[15:05:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Salle du trone OK
+[15:05:28] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Rumeur OK : crypte a 100 blocs, direction sud
+[15:05:30] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: The nearest terresoubliees:crypte_du_roi is at [32, ~, 112] (116 blocks away)
+[15:05:30] [Server thread/INFO] [minecraft/LocateCommand]: Locating element terresoubliees:crypte_du_roi took 0 ms
+[15:05:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Marked 12 chunks in Overworld from [15, 12] to [18, 15] to be force loaded
+[15:05:34] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 1681 block(s)
+[15:05:36] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: No blocks were filled
+[15:05:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 270, 230, 220
+[15:05:40] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 271, 230, 220
+[15:05:42] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 271, 230, 220 with [Paper]
+[15:05:44] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 271, 230, 220 with [Bread]
+[15:05:46] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 271, 230, 220 with [Emerald]
+[15:05:48] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 271, 230, 220 with [Iron Ingot]
+[15:05:50] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 271, 230, 220 with [Oak Planks]
+[15:05:52] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 271, 230, 220 with [Stick]
+[15:05:54] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 271, 230, 220 with [Cobblestone]
+[15:05:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 271, 230, 220 with [Coal]
+[15:05:58] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 271, 230, 220 with [Rubble Stone]
+[15:06:00] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 271, 230, 220 with [Bronze Ingot]
+[15:06:02] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 271, 230, 220 with [Stone Bricks]
+[15:06:04] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 271, 230, 220 with [Glass]
+[15:06:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 271, 230, 220 with [Book]
+[15:06:08] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 271, 230, 220 with [Wheat]
+[15:06:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 271, 230, 220 with [Wheat Seeds]
+[15:06:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 271, 230, 220 with [Apple]
+[15:06:14] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 271, 230, 220 with [Tin Ingot]
+[15:06:16] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 271, 230, 220 with [Oak Planks]
+[15:06:18] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Recherche lancee : recensement (📜 Pierremont: research “Census” started (1 min).)
+[15:06:20] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Recherche refusee : palissades (A research is already in progress: Census.)
+[15:06:22] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Recherche terminee : recensement (1 recherches, niveau 1)
+[15:06:24] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Recherche lancee : organisation (📜 Pierremont: research “Guild Organisation” started (2 min).)
+[15:06:26] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Recherche terminee : organisation (2 recherches, niveau 1)
+[15:06:28] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Test passed. Count: 40
+[15:06:30] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Cout recherche OK
+[15:06:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Recherche lancee : palissades (📜 Pierremont: research “Palisades” started (1 min).)
+[15:06:34] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Recherche terminee : palissades (3 recherches, niveau 1)
+[15:06:36] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Recherche lancee : logements (📜 Pierremont: research “Better Housing” started (2 min).)
+[15:06:38] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Recherche terminee : logements (4 recherches, niveau 1)
+[15:06:40] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Recherche lancee : metallurgie (📜 Pierremont: research “Metallurgy” started (2 min).)
+[15:06:42] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Recherche terminee : metallurgie (5 recherches, niveau 1)
+[15:06:44] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Recherche lancee : extraction (📜 Pierremont: research “Deep Mining” started (2 min).)
+[15:06:46] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Recherche terminee : extraction (6 recherches, niveau 1)
+[15:06:48] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Recherche lancee : marches (📜 Pierremont: research “Markets” started (1 min).)
+[15:06:50] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Recherche terminee : marches (7 recherches, niveau 1)
+[15:06:52] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Recherche refusee : gestion (The village must first become a Village.)
+[15:06:54] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Recherche lancee : rotation (📜 Pierremont: research “Crop Rotation” started (1 min).)
+[15:06:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Village Pierremont : niveau 1, 0 habitants, 0 batiments, chantier aucun (0 %), 7 recherches, capacite 8
+[15:06:58] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Construction site opened: Mine Shaft for Pierremont. Materials:
+[15:06:58] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 6 × Cobblestone
+[15:06:58] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 69 × Rubble Stone
+[15:06:58] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 7 × Ladder
+[15:06:58] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Lantern
+[15:06:58] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 2 × Iron Ore
+[15:06:58] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 2 × Coal Ore
+[15:06:58] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 9 × Gravel
+[15:06:58] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 24 × Coarse Dirt
+[15:06:58] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 12 × Stone Bricks
+[15:06:58] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 20 × Spruce Fence
+[15:06:58] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 3 × Barrel
+[15:06:58] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 2 × Rail
+[15:06:58] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Block of Coal
+[15:06:58] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Crafting Table
+[15:06:58] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Cobblestone Slab
+[15:06:58] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 3 × Iron Chain
+[15:06:58] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 2 × Torch
+[15:06:58] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 14 × Oak Beam
+[15:06:58] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 8 × Shingle Stairs
+[15:06:58] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 8 × Shingle Slab
+[15:07:00] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Chantier termine : mine
+[15:07:02] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Mine OK
+[15:07:04] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Construction site opened: Hunter's Lodge for Pierremont. Materials:
+[15:07:04] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 48 × Spruce Planks
+[15:07:04] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 6 × Coarse Dirt
+[15:07:04] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 12 × Oak Beam
+[15:07:04] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 55 × Spruce Log
+[15:07:04] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Brown Bed
+[15:07:04] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Crafting Table
+[15:07:04] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 6 × Spruce Fence
+[15:07:04] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Barrel
+[15:07:04] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Hay Bale
+[15:07:04] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Smoker
+[15:07:04] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Campfire
+[15:07:04] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Oak Log
+[15:07:04] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Spruce Door
+[15:07:04] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Target
+[15:07:04] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 3 × Glass Pane
+[15:07:04] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Spruce Trapdoor
+[15:07:04] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 4 × Brown Carpet
+[15:07:04] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 76 × Shingle Stairs
+[15:07:04] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Lantern
+[15:07:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Chantier termine : cabane_chasseur
+[15:07:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Cabane OK
+[15:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Construction site opened: Smithy for Pierremont. Materials:
+[15:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 94 × Rubble Stone
+[15:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 4 × Gravel
+[15:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 47 × Oak Beam
+[15:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Foundry
+[15:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Rubble Stone Stairs
+[15:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Grindstone
+[15:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Smithing Table
+[15:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 2 × Block of Coal
+[15:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 4 × Spruce Fence
+[15:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Barrel
+[15:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Anvil
+[15:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 3 × Spruce Log
+[15:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Cauldron
+[15:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Smooth Stone Slab
+[15:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 2 × Glass Pane
+[15:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 16 × Shingle Slab
+[15:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 11 × Wattle and Daub
+[15:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 81 × Shingle Stairs
+[15:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 2 × Lantern
+[15:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 6 × Cross Timber Framing
+[15:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Rubble Stone Slab
+[15:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat:   • 1 × Campfire
+[15:07:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Chantier termine : forge
+[15:07:14] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Amelioration OK : mine niveau 2 (⚒ Pierremont: the Mine Shaft reaches level 2!)
+[15:07:16] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Amelioration refusee : mine (Research “Land Management” is required.)
+[15:07:18] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Test passed. Count: 32
+[15:07:20] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Artisan mineur : 24 objets
+[15:07:22] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Test passed. Count: 48
+[15:07:24] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Set [test] for #pierre1 to 16
+[15:07:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Mineur OK
+[15:07:28] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 271, 230, 220 with [Raw Iron]
+[15:07:30] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Test passed. Count: 48
+[15:07:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Artisan forgeron : 8 objets
+[15:07:34] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Test passed. Count: 56
+[15:07:36] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Set [test] for #fer1 to 8
+[15:07:38] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Forgeron OK
+[15:07:40] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: #fer1 has 8 [test]
+[15:07:42] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Artisan chasseur : 2 objets
+[15:07:44] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Chasseur OK
+[15:07:46] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Offres du marchand OK (14 offres) : 1 minecraft:emerald -> 6 minecraft:bread; 1 minecraft:emerald -> 16 minecraft:oak_planks; 20 minecraft:wheat -> 1 minecraft:emerald; 12 minecraft:oak_log -> 1 minecraft:emerald; 12 minecraft:spruce_log -> 1 minecraft:emerald; 2 terresoubliees:fourrure_de_loup -> 1 minecraft:emerald; 4 terresoubliees:venaison_crue -> 1 minecraft:emerald; 6 minecraft:raw_iron -> 1 minecraft:emerald; 16 minecraft:coal -> 1 minecraft:emerald; 3 minecraft:emerald -> 1 minecraft:iron_pickaxe; 2 minecraft:emerald -> 1 minecraft:bow; 2 minecraft:emerald -> 1 terresoubliees:parchemin_rumeur; 3 minecraft:emerald -> 1 terresoubliees:plan_chaumiere; 4 minecraft:emerald -> 1 terresoubliees:plan_boulangerie; 
+[15:07:48] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Hugo · Miner
+[15:07:50] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Robert · Guard
+[15:07:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Metier mineur OK
+[15:08:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: The value of attribute Armor for entity Robert · Guard is 4.0
+[15:08:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Palissades OK
+[15:08:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: #armure has 4 [test]
+[15:08:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: /competences [<joueur>]
+[15:08:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: /competences [ajouter] <joueur> <branche> <points>
+[15:08:14] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: /village info <pierre>
+[15:08:14] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: /village terminer <pierre>
+[15:08:14] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: /village produire <pierre>
+[15:08:14] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: /village offres <pierre>
+[15:08:14] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: /village raid <pierre>
+[15:08:14] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: /village rechercher <pierre> <recherche>
+[15:08:14] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: /village achever <pierre>
+[15:08:14] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: /village ameliorer <pierre> <plan>
+[15:08:14] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: /village artisan <pierre> <metier>
+[15:08:14] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: /village chantier <pierre> <plan> <porte> <direction>
+[15:08:45] [Server thread/INFO] [fr.te.co.TerresOubliees/]: CARTE_OK /home/runner/work/terres-oubliees/terres-oubliees/srv/carte_monde.png (251x251 points, 1 point = 56 blocs)
+[15:08:45] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Carte écrite : /home/runner/work/terres-oubliees/terres-oubliees/srv/carte_monde.png
+[15:08:45] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 28520ms or 570 ticks behind
+[15:09:18] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Fin des tests
+[15:09:23] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Stopping the server
+[15:09:23] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[15:09:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[15:09:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[15:09:24] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[15:09:25] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[15:09:26] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[15:09:26] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Closing FML Loader 56fe4240
+[15:09:26] [main/INFO] [ne.ne.fm.ModLoader/]: Clearing ModLoader

@@ -1,0 +1,10 @@
+net/minecraft/server/level/ServerBossEvent.class
+net/minecraft/world/BossEvent.class
+net/minecraft/world/entity/ai/goal/RangedAttackGoal.class
+net/minecraft/world/entity/ai/goal/RangedBowAttackGoal.class
+net/minecraft/world/entity/monster/RangedAttackMob.class
+net/minecraft/world/entity/monster/skeleton/AbstractSkeleton.class
+net/minecraft/world/entity/projectile/Projectile.class
+net/minecraft/world/entity/projectile/ProjectileUtil.class
+net/minecraft/world/entity/projectile/arrow/AbstractArrow.class
+net/minecraft/world/entity/projectile/arrow/Arrow.class

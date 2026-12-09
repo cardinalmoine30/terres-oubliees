@@ -1,0 +1,60 @@
+      12542: new           #16                // class net/minecraft/world/item/Item$Properties
+      12545: dup
+      12546: invokespecial #18                // Method net/minecraft/world/item/Item$Properties."<init>":()V
+      12549: getstatic     #6300              // Field net/minecraft/world/item/ToolMaterial.WOOD:Lnet/minecraft/world/item/ToolMaterial;
+      12552: ldc_w         #258               // float 3.0f
+      12555: ldc_w         #6306              // float -2.4f
+      12558: invokevirtual #6307              // Method net/minecraft/world/item/Item$Properties.sword:(Lnet/minecraft/world/item/ToolMaterial;FF)Lnet/minecraft/world/item/Item$Properties;
+      12561: getstatic     #675               // Field net/minecraft/world/level/storage/loot/providers/number/ints/ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE:Lnet/minecraft/resources/ResourceKey;
+      12564: invokevirtual #180               // Method net/minecraft/world/item/Item$Properties.cookingFuel:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/world/item/Item$Properties;
+      12567: invokestatic  #669               // Method registerItem:(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/item/Item$Properties;)Lnet/minecraft/world/item/Item;
+--
+      12708: new           #16                // class net/minecraft/world/item/Item$Properties
+      12711: dup
+      12712: invokespecial #18                // Method net/minecraft/world/item/Item$Properties."<init>":()V
+      12715: getstatic     #6353              // Field net/minecraft/world/item/ToolMaterial.COPPER:Lnet/minecraft/world/item/ToolMaterial;
+      12718: ldc_w         #258               // float 3.0f
+      12721: ldc_w         #6306              // float -2.4f
+      12724: invokevirtual #6307              // Method net/minecraft/world/item/Item$Properties.sword:(Lnet/minecraft/world/item/ToolMaterial;FF)Lnet/minecraft/world/item/Item$Properties;
+      12727: invokestatic  #669               // Method registerItem:(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/item/Item$Properties;)Lnet/minecraft/world/item/Item;
+      12730: putstatic     #6355              // Field COPPER_SWORD:Lnet/minecraft/world/item/Item;
+      12733: getstatic     #6357              // Field net/minecraft/references/ItemIds.COPPER_SHOVEL:Lnet/minecraft/resources/ResourceKey;
+--
+      12846: new           #16                // class net/minecraft/world/item/Item$Properties
+      12849: dup
+      12850: invokespecial #18                // Method net/minecraft/world/item/Item$Properties."<init>":()V
+      12853: getstatic     #6383              // Field net/minecraft/world/item/ToolMaterial.STONE:Lnet/minecraft/world/item/ToolMaterial;
+      12856: ldc_w         #258               // float 3.0f
+      12859: ldc_w         #6306              // float -2.4f
+      12862: invokevirtual #6307              // Method net/minecraft/world/item/Item$Properties.sword:(Lnet/minecraft/world/item/ToolMaterial;FF)Lnet/minecraft/world/item/Item$Properties;
+      12865: invokestatic  #669               // Method registerItem:(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/item/Item$Properties;)Lnet/minecraft/world/item/Item;
+      12868: putstatic     #6385              // Field STONE_SWORD:Lnet/minecraft/world/item/Item;
+      12871: getstatic     #6387              // Field net/minecraft/references/ItemIds.STONE_SHOVEL:Lnet/minecraft/resources/ResourceKey;
+--
+      12984: new           #16                // class net/minecraft/world/item/Item$Properties
+      12987: dup
+      12988: invokespecial #18                // Method net/minecraft/world/item/Item$Properties."<init>":()V
+      12991: getstatic     #6410              // Field net/minecraft/world/item/ToolMaterial.GOLD:Lnet/minecraft/world/item/ToolMaterial;
+      12994: ldc_w         #258               // float 3.0f
+      12997: ldc_w         #6306              // float -2.4f
+      13000: invokevirtual #6307              // Method net/minecraft/world/item/Item$Properties.sword:(Lnet/minecraft/world/item/ToolMaterial;FF)Lnet/minecraft/world/item/Item$Properties;
+      13003: invokestatic  #669               // Method registerItem:(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/item/Item$Properties;)Lnet/minecraft/world/item/Item;
+      13006: putstatic     #6412              // Field GOLDEN_SWORD:Lnet/minecraft/world/item/Item;
+      13009: getstatic     #6414              // Field net/minecraft/references/ItemIds.GOLDEN_SHOVEL:Lnet/minecraft/resources/ResourceKey;
+--
+      13120: new           #16                // class net/minecraft/world/item/Item$Properties
+      13123: dup
+      13124: invokespecial #18                // Method net/minecraft/world/item/Item$Properties."<init>":()V
+      13127: getstatic     #6437              // Field net/minecraft/world/item/ToolMaterial.IRON:Lnet/minecraft/world/item/ToolMaterial;
+      13130: ldc_w         #258               // float 3.0f
+      13133: ldc_w         #6306              // float -2.4f
+      13136: invokevirtual #6307              // Method net/minecraft/world/item/Item$Properties.sword:(Lnet/minecraft/world/item/ToolMaterial;FF)Lnet/minecraft/world/item/Item$Properties;
+      13139: invokestatic  #669               // Method registerItem:(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/item/Item$Properties;)Lnet/minecraft/world/item/Item;
+      13142: putstatic     #6439              // Field IRON_SWORD:Lnet/minecraft/world/item/Item;
+      13145: getstatic     #6441              // Field net/minecraft/references/ItemIds.IRON_SHOVEL:Lnet/minecraft/resources/ResourceKey;
+--
+      13258: new           #16                // class net/minecraft/world/item/Item$Properties
+      13261: dup
+      13262: invokespecial #18                // Method net/minecraft/world/item/Item$Properties."<init>":()V
+      13265: getstatic     #6465              // Field net/minecraft/world/item/ToolMaterial.DIAMOND:Lnet/minecraft/world/item/ToolMaterial;
+      13268: ldc_w         #258               // float 3.0f

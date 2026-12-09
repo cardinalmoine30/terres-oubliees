@@ -1,0 +1,12 @@
+  public final net.minecraft.client.Options options;
+  private final net.minecraft.server.packs.repository.PackRepository resourcePackRepository;
+  void updateFontOptions();
+  public java.util.concurrent.CompletableFuture<java.lang.Void> reloadResourcePacks();
+  private java.util.concurrent.CompletableFuture<java.lang.Void> reloadResourcePacks(boolean, net.minecraft.client.GameLoadCookie);
+  public static void fillReport(net.minecraft.client.Minecraft, net.minecraft.client.resources.language.LanguageManager, java.lang.String, net.minecraft.client.Options, net.minecraft.CrashReport);
+  private static net.minecraft.SystemReport fillSystemReport(net.minecraft.SystemReport, net.minecraft.client.Minecraft, net.minecraft.client.resources.language.LanguageManager, java.lang.String, net.minecraft.client.Options);
+  public static net.minecraft.client.Minecraft getInstance();
+  public net.minecraft.server.packs.repository.PackRepository getResourcePackRepository();
+  private void lambda$reloadResourcePacks$0(boolean, net.minecraft.client.GameLoadCookie, java.util.concurrent.CompletableFuture, java.util.Optional);
+  private void lambda$reloadResourcePacks$2(java.util.concurrent.CompletableFuture, net.minecraft.client.GameLoadCookie);
+  private void lambda$reloadResourcePacks$1(boolean, net.minecraft.client.GameLoadCookie, java.lang.Throwable);

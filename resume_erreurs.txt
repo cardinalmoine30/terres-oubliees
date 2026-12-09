@@ -1,0 +1,102 @@
+10:[14:50:39] [main/INFO] [ne.ne.fm.lo.mo.lo.GameLocator/]: Failed to find common Minecraft classes and resources on the classpath. Assuming we're launching production.
+17:		Les Terres Oubliées 0.4.0 (terresoubliees)
+24: - geckolib (jar(mods/terresoubliees-0.4.0.jar > geckolib-neoforge-26.3-5.5.7.jar))
+29: - terresoubliees (jar(mods/terresoubliees-0.4.0.jar))
+53:2026-12-09T14:50:50.354234106Z Server thread ERROR An exception occurred processing Appender DebugFile
+54:org.apache.logging.log4j.core.appender.AppenderLoggingException: java.lang.NoClassDefFoundError: Could not initialize class io.netty.channel.kqueue.Native
+75:Caused by: java.lang.NoClassDefFoundError: Could not initialize class io.netty.channel.kqueue.Native
+98:Caused by: java.lang.ExceptionInInitializerError: Exception java.lang.IllegalStateException: Only supported on OSX/BSD [in thread "Server thread"]
+118:[14:50:53] [Server thread/INFO] [fr.te.co.TerresOubliees/]: TERRES_OK serveur demarre avec Les Terres Oubliees
+125:[14:51:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Blocs etain OK
+131:[14:51:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Blocs argent bronze OK
+135:[14:51:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Objets etain OK
+140:[14:51:41] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Outils bronze OK
+147:[14:51:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Armes OK
+153:[14:52:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Armure OK
+162:[14:52:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Fonderie allumee OK
+163:[14:52:53] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Fonderie bronze OK
+164:[14:52:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Fonderie acier OK
+165:[14:52:57] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Fonderie consomme OK
+174:[14:53:20] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Habitant OK
+176:[14:54:34] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Bucheron OK
+177:[14:54:36] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Arbre coupe OK
+188:[14:54:58] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Blocs eldoria OK
+189:[14:55:00] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Centre tempere OK
+190:[14:55:02] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: The nearest terresoubliees:marches_du_givre is at [-2240, 175, -1120] (2504 blocks away)
+191:[14:55:02] [Server thread/INFO] [minecraft/LocateCommand]: Locating element terresoubliees:marches_du_givre took 314 ms
+192:[14:55:04] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: The nearest terresoubliees:terres_calcinees is at [1696, 175, 1696] (2398 blocks away)
+193:[14:55:04] [Server thread/INFO] [minecraft/LocateCommand]: Locating element terresoubliees:terres_calcinees took 165 ms
+194:[14:55:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: The nearest terresoubliees:profondeurs_luminescentes is at [-1120, -17, -1120] (1595 blocks away)
+195:[14:55:06] [Server thread/INFO] [minecraft/LocateCommand]: Locating element terresoubliees:profondeurs_luminescentes took 68 ms
+197:[14:55:18] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Ocean OK
+200:[14:55:27] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Placed "terresoubliees:minerai_fer_gele" at 136, 157, 136
+202:[14:55:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Fer gele naturel OK
+207:[14:55:46] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Filon naturel OK
+209:[14:55:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Filon argent OK
+212:[14:56:01] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Placed "terresoubliees:minerai_etain" at 72, 157, 72
+214:[14:56:05] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Filon place OK
+224:[14:56:25] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Construction OK
+227:[14:56:31] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dropped 2 [Shingle Slab] from loot table terresoubliees:blocks/bardeaux_dalle
+229:[14:56:35] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Dalle double OK
+232:[14:56:41] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Butin escalier OK
+238:[14:56:53] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Armure glaciaire OK
+256:[14:57:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Armures sets OK
+261:[14:57:39] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Mithril adamantite OK
+268:[14:57:57] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Creatures OK
+272:[14:58:05] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Butin creatures OK
+278:[14:58:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Objets village OK
+282:[14:58:25] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Butin coffres OK
+288:[14:58:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Diag igloo OK
+289:[14:58:39] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Loaded template "terresoubliees:tour_ruinee" at 160, 100, 160
+290:[14:58:41] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Gabarit tour OK
+292:[14:58:47] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Loaded template "terresoubliees:campement_abandonne" at 160, 100, 160
+293:[14:58:49] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Gabarit campement OK
+295:[14:58:53] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Loaded template "terresoubliees:cercle_de_pierres" at 160, 100, 160
+296:[14:58:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Gabarit cercle OK
+298:[14:58:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Poutre OK
+299:[14:59:01] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: The nearest terresoubliees:tour_ruinee is at [256, ~, 240] (350 blocks away)
+300:[14:59:01] [Server thread/INFO] [minecraft/LocateCommand]: Locating element terresoubliees:tour_ruinee took 0 ms
+301:[14:59:03] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: The nearest terresoubliees:cercle_de_pierres is at [-336, ~, 96] (349 blocks away)
+302:[14:59:03] [Server thread/INFO] [minecraft/LocateCommand]: Locating element terresoubliees:cercle_de_pierres took 7 ms
+303:[14:59:05] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: The nearest terresoubliees:campement_abandonne is at [208, ~, 16] (208 blocks away)
+304:[14:59:05] [Server thread/INFO] [minecraft/LocateCommand]: Locating element terresoubliees:campement_abandonne took 0 ms
+368:[15:01:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Macon OK
+370:[15:01:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Fermier replante OK
+372:[15:01:15] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Fermier recolte OK
+373:[15:01:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Fermier stockage OK
+374:[15:01:19] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Garde OK
+378:[15:01:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Chaumiere OK
+392:[15:01:35] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Puits OK
+417:[15:01:41] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Forge OK
+443:[15:01:47] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Boulangerie OK
+463:[15:01:53] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Scierie OK
+477:[15:01:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Etal OK
+483:[15:02:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Fournee OK
+484:[15:02:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Sciage OK
+493:[15:03:16] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Boulanger OK
+495:[15:03:20] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Scieur OK
+498:[15:03:26] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Offres du marchand OK (10 offres) : 1 minecraft:emerald -> 6 minecraft:bread; 1 minecraft:emerald -> 16 minecraft:birch_planks; 20 minecraft:wheat -> 1 minecraft:emerald; 12 minecraft:oak_log -> 1 minecraft:emerald; 12 minecraft:spruce_log -> 1 minecraft:emerald; 2 terresoubliees:fourrure_de_loup -> 1 minecraft:emerald; 4 terresoubliees:venaison_crue -> 1 minecraft:emerald; 2 minecraft:emerald -> 1 terresoubliees:parchemin_rumeur; 3 minecraft:emerald -> 1 terresoubliees:plan_chaumiere; 4 minecraft:emerald -> 1 terresoubliees:plan_boulangerie; 
+505:[15:03:41] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Ennemis OK
+506:[15:03:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Mort-vivant OK
+510:[15:03:51] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Butin roi OK
+515:[15:04:01] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Butin crypte OK
+518:[15:04:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Objets aventure OK
+524:[15:04:25] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Archer vise seul OK
+528:[15:04:41] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Archer OK
+534:[15:04:57] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Raid pillards OK
+538:[15:05:06] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Victoire raid OK
+540:[15:05:13] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Generated structure "terresoubliees:crypte_du_roi" at 320, 0, 320
+541:[15:05:18] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Crypte OK
+543:[15:05:22] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Revenants crypte OK
+545:[15:05:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Salle du trone OK
+547:[15:05:30] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: The nearest terresoubliees:crypte_du_roi is at [32, ~, 112] (116 blocks away)
+548:[15:05:30] [Server thread/INFO] [minecraft/LocateCommand]: Locating element terresoubliees:crypte_du_roi took 0 ms
+578:[15:06:30] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Cout recherche OK
+614:[15:07:02] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Mine OK
+636:[15:07:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Cabane OK
+667:[15:07:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Mineur OK
+673:[15:07:38] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Forgeron OK
+676:[15:07:44] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Chasseur OK
+677:[15:07:46] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Offres du marchand OK (14 offres) : 1 minecraft:emerald -> 6 minecraft:bread; 1 minecraft:emerald -> 16 minecraft:oak_planks; 20 minecraft:wheat -> 1 minecraft:emerald; 12 minecraft:oak_log -> 1 minecraft:emerald; 12 minecraft:spruce_log -> 1 minecraft:emerald; 2 terresoubliees:fourrure_de_loup -> 1 minecraft:emerald; 4 terresoubliees:venaison_crue -> 1 minecraft:emerald; 6 minecraft:raw_iron -> 1 minecraft:emerald; 16 minecraft:coal -> 1 minecraft:emerald; 3 minecraft:emerald -> 1 minecraft:iron_pickaxe; 2 minecraft:emerald -> 1 minecraft:bow; 2 minecraft:emerald -> 1 terresoubliees:parchemin_rumeur; 3 minecraft:emerald -> 1 terresoubliees:plan_chaumiere; 4 minecraft:emerald -> 1 terresoubliees:plan_boulangerie; 
+680:[15:07:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Metier mineur OK
+682:[15:08:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] Palissades OK
