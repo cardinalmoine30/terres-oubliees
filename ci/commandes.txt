@@ -387,6 +387,7 @@ locate structure terresoubliees:crypte_du_roi
 
 # ----- Version 0.4 « Progression » -----
 # Village d'essai neuf (pierre en 270 230 220), coffre bien garni pour payer les recherches.
+forceload add 250 200 290 240
 fill 250 229 200 290 229 240 minecraft:stone
 fill 250 230 200 290 245 240 minecraft:air
 setblock 270 230 220 terresoubliees:pierre_de_fondation
@@ -408,6 +409,7 @@ item replace block 271 230 220 container.13 with minecraft:wheat 64
 item replace block 271 230 220 container.14 with minecraft:wheat_seeds 32
 item replace block 271 230 220 container.15 with minecraft:apple 16
 item replace block 271 230 220 container.16 with terresoubliees:lingot_etain 8
+item replace block 271 230 220 container.17 with minecraft:oak_planks 64
 # Recherches : lancement, refus pendant une autre recherche, fin, prérequis et niveau de village.
 village rechercher 270 230 220 recensement
 village rechercher 270 230 220 palissades
