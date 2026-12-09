@@ -66,6 +66,24 @@ public final class CarteEldoria {
                                             : "Rumeur OK : crypte a " + i.distance() + " blocs, direction " + i.direction();
                                     ctx.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal(texte), false);
                                     return i == null ? 0 : 1;
+                                })))
+                .then(Commands.literal("cibles")
+                        .requires(source -> source.getEntity() == null) // console : qui vise qui (diagnostic des combats)
+                        .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
+                                .executes(ctx -> {
+                                    var pos = net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos(ctx, "pos");
+                                    StringBuilder texte = new StringBuilder("Cibles :");
+                                    int n = 0;
+                                    for (var mob : ctx.getSource().getLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class,
+                                            new net.minecraft.world.phys.AABB(pos).inflate(32.0))) {
+                                        var cible = mob.getTarget();
+                                        texte.append(' ').append(mob.getName().getString()).append(" -> ")
+                                                .append(cible == null ? "personne" : cible.getName().getString()).append(';');
+                                        n += cible == null ? 0 : 1;
+                                    }
+                                    String fin = texte.toString();
+                                    ctx.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal(fin), false);
+                                    return n;
                                 }))));
     }
 

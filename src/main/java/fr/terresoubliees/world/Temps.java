@@ -12,9 +12,9 @@ public final class Temps {
     private Temps() {
     }
 
-    /** Ticks écoulés sur l'horloge du jour depuis la création du monde. */
+    /** Ticks écoulés sur l'horloge de la Surface (celle que règle /time set day|night). */
     public static long total(ServerLevel niveau) {
-        return niveau.getGameTime();
+        return niveau.getOverworldClockTime();
     }
 
     /** Heure dans la journée, de 0 (lever du soleil) à 23999. */

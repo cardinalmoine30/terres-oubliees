@@ -350,6 +350,13 @@ summon terresoubliees:pillard_archer 160.5 100 170.5 {Tags:["t_archer"],Persiste
 summon terresoubliees:habitant 170.5 100 170.5 {Nom:"Cible",Tags:["t_cible"]}
 attendre 6
 execute store result score #pv test run data get entity @e[tag=t_cible,limit=1] Health
+terresoubliees cibles 165 100 170
+execute if entity @e[type=minecraft:arrow] run say Archer vise seul OK
+execute unless entity @e[type=minecraft:arrow] unless score #pv test matches 20.. run say Archer vise seul OK
+damage @e[tag=t_archer,limit=1] 1 minecraft:mob_attack by @e[tag=t_cible,limit=1]
+attendre 6
+execute store result score #pv test run data get entity @e[tag=t_cible,limit=1] Health
+terresoubliees cibles 165 100 170
 execute if entity @e[type=minecraft:arrow] run say Archer OK
 execute unless entity @e[type=minecraft:arrow] unless score #pv test matches 20.. run say Archer OK
 kill @e[tag=t_archer]
@@ -373,7 +380,7 @@ attendre 3
 execute if entity @e[type=terresoubliees:roi_revenant] run say Crypte OK
 execute store result score #rev test if entity @e[type=terresoubliees:revenant]
 execute if score #rev test matches 4.. run say Revenants crypte OK
-execute store success score #trone test run fill 288 -64 288 351 200 351 minecraft:deepslate_bricks replace minecraft:chiseled_deepslate
+execute store success score #trone test at @e[type=terresoubliees:roi_revenant,limit=1] run fill ~-12 ~-4 ~-12 ~12 ~8 ~12 minecraft:deepslate_bricks replace minecraft:chiseled_deepslate
 execute if score #trone test matches 1 run say Salle du trone OK
 terresoubliees rumeur 0 80 0
 locate structure terresoubliees:crypte_du_roi
