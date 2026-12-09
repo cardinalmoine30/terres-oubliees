@@ -48,6 +48,7 @@ class Grille:
         self.nom = nom
         self.b = {}            # (x, y, z) → état
         self.nbt = {}          # (x, y, z) → données de l'entité de bloc (coffres)
+        self.entites = []      # (x, y, z, id) : créatures placées avec la structure (persistantes)
 
     # -------------------------------------------------------------- pose
     def pose(self, x, y, z, e):
@@ -76,6 +77,15 @@ class Grille:
     def coffre(self, x, y, z, butin, facing="south"):
         self.pose(x, y, z, etat("chest", facing=facing, type="single", waterlogged="false"))
         self.nbt[(x, y, z)] = {"LootTable": butin}
+
+    def piege(self, x, y, z, butin, facing):
+        """Distributeur caché dans un mur (rempli par une table de butin : des flèches)."""
+        self.pose(x, y, z, etat("dispenser", facing=facing, triggered="false"))
+        self.nbt[(x, y, z)] = {"LootTable": butin}
+
+    def entite(self, x, y, z, ident):
+        """Créature placée avec la structure, sur le bloc (x, y, z) ; elle ne disparaît pas."""
+        self.entites.append((x, y, z, ident))
 
     # -------------------------------------------------------------- transformations
     def ruiner(self, graine, proportion, epargner=lambda x, y, z, e: False, mousse=None):
@@ -157,9 +167,14 @@ class Grille:
                 donnees.update({k: Chaine(v) for k, v in self.nbt[(x, y, z)].items()})
                 bloc["nbt"] = donnees
             blocs.append(bloc)
+        entites = []
+        for (x, y, z, ident) in self.entites:
+            entites.append({"pos": ListeDoubles([x - x0 + 0.5, y - y0 + 0.0, z - z0 + 0.5]),
+                            "blockPos": ListeEntiers([x - x0, y - y0, z - z0]),
+                            "nbt": {"id": Chaine(ident), "PersistenceRequired": Octet(1)}})
         racine = {"DataVersion": Entier(VERSION_DONNEES),
                   "size": ListeEntiers([x1 - x0 + 1, y1 - y0 + 1, z1 - z0 + 1]),
-                  "palette": Liste(palette), "blocks": Liste(blocs), "entities": Liste([])}
+                  "palette": Liste(palette), "blocks": Liste(blocs), "entities": Liste(entites)}
         return nbt_compresse(racine)
 
 
@@ -170,6 +185,14 @@ class Entier(int):
 
 
 class Chaine(str):
+    pass
+
+
+class Octet(int):
+    pass
+
+
+class ListeDoubles(list):
     pass
 
 
@@ -188,11 +211,15 @@ def _nom(f, nom):
 
 
 def _type(v):
+    if isinstance(v, Octet):
+        return 1
     if isinstance(v, Entier):
         return 3
+    if isinstance(v, float):
+        return 6
     if isinstance(v, str):
         return 8
-    if isinstance(v, (ListeEntiers, Liste)):
+    if isinstance(v, (ListeEntiers, ListeDoubles, Liste)):
         return 9
     if isinstance(v, dict):
         return 10
@@ -201,8 +228,12 @@ def _type(v):
 
 def _charge(f, v):
     t = _type(v)
-    if t == 3:
+    if t == 1:
+        f.write(struct.pack(">b", v))
+    elif t == 3:
         f.write(struct.pack(">i", v))
+    elif t == 6:
+        f.write(struct.pack(">d", v))
     elif t == 8:
         _nom(f, v)
     elif t == 9:
@@ -210,6 +241,10 @@ def _charge(f, v):
             f.write(struct.pack(">bi", 3, len(v)))
             for x in v:
                 f.write(struct.pack(">i", x))
+        elif isinstance(v, ListeDoubles):
+            f.write(struct.pack(">bi", 6, len(v)))
+            for x in v:
+                f.write(struct.pack(">d", float(x)))
         else:
             tt = _type(v[0]) if v else 0
             f.write(struct.pack(">bi", tt, len(v)))
@@ -244,6 +279,17 @@ def lire_nbt(donnees: bytes):
             return struct.unpack(">b", f.read(1))[0]
         if t == 3:
             return struct.unpack(">i", f.read(4))[0]
+        if t == 6:
+            return struct.unpack(">d", f.read(8))[0]
+        if t == 4:
+            return struct.unpack(">q", f.read(8))[0]
+        if t == 5:
+            return struct.unpack(">f", f.read(4))[0]
+        if t == 2:
+            return struct.unpack(">h", f.read(2))[0]
+        if t == 11:
+            n = struct.unpack(">i", f.read(4))[0]
+            return list(struct.unpack(f">{n}i", f.read(4 * n)))
         if t == 8:
             return nom()
         if t == 9:

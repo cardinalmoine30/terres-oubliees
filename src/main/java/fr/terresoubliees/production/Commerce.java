@@ -52,6 +52,9 @@ public final class Commerce {
                 offres.add(new MerchantOffer(new ItemCost(o, 2), new ItemStack(Items.EMERALD), 6, 3, 0.05F)));
         objet("venaison_crue").ifPresent(o ->
                 offres.add(new MerchantOffer(new ItemCost(o, 4), new ItemStack(Items.EMERALD), 6, 2, 0.05F)));
+        // Rumeurs : direction de la crypte du Roi Oublié la plus proche
+        objet("parchemin_rumeur").ifPresent(o ->
+                offres.add(new MerchantOffer(new ItemCost(Items.EMERALD, 2), new ItemStack(o), 4, 5, 0.05F)));
         // Plans de construction
         objet("plan_chaumiere").ifPresent(o ->
                 offres.add(new MerchantOffer(new ItemCost(Items.EMERALD, 3), new ItemStack(o), 2, 5, 0.05F)));

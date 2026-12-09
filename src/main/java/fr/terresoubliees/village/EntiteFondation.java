@@ -67,6 +67,10 @@ public class EntiteFondation extends BlockEntity {
     private Chantier chantier;
     /** Matériau qui manque au maçon (non sauvegardé : recalculé en travaillant). */
     private Item manque;
+    /** Raid en cours (non sauvegardé : un raid n'existe que tant que le village est chargé). */
+    private Raid raid;
+    /** Jour du dernier raid (pour espacer les raids). */
+    private long dernierRaid = -100;
 
     public EntiteFondation(BlockPos pos, BlockState etat) {
         super(ModEntitesBloc.FONDATION.get(), pos, etat);
@@ -228,6 +232,59 @@ public class EntiteFondation extends BlockEntity {
         manque = objet;
     }
 
+    // ------------------------------------------------------------------ raids
+
+    /** Appelé à chaque tick côté serveur (voir BlocFondation#getTicker). */
+    public static void tickServeur(net.minecraft.world.level.Level niveau, BlockPos pos, net.minecraft.world.level.block.state.BlockState etat,
+            EntiteFondation f) {
+        if (!(niveau instanceof ServerLevel serveur)) {
+            return;
+        }
+        long t = serveur.getGameTime();
+        if (f.raid != null) {
+            if (t % 20 == 0 && !f.raid.tick(serveur, f)) {
+                f.raid = null;
+            }
+            return;
+        }
+        if (t % 100 != 0 || !fr.terresoubliees.config.Configuration.RAIDS.get()
+                || serveur.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) {
+            return;
+        }
+        long heure = serveur.getDayTime() % 24000L;
+        long jour = serveur.getDayTime() / 24000L;
+        if (heure < 13000L || heure >= 13100L || jour - f.dernierRaid < fr.terresoubliees.config.Configuration.RAIDS_INTERVALLE.get()) {
+            return;
+        }
+        if (f.habitants(serveur).size() >= 4 && serveur.getRandom().nextDouble() < fr.terresoubliees.config.Configuration.RAIDS_CHANCE.get()) {
+            f.lancerRaid(serveur);
+        }
+    }
+
+    /** Lance un raid tout de suite ; renvoie le nombre de pillards (0 si un raid est déjà en cours ou impossible). */
+    public int lancerRaid(ServerLevel niveau) {
+        if (raid != null) {
+            return 0;
+        }
+        raid = Raid.lancer(niveau, this);
+        dernierRaid = niveau.getDayTime() / 24000L;
+        setChanged();
+        return raid == null ? 0 : raid.total();
+    }
+
+    public boolean raidEnCours() {
+        return raid != null;
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        if (raid != null) {
+            raid.arreter();
+            raid = null;
+        }
+    }
+
     // ------------------------------------------------------------------ sauvegarde
 
     @Override
@@ -240,6 +297,7 @@ public class EntiteFondation extends BlockEntity {
         batiments.clear();
         entree.read("Batiments", Batiment.CODEC.listOf()).ifPresent(batiments::addAll);
         chantier = entree.read("Chantier", Chantier.CODEC).orElse(null);
+        dernierRaid = entree.getLongOr("DernierRaid", -100L);
     }
 
     @Override
@@ -251,5 +309,6 @@ public class EntiteFondation extends BlockEntity {
         sortie.storeNullable("Fondateur", UUIDUtil.CODEC, fondateur);
         sortie.store("Batiments", Batiment.CODEC.listOf(), new ArrayList<>(batiments));
         sortie.storeNullable("Chantier", Chantier.CODEC, chantier);
+        sortie.putLong("DernierRaid", dernierRaid);
     }
 }

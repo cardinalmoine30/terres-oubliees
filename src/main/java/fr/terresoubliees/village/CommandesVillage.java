@@ -40,6 +40,8 @@ public final class CommandesVillage {
                         .executes(CommandesVillage::produire)))
                 .then(Commands.literal("offres").then(Commands.argument("pierre", BlockPosArgument.blockPos())
                         .executes(CommandesVillage::offres)))
+                .then(Commands.literal("raid").then(Commands.argument("pierre", BlockPosArgument.blockPos())
+                        .executes(CommandesVillage::raid)))
                 .then(Commands.literal("chantier").then(Commands.argument("pierre", BlockPosArgument.blockPos())
                         .then(Commands.argument("plan", StringArgumentType.word())
                                 .suggests((ctx, b) -> {
@@ -94,6 +96,17 @@ public final class CommandesVillage {
         TravailMacon.toutConstruire(ctx.getSource().getLevel(), f);
         ctx.getSource().sendSuccess(() -> Component.literal("Chantier termine : " + plan), true);
         return 1;
+    }
+
+    /** Lance tout de suite un raid de pillards sur ce village (essais). */
+    private static int raid(CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        EntiteFondation f = fondation(ctx);
+        if (f == null) {
+            return 0;
+        }
+        int n = f.lancerRaid(ctx.getSource().getLevel());
+        ctx.getSource().sendSuccess(() -> Component.literal(n > 0 ? "Raid lance : " + n + " pillards" : "Aucun raid lance"), true);
+        return n;
     }
 
     /** Liste les offres qu'un marchand de ce village ferait maintenant (vérification, tests). */

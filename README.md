@@ -9,14 +9,14 @@ Mod Minecraft médiéval-fantastique : explorez une île immense, fondez un vill
 | Minecraft | Java Edition **26.3** |
 | Chargeur | **NeoForge** 26.3.0.115 |
 | Dépendance | GeckoLib (déjà incluse dans le .jar) |
-| Version | 0.2.5 — version d'essai (shaders : Sodium + Iris dans le modpack) |
+| Version | 0.3.0 « Aventure » — pillards, raids sur les villages, crypte et premier boss |
 
 ![Carte d'Eldoria](docs/images/carte_eldoria.png)
 
 ## Jouer
 
 1. Installer Minecraft Java 26.3 avec NeoForge 26.3.
-2. Télécharger `terresoubliees-0.2.5.jar` dans la dernière release (onglet *Releases*).
+2. Télécharger `terresoubliees-0.3.0.jar` dans la dernière release (onglet *Releases*).
    La release **dev** contient toujours la toute dernière compilation.
 3. Le placer dans le dossier `mods` du jeu, puis créer un monde de type **« Eldoria (Terres Oubliées) »**.
 
@@ -30,6 +30,10 @@ blocs de Minecraft (pierre, bois, herbe, feuillages…) dans le style du mod. On
 Options → Packs de ressources.
 
 ## Aperçu
+
+![Raid de pillards sur le village](docs/images/raid.png)
+
+![Crypte du Roi Oublié](docs/images/crypte.png)
 
 ![Place du village : habitants par métier, forge, maison, puits, grange](docs/images/place_village.png)
 
@@ -65,6 +69,8 @@ Options → Packs de ressources.
 
 ## Avancement
 
+Avancement global : **44 %** de la version 1.0 — détail dans la [feuille de route](docs/ROADMAP.md).
+
 | Phase | Contenu | État |
 |---|---|---|
 | 0 | Préparation technique | ✅ |
@@ -72,7 +78,7 @@ Options → Packs de ressources.
 | 2 | L'île et les 5 premiers biomes | 🟡 lot 1/3 (type de monde Eldoria, climat, 5 biomes) |
 | 3 | Villages, habitants, production | 🟡 métiers, plans de construction, faim, niveaux |
 | 4 | Compétences et recherches | 🟡 compétences du personnage (5 branches) |
-| 5 | Combat, créatures, donjons | 🟡 3 créatures, 3 structures |
+| 5 | Combat, créatures, donjons | 🟡 ennemis, raids, crypte et premier boss |
 | 6 | Économie et expansion | ⬜ |
 | 7 | Les 9 biomes restants | ⬜ |
 | 8 | Optimisation et finition | ⬜ |
@@ -97,6 +103,8 @@ Options → Packs de ressources.
   garde, maçon), faim, niveaux (campement → cité) ; **plans de construction** (chaumière, grenier, tour de guet)
   bâtis bloc par bloc par le maçon avec les matériaux du coffre du village ; commande `/village`.
 - **Créatures** : loup des neiges, sanglier, cerf (modèles GeckoLib) ; fourrure, défense, venaison.
+- **Aventure (0.3)** : pillards (épéiste, archer), raids nocturnes sur les villages, revenants, crypte du Roi Oublié,
+  le Roi Revenant (boss) et sa lame, parchemin de rumeur vendu par le marchand.
 - **Structures d'Eldoria** : tours de guet en ruine, cercles de pierres, campements abandonnés.
 - **Compétences** : combat, artisanat, exploration, commandement, commerce ; bonus passifs ; commande `/competences`.
 
@@ -104,6 +112,7 @@ Options → Packs de ressources.
 
 - [Document de conception (GDD)](docs/GDD.md)
 - [Architecture technique](docs/ARCHITECTURE.md)
+- [Feuille de route et avancement](docs/ROADMAP.md)
 - [Journal de développement](docs/JOURNAL.md)
 
 ## Développement

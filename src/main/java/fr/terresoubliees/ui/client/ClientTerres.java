@@ -6,6 +6,10 @@ import fr.terresoubliees.citizens.ModHabitants;
 import fr.terresoubliees.core.TerresOubliees;
 import fr.terresoubliees.entities.Cerf;
 import fr.terresoubliees.entities.LoupDesNeiges;
+import fr.terresoubliees.entities.Pillard;
+import fr.terresoubliees.entities.PillardArcher;
+import fr.terresoubliees.entities.Revenant;
+import fr.terresoubliees.entities.RoiRevenant;
 import fr.terresoubliees.entities.ModCreatures;
 import fr.terresoubliees.entities.Sanglier;
 import fr.terresoubliees.ui.ModMenus;
@@ -38,5 +42,14 @@ public final class ClientTerres {
                 ctx -> new GeoEntityRenderer<Sanglier, LivingEntityRenderState>(ctx, ModCreatures.SANGLIER.get()));
         evenement.registerEntityRenderer(ModCreatures.CERF.get(),
                 ctx -> new GeoEntityRenderer<Cerf, LivingEntityRenderState>(ctx, ModCreatures.CERF.get()));
+        evenement.registerEntityRenderer(ModCreatures.PILLARD.get(),
+                ctx -> new GeoEntityRenderer<Pillard, LivingEntityRenderState>(ctx, ModCreatures.PILLARD.get()));
+        evenement.registerEntityRenderer(ModCreatures.PILLARD_ARCHER.get(),
+                ctx -> new GeoEntityRenderer<PillardArcher, LivingEntityRenderState>(ctx, ModCreatures.PILLARD_ARCHER.get()));
+        evenement.registerEntityRenderer(ModCreatures.REVENANT.get(),
+                ctx -> new GeoEntityRenderer<Revenant, LivingEntityRenderState>(ctx, ModCreatures.REVENANT.get()));
+        // Le Roi Revenant : même squelette que les autres, rendu 1,4 fois plus grand
+        evenement.registerEntityRenderer(ModCreatures.ROI_REVENANT.get(),
+                ctx -> new GeoEntityRenderer<RoiRevenant, LivingEntityRenderState>(ctx, ModCreatures.ROI_REVENANT.get()).withScale(1.4F));
     }
 }

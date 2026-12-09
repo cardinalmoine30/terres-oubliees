@@ -18,6 +18,9 @@ public final class ObjetsVillage {
     public static DeferredItem<Item> PELLE_A_PAIN;
     public static DeferredItem<Item> SCIE;
     public static DeferredItem<Item> BALANCE;
+    /** 0.3 « Aventure » : parchemin de rumeur (vers la crypte) et arme du Roi Revenant. */
+    public static DeferredItem<ParcheminRumeur> PARCHEMIN_RUMEUR;
+    public static DeferredItem<Item> LAME_DU_ROI;
 
     private ObjetsVillage() {}
 
@@ -28,6 +31,10 @@ public final class ObjetsVillage {
         TOUS.add(ModObjets.OBJETS.registerItem("oeuf_loup_des_neiges",
                 p -> new SpawnEggItem(p.spawnEgg(ModCreatures.LOUP_DES_NEIGES.get()))));
         TOUS.add(ModObjets.OBJETS.registerItem("oeuf_sanglier", p -> new SpawnEggItem(p.spawnEgg(ModCreatures.SANGLIER.get()))));
+        TOUS.add(ModObjets.OBJETS.registerItem("oeuf_pillard", p -> new SpawnEggItem(p.spawnEgg(ModCreatures.PILLARD.get()))));
+        TOUS.add(ModObjets.OBJETS.registerItem("oeuf_pillard_archer", p -> new SpawnEggItem(p.spawnEgg(ModCreatures.PILLARD_ARCHER.get()))));
+        TOUS.add(ModObjets.OBJETS.registerItem("oeuf_revenant", p -> new SpawnEggItem(p.spawnEgg(ModCreatures.REVENANT.get()))));
+        TOUS.add(ModObjets.OBJETS.registerItem("oeuf_roi_revenant", p -> new SpawnEggItem(p.spawnEgg(ModCreatures.ROI_REVENANT.get()))));
         TOUS.add(ModObjets.OBJETS.registerItem("oeuf_cerf", p -> new SpawnEggItem(p.spawnEgg(ModCreatures.CERF.get()))));
         PELLE_A_PAIN = ModObjets.OBJETS.registerSimpleItem("pelle_a_pain", p -> p.stacksTo(1));
         SCIE = ModObjets.OBJETS.registerSimpleItem("scie", p -> p.stacksTo(1));
@@ -35,6 +42,12 @@ public final class ObjetsVillage {
         TOUS.add(PELLE_A_PAIN);
         TOUS.add(SCIE);
         TOUS.add(BALANCE);
+        PARCHEMIN_RUMEUR = ModObjets.OBJETS.registerItem("parchemin_rumeur", ParcheminRumeur::new, p -> p.stacksTo(16));
+        LAME_DU_ROI = ModObjets.OBJETS.registerItem("lame_du_roi", Item::new,
+                p -> p.sword(net.minecraft.world.item.ToolMaterial.NETHERITE, 5.0F, -2.6F)
+                        .rarity(net.minecraft.world.item.Rarity.EPIC).fireResistant());
+        TOUS.add(PARCHEMIN_RUMEUR);
+        TOUS.add(LAME_DU_ROI);
         TOUS.add(ModObjets.OBJETS.registerSimpleItem("fourrure_de_loup"));
         TOUS.add(ModObjets.OBJETS.registerSimpleItem("defense_de_sanglier"));
         TOUS.add(ModObjets.OBJETS.registerSimpleItem("venaison_crue",

@@ -156,6 +156,12 @@ def catalogue():
     c["deepslate"] = ardoise
     c["deepslate_top"] = lambda: M.ardoise(201, dessus=True)
     c["cobbled_deepslate"] = lambda: M.paves_ronds(32, tons=["#4a4a50", "#55555b", "#3f3f45", "#5d5d62", "#47474c"])
+    ARDOISE = ["#4c4c54", "#43434a", "#56565e", "#3b3b42", "#505058"]
+    c["deepslate_bricks"] = lambda: M.pierre_taillee(26, tons=ARDOISE)
+    c["cracked_deepslate_bricks"] = lambda: M.pierre_taillee(26, tons=ARDOISE, fissures=1.3)
+    c["deepslate_tiles"] = lambda: M.pierre_taillee(27, tons=["#3e3e45", "#47474e", "#36363c", "#4b4b52"])
+    c["polished_deepslate"] = lambda: poli(M.roche_grenue, 404, "#4a4a51", ["#3a3a40", "#5a5a61"], 0.3, 0.6)
+    c["chiseled_deepslate"] = lambda: np.clip(M.pierre_sculptee(252) * np.array([0.52, 0.52, 0.58]), 0, 1)
     c["granite"] = lambda: M.roche_grenue(401, "#a77560", ["#c99582", "#4a3530", "#d8c2b6", "#8a5a4a"], 0.45, 0.8)
     c["diorite"] = lambda: M.roche_grenue(402, "#d6d3cd", ["#4c4a48", "#efede9", "#9a9792"], 0.3, 0.8)
     c["andesite"] = lambda: M.roche_grenue(403, "#87857f", ["#6d6b66", "#a3a19b", "#5e5c58"], 0.3, 0.6, 0.7)

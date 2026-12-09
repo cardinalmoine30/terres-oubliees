@@ -164,6 +164,38 @@ def balance():
     return image(rgb, a)
 
 
+def parchemin_rumeur():
+    """Parchemin roulé, ruban et sceau de cire rouge."""
+    rouleau = _masque(lambda d: d.polygon([(5, 22), (20, 7), (26, 13), (11, 28)], fill=1))
+    bouts = _masque(lambda d: (d.ellipse([(17, 4), (24, 11)], fill=1), d.ellipse([(3, 20), (10, 27)], fill=1)))
+    rgb, a = icone(rouleau, "#e2cfa0", graine=51, grain=0.25)
+    r2, a2 = icone(bouts, "#c8b07a", graine=52, grain=0.2)
+    rgb, a = superposer((rgb, a), (r2, a2))
+    ruban = _masque(lambda d: d.line([(9, 14), (19, 24)], fill=1, width=2))
+    rgb[ruban & (a > 0)] = rampe("#7a2a20")[2]
+    sceau = ellipse(17, 19, 2.6, 2.6)
+    r3, a3 = icone(sceau, "#b02a24", graine=53, grain=0.15)
+    return image(*superposer((rgb, a), (r3, a3)))
+
+
+def lame_du_roi():
+    """Lame du Roi Oublié : longue lame bleutée gravée de runes, garde et pommeau dorés, poignée violette."""
+    lame = _masque(lambda d: d.polygon([(27, 2), (29, 4), (12, 21), (10, 19)], fill=1))
+    garde = _masque(lambda d: d.polygon([(6, 17), (8, 15), (16, 23), (14, 25)], fill=1))
+    poignee = _masque(lambda d: d.line([(9, 22), (4, 27)], fill=1, width=2))
+    pommeau = ellipse(28, 3, 1.8, 1.8)
+    rgb, a = icone(lame, "#a8b8cc", graine=61, grain=0.15)
+    for k in range(4):  # runes lumineuses le long de la lame
+        x, y = 25 - 4 * k, 6 + 4 * k
+        rgb[y, x] = np.array([0.55, 0.9, 1.0])
+    r2, a2 = icone(garde, "#d8a83a", graine=62, grain=0.2)
+    rgb, a = superposer((rgb, a), (r2, a2))
+    r3, a3 = icone(poignee, "#4a2a5a", graine=63, grain=0.2)
+    rgb, a = superposer((rgb, a), (r3, a3))
+    r4, a4 = icone(pommeau, "#e0b84a", graine=64, grain=0.1)
+    return image(*superposer((rgb, a), (r4, a4)))
+
+
 OUTILS_METIERS = {"pelle_a_pain": (pelle_a_pain, "Pelle à enfourner", "Baker's Peel", "boulanger"),
                   "scie": (scie, "Scie de charpentier", "Carpenter's Saw", "scieur"),
                   "balance": (balance, "Balance de marchand", "Merchant's Scales", "marchand")}
@@ -328,9 +360,13 @@ def generer(racine: Path):
     # ---------------------------------------------------------------- structures
     biomes = {"tour_ruinee": [q("hautes_terres"), q("marches_du_givre")],
               "cercle_de_pierres": [q("sylve_des_anciens")],
-              "campement_abandonne": [q("hautes_terres")]}
+              "campement_abandonne": [q("hautes_terres")],
+              "crypte_du_roi": [q("hautes_terres"), q("sylve_des_anciens")]}
     espacement = {"tour_ruinee": (28, 10, 61107), "cercle_de_pierres": (24, 8, 61108),
-                  "campement_abandonne": (34, 12, 61109)}
+                  "campement_abandonne": (34, 12, 61109), "crypte_du_roi": (36, 12, 61110)}
+    # La crypte est enterrée : la couche du sol du gabarit est à y = SURFACE_CRYPTE, pas d'adaptation du terrain.
+    reglages = {"crypte_du_roi": {"start_height": {"absolute": -(B.SURFACE_CRYPTE + 1)}, "step": "underground_structures",
+                                  "terrain_adaptation": "none", "max_distance_from_center": 80}}
     for nom, fn in B.STRUCTURES.items():
         g = fn()
         nbt = g.gabarit()
@@ -341,11 +377,13 @@ def generer(racine: Path):
             "elements": [{"element": {"element_type": "minecraft:single_pool_element", "location": q(nom),
                                       "processors": {"processors": []}, "projection": "rigid"}, "weight": 1}],
             "fallback": "minecraft:empty"})
-        ecrire(data / "worldgen/structure" / f"{nom}.json", {
+        structure = {
             "type": "minecraft:jigsaw", "biomes": f"#{MODID}:a_structure/{nom}", "max_distance_from_center": 32,
             "project_start_to_heightmap": "WORLD_SURFACE_WG", "size": 1, "spawn_overrides": {},
             "start_height": {"absolute": -1}, "start_pool": q(nom), "step": "surface_structures",
-            "terrain_adaptation": "beard_thin", "use_expansion_hack": False})
+            "terrain_adaptation": "beard_thin", "use_expansion_hack": False}
+        structure.update(reglages.get(nom, {}))
+        ecrire(data / "worldgen/structure" / f"{nom}.json", structure)
         sp, se, sel = espacement[nom]
         ecrire(data / "worldgen/structure_set" / f"{nom}.json", {
             "placement": {"type": "minecraft:random_spread", "salt": sel, "separation": se, "spacing": sp},
@@ -399,11 +437,52 @@ def generer(racine: Path):
         "type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [q("defense_de_sanglier")],
         "result": {"id": "minecraft:bone_meal", "count": 4}})
 
+    # ---------------------------------------------------------------- ennemis de la 0.3 « Aventure »
+    import ennemis as En
+    for ident in En.ENNEMIS:
+        geo, tex, _ = En.construire(ident, {"pillard": 1, "pillard_archer": 2}.get(ident, 0))
+        ecrire(assets / "geckolib/models/entity" / f"{ident}.geo.json", geo)
+        ecrire(assets / "geckolib/animations/entity" / f"{ident}.animation.json", En.animations())
+        tex.save(assets / "textures/entity" / f"{ident}.png")
+    oeufs_ennemis = {"pillard": ("#5a4030", "#3a3a2e"), "pillard_archer": ("#4a4a34", "#2e3a26"),
+                     "revenant": ("#c8c0a8", "#4a1e1e"), "roi_revenant": ("#3a1a4a", "#d8a83a")}
+    for i, (ident, (f, tt)) in enumerate(oeufs_ennemis.items()):
+        objet_simple(assets, f"oeuf_{ident}", C.oeuf(f, tt, 920 + i))
+    objet_simple(assets, "parchemin_rumeur", parchemin_rumeur())
+    objet_simple(assets, "lame_du_roi", lame_du_roi())
+    lame = assets / "models/item/lame_du_roi.json"
+    ecrire(lame, {"parent": "minecraft:item/handheld", "textures": {"layer0": q("item/lame_du_roi")}})
+    ecrire(data / "loot_table/entities/pillard.json", butin_entite([
+        ("minecraft:leather", 0, 2), ("minecraft:bread", 0, 2), ("minecraft:iron_nugget", 0, 3)]))
+    ecrire(data / "loot_table/entities/pillard_archer.json", butin_entite([
+        ("minecraft:arrow", 1, 4), ("minecraft:leather", 0, 1), ("minecraft:iron_nugget", 0, 2)]))
+    ecrire(data / "loot_table/entities/revenant.json", butin_entite([
+        ("minecraft:bone", 0, 3), ("minecraft:iron_nugget", 1, 4), ("minecraft:rotten_flesh", 0, 2)]))
+    roi = butin_entite([(q("lingot_mithril"), 2, 4), ("minecraft:emerald", 4, 8), ("minecraft:bone", 2, 5)])
+    roi["pools"].insert(0, {"rolls": 1, "entries": [{"type": "minecraft:item", "name": q("lame_du_roi")}]})
+    ecrire(data / "loot_table/entities/roi_revenant.json", roi)
+    ecrire(res / "data/minecraft/tags/entity_type/undead.json",
+           {"replace": False, "values": [q("revenant"), q("roi_revenant")]})
+    ecrire(data / "tags/worldgen/structure/crypte.json", {"values": [q("crypte_du_roi")]})
+    ecrire(data / "loot_table/chests/piege_fleches.json", butin_coffre([(1, [("minecraft:arrow", 1, 6, 12)])]))
+    ecrire(data / "loot_table/chests/crypte.json", butin_coffre([
+        ((3, 6), [("minecraft:bone", 10, 2, 6), ("minecraft:iron_nugget", 8, 3, 9), (q("lingot_argent"), 6, 1, 3),
+                  ("minecraft:candle", 6, 1, 3), ("minecraft:emerald", 5, 1, 3), (q("lingot_bronze"), 5, 1, 3),
+                  (q("parchemin_rumeur"), 2, 1, 1), ("minecraft:golden_apple", 1, 1, 1)]),
+        (1, [(q("mithril_brut"), 3, 1, 2), ("minecraft:iron_sword", 3, 1, 1), ("minecraft:air", 5, 1, 1)])]))
+    ecrire(data / "loot_table/chests/crypte_tresor.json", butin_coffre([
+        ((4, 7), [("minecraft:gold_ingot", 10, 2, 6), ("minecraft:emerald", 10, 3, 8), (q("lingot_mithril"), 6, 1, 3),
+                  ("minecraft:diamond", 3, 1, 2), (q("lingot_argent"), 8, 2, 5), ("minecraft:golden_apple", 3, 1, 2),
+                  (q("plan_tour_de_guet"), 3, 1, 1), (q("plan_forge"), 3, 1, 1), ("minecraft:experience_bottle", 6, 2, 5)]),
+        (1, [(q("adamantite_brut"), 1, 1, 1), ("minecraft:enchanted_golden_apple", 1, 1, 1), ("minecraft:air", 6, 1, 1)])]))
+
     # Apparitions dans les biomes d'Eldoria
     apparitions = {
         "marches_du_givre": [("monster", "loup_des_neiges", 60, 2, 4)],
-        "hautes_terres": [("creature", "sanglier", 7, 2, 4), ("creature", "cerf", 6, 2, 3)],
-        "sylve_des_anciens": [("creature", "sanglier", 8, 2, 4), ("creature", "cerf", 9, 2, 4)],
+        "hautes_terres": [("creature", "sanglier", 7, 2, 4), ("creature", "cerf", 6, 2, 3),
+                          ("monster", "pillard", 10, 1, 3), ("monster", "pillard_archer", 5, 1, 2)],
+        "sylve_des_anciens": [("creature", "sanglier", 8, 2, 4), ("creature", "cerf", 9, 2, 4),
+                              ("monster", "pillard", 8, 1, 3), ("monster", "pillard_archer", 5, 1, 2)],
     }
     for biome, liste in apparitions.items():
         p = data / "worldgen/biome" / f"{biome}.json"
@@ -427,6 +506,34 @@ def generer(racine: Path):
 
 
 TRADUCTIONS = {
+    # 0.3 « Aventure » : ennemis, raids, crypte, parchemin
+    "entity.%m.pillard": ("Pillard", "Brigand"),
+    "entity.%m.pillard_archer": ("Pillard archer", "Brigand Archer"),
+    "entity.%m.revenant": ("Revenant", "Revenant"),
+    "entity.%m.roi_revenant": ("Le Roi Revenant", "The Revenant King"),
+    "item.%m.oeuf_pillard": ("Œuf d'apparition de pillard", "Brigand Spawn Egg"),
+    "item.%m.oeuf_pillard_archer": ("Œuf d'apparition de pillard archer", "Brigand Archer Spawn Egg"),
+    "item.%m.oeuf_revenant": ("Œuf d'apparition de revenant", "Revenant Spawn Egg"),
+    "item.%m.oeuf_roi_revenant": ("Œuf d'apparition du Roi Revenant", "Revenant King Spawn Egg"),
+    "item.%m.parchemin_rumeur": ("Parchemin de rumeur", "Scroll of Rumours"),
+    "item.%m.lame_du_roi": ("Lame du Roi Oublié", "Blade of the Forgotten King"),
+    "message.%m.rumeur.crypte": ("Un vieux récit parle d'une crypte à environ %s blocs vers %s.",
+                                 "An old tale speaks of a crypt about %s blocks to the %s."),
+    "message.%m.rumeur.rien": ("Le parchemin ne parle d'aucune crypte à moins de 1 600 blocs.",
+                               "The scroll tells of no crypt within 1,600 blocks."),
+    "direction.%m.nord": ("le nord", "north"), "direction.%m.nord_est": ("le nord-est", "north-east"),
+    "direction.%m.est": ("l'est", "east"), "direction.%m.sud_est": ("le sud-est", "south-east"),
+    "direction.%m.sud": ("le sud", "south"), "direction.%m.sud_ouest": ("le sud-ouest", "south-west"),
+    "direction.%m.ouest": ("l'ouest", "west"), "direction.%m.nord_ouest": ("le nord-ouest", "north-west"),
+    "message.%m.roi_revenant.garde": ("Le Roi Oublié se relève et appelle sa garde !",
+                                      "The Forgotten King rises and calls his guard!"),
+    "raid.%m.titre": ("Raid de pillards sur %s", "Brigand raid on %s"),
+    "raid.%m.debut": ("Des pillards attaquent %s ! (%s)", "Brigands are attacking %s! (%s)"),
+    "raid.%m.tour": ("La tour de guet a repéré les pillards : les gardes sont prêts.",
+                     "The watchtower spotted the brigands: the guards are ready."),
+    "raid.%m.victoire": ("%s a repoussé les pillards ! %s émeraudes ont été rangées au coffre du village.",
+                         "%s drove off the brigands! %s emeralds were put in the village chest."),
+    "raid.%m.fuite": ("Les pillards fuient %s en emportant %s provisions.", "The brigands flee %s, taking %s provisions."),
     # créatures et objets
     "entity.%m.loup_des_neiges": ("Loup des neiges", "Snow Wolf"),
     "entity.%m.sanglier": ("Sanglier", "Wild Boar"),

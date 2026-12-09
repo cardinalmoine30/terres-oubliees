@@ -57,6 +57,17 @@ public class BlocFondation extends Block implements EntityBlock {
     }
 
     @Override
+    @SuppressWarnings("unchecked")
+    public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level niveau, BlockState etat,
+            net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+        if (niveau.isClientSide() || type != fr.terresoubliees.blocks.ModEntitesBloc.FONDATION.get()) {
+            return null;
+        }
+        return (net.minecraft.world.level.block.entity.BlockEntityTicker<T>)
+                (net.minecraft.world.level.block.entity.BlockEntityTicker<EntiteFondation>) EntiteFondation::tickServeur;
+    }
+
+    @Override
     public void setPlacedBy(Level niveau, BlockPos pos, BlockState etat, LivingEntity poseur, ItemStack pile) {
         super.setPlacedBy(niveau, pos, etat, poseur, pile);
         if (!niveau.isClientSide() && niveau.getBlockEntity(pos) instanceof EntiteFondation f) {

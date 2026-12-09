@@ -1,4 +1,4 @@
-# Guide de la version d'essai 0.2.5
+# Guide de la version d'essai 0.3.0
 
 Ce guide permet de tout essayer en une heure environ. Les tests automatiques passent sur un serveur, mais l'affichage
 (textures, animations, écrans) ne se vérifie qu'en jouant : notez ce qui vous gêne au fil du guide.
@@ -6,7 +6,7 @@ Ce guide permet de tout essayer en une heure environ. Les tests automatiques pas
 ## 1. Installer
 
 1. Installer **Minecraft Java 26.3** et **NeoForge 26.3** (installateur sur neoforged.net, profil « NeoForge »).
-2. Copier `terresoubliees-0.2.5.jar` dans le dossier `mods` du jeu
+2. Copier `terresoubliees-0.3.0.jar` dans le dossier `mods` du jeu
    (Windows : `%appdata%\.minecraft\mods`).
    Ou bien : importer `TerresOubliees.mrpack` dans **Modrinth App** ou **Prism Launcher**, qui installent tout seuls.
 3. Lancer le jeu. Le pack **« Terres Oubliées — Rustique »** s'active au premier lancement : il habille aussi
@@ -88,8 +88,26 @@ Le village passe **hameau** avec 2 bâtiments et 5 habitants.
   - `/locate structure terresoubliees:tour_ruinee` (tour de guet en ruine, coffre au pied de l'échelle) ;
   - `/locate structure terresoubliees:cercle_de_pierres` (offrandes au centre) ;
   - `/locate structure terresoubliees:campement_abandonne` (une pierre de fondation à relever : clic droit dessus).
+  - `/locate structure terresoubliees:crypte_du_roi` (premier donjon, voir le parcours ci-dessous).
 - **Biomes** : `/locate biome terresoubliees:marches_du_givre` (ou hautes_terres, sylve_des_anciens,
   terres_calcinees, profondeurs_luminescentes).
+
+## 5 bis. Parcours de la 0.3.0 « Aventure » (environ 45 minutes)
+
+1. **Défendre le village** : un village d'au moins 4 habitants, avec un **garde** (épée) et si possible une
+   **tour de guet**. Les raids viennent la nuit ; pour ne pas attendre : `/village raid ~ ~-1 ~` debout sur la pierre de
+   fondation. Une barre rouge compte les pillards. Aidez les gardes ; à la victoire, des émeraudes arrivent au coffre.
+2. **Trouver la crypte** : un **marchand** (balance) vend le **parchemin de rumeur** contre 2 émeraudes. Clic droit :
+   « Un vieux récit parle d'une crypte à environ … blocs vers … ». Raccourci : `/locate structure terresoubliees:crypte_du_roi`.
+3. **Descendre** : un mausolée de pierre en surface, un escalier de 13 marches. Dans la galerie des gisants,
+   attention aux **plaques de pression** contre les murs (pièges à flèches). La salle des gardes abrite
+   4 revenants et 2 coffres.
+4. **Le Roi Revenant** : dans la salle du trône, au fond. Prévoir une armure de fer au moins, de la nourriture et
+   un bouclier. À la moitié de sa vie, il appelle trois revenants. Récompense : la **Lame du Roi Oublié**,
+   et 2 coffres au trésor derrière le trône.
+5. Les **pillards** rôdent aussi la nuit dans les Hautes Terres et la Sylve des Anciens.
+
+Œufs de pillard, de revenant et du Roi Revenant dans l'onglet « Village et nature ».
 
 ## 6. Compétences
 

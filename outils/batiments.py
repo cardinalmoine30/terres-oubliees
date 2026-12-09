@@ -864,5 +864,196 @@ def campement_abandonne():
     return g
 
 
+# ============================================================================================ crypte du Roi Oublié
+
+SURFACE_CRYPTE = 13  # couche du sol (y du gabarit) ; la crypte est 13 blocs plus bas
+
+
+def crypte_du_roi():
+    """Crypte du Roi Oublié (premier donjon) : mausolée en surface, escalier qui descend de 13 blocs, galerie des
+    gisants (sarcophages, deux pièges à flèches), salle des gardes (4 revenants, 2 coffres), salle du trône (le Roi
+    Revenant, son trésor). Les créatures sont placées avec la structure et ne disparaissent pas."""
+    g = Grille("crypte_du_roi")
+    S = SURFACE_CRYPTE
+    rng = random.Random(4207)
+    PIERRES = ["minecraft:stone_bricks"] * 6 + ["minecraft:mossy_stone_bricks"] * 2 + ["minecraft:cracked_stone_bricks"] * 2
+
+    def pierre():
+        return rng.choice(PIERRES)
+
+    def salle(x0, x1, y0, y1, z0, z1, sol=None):
+        """Pièce creusée : murs, sol et plafond de pierre (1 bloc d'épaisseur), intérieur vide."""
+        for x in range(x0 - 1, x1 + 2):
+            for y in range(y0 - 1, y1 + 2):
+                for z in range(z0 - 1, z1 + 2):
+                    dedans = x0 <= x <= x1 and y0 <= y <= y1 and z0 <= z <= z1
+                    if dedans:
+                        g.pose(x, y, z, VIDE)
+                    elif y == y0 - 1 and sol:
+                        g.pose(x, y, z, sol(x, z))
+                    else:
+                        g.pose(x, y, z, pierre())
+
+    def bougie(x, y, z, n=None):
+        g.pose(x, y, z, etat("candle", candles=str(n or rng.randint(1, 4)), lit="true", waterlogged="false"))
+
+    def lanterne_ame(x, y, z, pendue=True):
+        g.pose(x, y, z, etat("soul_lantern", hanging="true" if pendue else "false", waterlogged="false"))
+
+    # ---- mausolée en surface
+    for x in range(10, 23):
+        for z in range(-2, 10):
+            g.pose(x, S, z, "minecraft:stone_bricks" if (x + z) % 5 else "minecraft:chiseled_stone_bricks")
+    for x in range(11, 22):
+        for z in range(0, 9):
+            bord = x in (11, 21) or z in (0, 8)
+            for y in range(S + 1, S + 5):
+                if bord and not (z == 0 and 15 <= x <= 17 and y <= S + 3):
+                    coin = x in (11, 21) and z in (0, 8)
+                    g.pose(x, y, z, "minecraft:chiseled_stone_bricks" if coin else pierre())
+                elif not bord:
+                    g.pose(x, y, z, VIDE)
+    for x in (14, 18):  # piliers de l'entrée
+        for y in range(S + 1, S + 5):
+            g.pose(x, y, -1, "minecraft:chiseled_stone_bricks" if y in (S + 1, S + 4) else "minecraft:stone_bricks")
+        g.pose(x, S + 5, -1, etat("soul_lantern", hanging="false", waterlogged="false"))
+    for x in range(14, 19):
+        g.pose(x, S + 4, 0, "minecraft:chiseled_stone_bricks")
+    for k, (a, b) in enumerate(((10, 22), (11, 21), (12, 20), (13, 19), (14, 18))):  # toit en pyramide
+        y = S + 5 + k
+        for x in range(a, b + 1):
+            for z in range(-1 + k, 10 - k):
+                g.pose(x, y, z, etat("stone_brick_slab", type="bottom", waterlogged="false")
+                       if (x in (a, b) or z in (-1 + k, 9 - k)) else "minecraft:stone_bricks")
+    g.pose(16, S + 10, 4, "minecraft:chiseled_stone_bricks")
+    g.pose(16, S + 11, 4, etat("soul_lantern", hanging="false", waterlogged="false"))
+    for z in (2, 6):
+        bougie(12, S + 1, z, 3)
+        bougie(20, S + 1, z, 3)
+    g.pose(16, S + 4, 1, etat("iron_chain", axis="y", waterlogged="false"))
+    lanterne_ame(16, S + 3, 1)
+    # ---- escalier qui descend vers le sud
+    for k in range(0, S - 1):
+        y = S - 1 - k
+        z = 3 + k
+        for x in range(14, 19):
+            for yy in range(y - 1, y + 5):
+                if 15 <= x <= 17 and y <= yy <= y + 3:
+                    g.pose(x, yy, z, etat("stone_brick_stairs", facing="north", half="bottom", shape="straight",
+                                          waterlogged="false") if yy == y else VIDE)
+                elif yy == y - 1 or x in (14, 18) or yy == y + 4:
+                    if yy < S or x in (14, 18):
+                        if (x, yy, z) not in g.b or g.b[(x, yy, z)] != VIDE:
+                            g.pose(x, yy, z, pierre())
+        if k % 4 == 2:
+            g.pose(14, y + 2, z, etat("soul_lantern", hanging="false", waterlogged="false"))
+    for x in range(15, 18):  # ouverture dans le sol du mausolée
+        for z in range(3, 7):
+            g.pose(x, S, z, VIDE)
+    # ---- galerie des gisants
+    def sol_galerie(x, z):
+        return "minecraft:cobblestone" if rng.random() < 0.25 else "minecraft:stone_bricks"
+    salle(15, 17, 1, 4, 15, 26, sol_galerie)
+    for zc in (17, 20, 23):
+        for cote, xs in (("ouest", range(11, 14)), ("est", range(19, 22))):
+            for x in xs:
+                for z in (zc - 1, zc, zc + 1):
+                    for y in range(1, 4):
+                        g.pose(x, y, z, VIDE)
+                    g.pose(x, 0, z, "minecraft:stone_bricks")
+                    g.pose(x, 4, z, pierre())
+            for x in (xs.start - 1, xs.stop):
+                for z in range(zc - 2, zc + 3):
+                    for y in range(0, 5):
+                        if (x, y, z) not in g.b or g.b[(x, y, z)] != VIDE:
+                            g.pose(x, y, z, pierre())
+            for x in xs:
+                for z in (zc - 2, zc + 2):
+                    for y in range(0, 5):
+                        g.pose(x, y, z, pierre())
+            # sarcophage : socle, gisant (dalle), bougies
+            for x in xs:
+                g.pose(x, 1, zc, "minecraft:chiseled_stone_bricks" if x in (11, 21) else "minecraft:stone_bricks")
+                g.pose(x, 2, zc, etat("smooth_stone_slab", type="bottom", waterlogged="false"))
+            bougie(xs.start + 1, 1, zc - 1)
+            if rng.random() < 0.6:
+                g.pose(xs.start + 1, 3, zc + 1, "minecraft:cobweb")
+    # pièges : plaque de pression contre le mur, distributeur caché qui tire en travers
+    g.pose(15, 1, 21, etat("stone_pressure_plate", powered="false"))
+    g.piege(14, 1, 21, "terresoubliees:chests/piege_fleches", "east")
+    g.pose(17, 1, 25, etat("stone_pressure_plate", powered="false"))
+    g.piege(18, 1, 25, "terresoubliees:chests/piege_fleches", "west")
+    for z in (16, 22):
+        bougie(16, 1, z, 2)
+    g.pose(15, 4, 18, "minecraft:cobweb")
+    g.pose(17, 4, 24, "minecraft:cobweb")
+    # ---- salle des gardes
+    salle(10, 22, 1, 5, 28, 36, lambda x, z: "minecraft:polished_andesite" if (x + z) % 2 else "minecraft:stone_bricks")
+    for x in range(15, 18):  # passage depuis la galerie
+        for y in range(1, 4):
+            g.pose(x, y, 27, VIDE)
+    for (x, z) in ((12, 30), (20, 30), (12, 34), (20, 34)):
+        for y in range(1, 6):
+            g.pose(x, y, z, "minecraft:chiseled_stone_bricks" if y in (1, 5) else "minecraft:stone_bricks")
+    for (x, z) in ((16, 31), (16, 34)):
+        g.pose(x, 5, z, etat("iron_chain", axis="y", waterlogged="false"))
+        lanterne_ame(x, 4, z)
+    g.coffre(10, 1, 28, "terresoubliees:chests/crypte", facing="east")
+    g.coffre(22, 1, 36, "terresoubliees:chests/crypte", facing="west")
+    for (x, z) in ((10, 33), (22, 31), (11, 36), (21, 28)):
+        g.pose(x, 1, z, "minecraft:bone_block" if rng.random() < 0.5 else etat("bone_block", axis="x"))
+    for (x, z) in ((10, 36), (22, 28), (10, 30)):
+        g.pose(x, 5, z, "minecraft:cobweb")
+    for (x, z) in ((13, 29), (19, 35), (11, 32), (21, 32)):
+        bougie(x, 1, z)
+    for (x, z) in ((13, 32), (19, 32), (16, 29), (16, 35)):
+        g.entite(x, 1, z, "terresoubliees:revenant")
+    # ---- salle du trône
+    def sol_trone(x, z):
+        if 15 <= x <= 17 and z <= 47:
+            return "minecraft:deepslate_tiles"
+        return "minecraft:polished_deepslate" if (x + z) % 2 else "minecraft:deepslate_bricks"
+    salle(8, 24, 1, 7, 39, 51, sol_trone)
+    for x in range(14, 19):  # grande arche depuis la salle des gardes
+        for y in range(1, 5):
+            g.pose(x, y, 37, VIDE)
+            g.pose(x, y, 38, VIDE)
+    for x in (13, 19):
+        for y in range(1, 6):
+            g.pose(x, y, 38, "minecraft:chiseled_stone_bricks")
+    for x in range(14, 19):
+        g.pose(x, 5, 38, "minecraft:chiseled_stone_bricks")
+    for x in (11, 21):
+        for z in (41, 44, 47, 50):
+            for y in range(1, 8):
+                g.pose(x, y, z, "minecraft:polished_deepslate" if y in (1, 7) else "minecraft:deepslate_bricks")
+            g.pose(x + (1 if x == 11 else -1), 4, z, etat("soul_lantern", hanging="false", waterlogged="false"))
+    for (x, z) in ((9, 45), (23, 45), (9, 40), (23, 40)):
+        g.pose(x, 1, z, etat("soul_campfire", facing="north", lit="true", signal_fire="false", waterlogged="false"))
+    for x in range(12, 21):  # estrade
+        for z in range(47, 52):
+            g.pose(x, 1, z, etat("deepslate_brick_slab", type="bottom", waterlogged="false"))
+    for x in range(13, 20):
+        for z in range(49, 52):
+            g.pose(x, 1, z, "minecraft:polished_deepslate")
+    g.pose(16, 2, 50, etat("deepslate_brick_stairs", facing="south", half="bottom", shape="straight", waterlogged="false"))
+    for x in (15, 17):
+        g.pose(x, 2, 50, "minecraft:chiseled_deepslate")
+        g.pose(x, 3, 50, etat("soul_lantern", hanging="false", waterlogged="false"))
+    for y in range(2, 5):
+        g.pose(16, y, 51, "minecraft:chiseled_deepslate" if y < 4 else "minecraft:gold_block")
+    g.coffre(18, 2, 51, "terresoubliees:chests/crypte_tresor", facing="north")
+    g.coffre(14, 2, 51, "terresoubliees:chests/crypte_tresor", facing="north")
+    for x in (13, 19):
+        bougie(x, 2, 49, 4)
+    g.pose(16, 7, 42, etat("iron_chain", axis="y", waterlogged="false"))
+    g.pose(16, 6, 42, etat("iron_chain", axis="y", waterlogged="false"))
+    lanterne_ame(16, 5, 42)
+    for (x, z) in ((8, 39), (24, 39), (8, 51), (24, 51), (12, 39), (20, 39)):
+        g.pose(x, 7, z, "minecraft:cobweb")
+    g.entite(16, 2, 47, "terresoubliees:roi_revenant")
+    return g
+
+
 STRUCTURES = {"tour_ruinee": tour_ruinee, "cercle_de_pierres": cercle_de_pierres,
-              "campement_abandonne": campement_abandonne}
+              "campement_abandonne": campement_abandonne, "crypte_du_roi": crypte_du_roi}

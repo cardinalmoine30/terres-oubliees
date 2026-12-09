@@ -362,3 +362,26 @@ projet (voir la décision « shaders plus tard ») ; la version 1.12.3 pour NeoF
 - Guide : section « Shaders » (modpack, installation à la main, pièges : OptiFine, dossier resourcepacks, version
   Fabric).
 
+---
+
+## 0.3.0 « Aventure » — pillards, raids, crypte et premier boss
+
+Demande du joueur : « une vraie version de test avec quelque chose d'intéressant à tester », et une feuille de route
+avec le taux d'avancement (docs/ROADMAP.md : 40 % avant cette version, 44 % après).
+
+**Travail effectué**
+- `outils/ennemis.py` : modèles GeckoLib humanoïdes (même squelette que les habitants) avec armes en volume :
+  pillard (capuche, foulard, épée), pillard archer (arc, carquois), revenant (crâne, mailles rouillées), Roi Revenant
+  (couronne, cape, grande épée ; rendu 1,4 fois plus grand) ; animations de tir, de coup lourd et d'invocation.
+- Entités : `Pillard` (cible de raid sauvegardée, marche vers le village), `PillardArcher` (tir à l'arc),
+  `Revenant` (mort-vivant), `RoiRevenant` (barre de boss, coup de zone, deuxième phase avec invocation).
+- `village/Raid.java` : raids nocturnes déclenchés par la pierre de fondation (désormais « ticker » côté serveur),
+  barre de progression, bonus des gardes avec une tour, victoire (émeraudes) ou fuite (pillage limité) ; réglages
+  dans la configuration ; `/village raid`.
+- Crypte du Roi Oublié : structure jigsaw enterrée (départ à −14 sous la surface, sans adaptation du terrain) ;
+  le gabarit place désormais des créatures persistantes (format relevé sur un gabarit de village de Minecraft).
+- Parchemin de rumeur (recherche de la structure la plus proche par le tag `terresoubliees:crypte`), Lame du Roi.
+
+**Tests** : ennemis, morts-vivants, butins, tir de l'archer, raid jusqu'à la victoire, génération de la crypte
+(boss, 4 revenants, salle du trône), rumeur ; tous les tests précédents.
+

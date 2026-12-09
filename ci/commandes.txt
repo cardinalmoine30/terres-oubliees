@@ -319,6 +319,64 @@ execute if score #bouleau test matches 20 run say Scieur OK
 scoreboard players get #pain1 test
 scoreboard players get #bouleau test
 village offres 220 230 220
+
+# ----- Version 0.3 « Aventure » -----
+# Ennemis : les quatre existent ; butins ; objets (parchemin, lame, œufs).
+fill 158 99 158 177 99 177 minecraft:grass_block
+fill 158 100 158 177 125 177 minecraft:air
+summon terresoubliees:pillard 162 100 162 {NoAI:1b,Tags:["t_ennemi"]}
+summon terresoubliees:pillard_archer 164 100 162 {NoAI:1b,Tags:["t_ennemi"]}
+summon terresoubliees:revenant 166 100 162 {NoAI:1b,Tags:["t_ennemi"]}
+summon terresoubliees:roi_revenant 170 100 166 {NoAI:1b,Tags:["t_ennemi"]}
+attendre 1
+execute if entity @e[type=terresoubliees:pillard,tag=t_ennemi] if entity @e[type=terresoubliees:pillard_archer,tag=t_ennemi] if entity @e[type=terresoubliees:revenant,tag=t_ennemi] if entity @e[type=terresoubliees:roi_revenant,tag=t_ennemi] run say Ennemis OK
+execute if entity @e[tag=t_ennemi,type=#minecraft:undead] run say Mort-vivant OK
+kill @e[tag=t_ennemi]
+setblock 168 100 162 minecraft:chest
+loot insert 168 100 162 loot terresoubliees:entities/roi_revenant
+execute if items block 168 100 162 container.* terresoubliees:lame_du_roi if items block 168 100 162 container.* terresoubliees:lingot_mithril run say Butin roi OK
+setblock 170 100 162 minecraft:chest
+loot insert 170 100 162 loot terresoubliees:chests/crypte_tresor
+loot insert 170 100 162 loot terresoubliees:chests/crypte
+loot insert 170 100 162 loot terresoubliees:chests/piege_fleches
+execute if items block 170 100 162 container.* minecraft:arrow run say Butin crypte OK
+item replace block 170 100 162 container.20 with terresoubliees:parchemin_rumeur
+item replace block 170 100 162 container.21 with terresoubliees:oeuf_roi_revenant
+execute if items block 170 100 162 container.20 terresoubliees:parchemin_rumeur if items block 170 100 162 container.21 terresoubliees:oeuf_roi_revenant run say Objets aventure OK
+fill 158 100 158 177 125 177 minecraft:air
+
+# Pillard archer : il tire sur un villageois de test (flèche en vol ou cible blessée).
+summon terresoubliees:pillard_archer 160.5 100 170.5 {Tags:["t_archer"],PersistenceRequired:1b}
+summon terresoubliees:habitant 170.5 100 170.5 {Nom:"Cible",Tags:["t_cible"]}
+attendre 6
+execute store result score #pv test run data get entity @e[tag=t_cible,limit=1] Health
+execute if entity @e[type=minecraft:arrow] run say Archer OK
+execute unless entity @e[type=minecraft:arrow] unless score #pv test matches 20.. run say Archer OK
+kill @e[tag=t_archer]
+kill @e[tag=t_cible]
+kill @e[type=minecraft:arrow]
+
+# Raid de pillards sur le village de test (plateforme y 230), puis victoire quand ils sont vaincus.
+village raid 220 230 220
+attendre 4
+execute if entity @e[type=terresoubliees:pillard] run say Raid pillards OK
+kill @e[type=terresoubliees:pillard]
+kill @e[type=terresoubliees:pillard_archer]
+attendre 3
+execute if items block 221 230 220 container.* minecraft:emerald run say Victoire raid OK
+
+# Crypte du Roi Oublié : génération complète (structure jigsaw) avec ses créatures ; rumeur du parchemin.
+forceload add 288 288 351 351
+attendre 3
+place structure terresoubliees:crypte_du_roi 320 0 320
+attendre 3
+execute if entity @e[type=terresoubliees:roi_revenant] run say Crypte OK
+execute store result score #rev test if entity @e[type=terresoubliees:revenant]
+execute if score #rev test matches 4.. run say Revenants crypte OK
+execute store success score #trone test run fill 288 -64 288 351 200 351 minecraft:deepslate_bricks replace minecraft:chiseled_deepslate
+execute if score #trone test matches 1 run say Salle du trone OK
+terresoubliees rumeur 0 80 0
+locate structure terresoubliees:crypte_du_roi
 help competences
 help village
 

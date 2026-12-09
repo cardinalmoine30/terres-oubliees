@@ -55,7 +55,18 @@ public final class CarteEldoria {
                                 .then(Commands.argument("pas", IntegerArgumentType.integer(4, 512))
                                         .executes(ctx -> dessiner(ctx.getSource(),
                                                 IntegerArgumentType.getInteger(ctx, "rayon"),
-                                                IntegerArgumentType.getInteger(ctx, "pas")))))));
+                                                IntegerArgumentType.getInteger(ctx, "pas"))))))
+                .then(Commands.literal("rumeur")
+                        .requires(source -> source.getEntity() == null) // console : ce que dirait un parchemin de rumeur
+                        .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
+                                .executes(ctx -> {
+                                    var pos = net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos(ctx, "pos");
+                                    var i = fr.terresoubliees.items.ParcheminRumeur.chercher(ctx.getSource().getLevel(), pos);
+                                    String texte = i == null ? "Rumeur : aucune crypte connue"
+                                            : "Rumeur OK : crypte a " + i.distance() + " blocs, direction " + i.direction();
+                                    ctx.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal(texte), false);
+                                    return i == null ? 0 : 1;
+                                }))));
     }
 
     private static int dessiner(CommandSourceStack source, int rayon, int pas) {

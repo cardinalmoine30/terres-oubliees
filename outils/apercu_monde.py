@@ -37,6 +37,14 @@ def _substitut(nom):
         t = _uni((0.25, 0.25, 0.28), 16, 0.05, 1)
         t[4:12, 4:12, :3] = (1.0, 0.82, 0.45)
         return t
+    if nom == "soul_lantern":
+        t = _uni((0.22, 0.24, 0.28), 16, 0.05, 1)
+        t[4:12, 4:12, :3] = (0.45, 0.85, 1.0)
+        return t
+    if nom == "gold_block":
+        return _uni((0.95, 0.78, 0.25), 16, 0.08, 17)
+    if nom in ("bone_block", "bone_block_side", "bone_block_top"):
+        return _uni((0.86, 0.83, 0.72), 16, 0.06, 13)
     if nom == "torch":
         t = np.zeros((16, 16, 4))
         t[6:16, 7:9] = (0.45, 0.32, 0.18, 1)
@@ -140,7 +148,8 @@ def textures_bloc(n, p):
         if base.endswith(suf):
             base = base[: -len(suf)]
     alias = {"stone_brick": "stone_bricks", "cobblestone_wall": "cobblestone", "spruce": "spruce_planks",
-             "oak": "oak_planks", "mossy_cobblestone": "mossy_cobblestone", "brick": "bricks"}
+             "oak": "oak_planks", "mossy_cobblestone": "mossy_cobblestone", "brick": "bricks",
+             "deepslate_brick": "deepslate_bricks", "deepslate_tile": "deepslate_tiles"}
     base = alias.get(base, base)
     if not any((d / f"{base}.png").exists() for d in DOSSIERS) and any((d / f"{base}_planks.png").exists() for d in DOSSIERS):
         base = base + "_planks"
@@ -165,6 +174,7 @@ def textures_bloc(n, p):
         "composter": ("spruce_planks", "spruce_planks", "spruce_planks"),
         "stonecutter": ("smooth_stone", "smooth_stone", "smooth_stone_slab_side"),
         "cake": ("cake_top", "cake_bottom", "cake_side"),
+        "dispenser": ("furnace_top", "furnace_top", "furnace_side"),
     }
     if base in speciaux:
         return speciaux[base]
@@ -277,8 +287,8 @@ def elements(etat, voisin=None):
     if n == "ladder":
         b = _rot_boite((0, 0, 15 / 16, 1, 1, 1), f)
         return [(b, {k: "ladder" for k in plein}, {"decoupe": True})]
-    if n == "lantern":
-        lt = {k: "lantern" for k in plein}
+    if n in ("lantern", "soul_lantern"):
+        lt = {k: n for k in plein}
         if p.get("hanging") == "true":
             return [((5 / 16, 1 / 16, 5 / 16, 11 / 16, 8 / 16, 11 / 16), lt, {"lumiere": True}),
                     ((7.5 / 16, 8 / 16, 7.5 / 16, 8.5 / 16, 1, 8.5 / 16), {k: "spruce_log" for k in plein}, {})]
@@ -297,7 +307,7 @@ def elements(etat, voisin=None):
                 ((0, 0, 0, 1, 3 / 16, 1), {k: "spruce_planks" for k in plein}, {})]
     if n == "chest":
         return [((1 / 16, 0, 1 / 16, 15 / 16, 14 / 16, 15 / 16), {k: "chest" for k in plein}, {})]
-    if n == "campfire":
+    if n in ("campfire", "soul_campfire"):
         lt = {k: "campfire_log" for k in plein}
         return [((0, 0, 1 / 16, 1, 4 / 16, 5 / 16), lt, {}), ((0, 0, 11 / 16, 1, 4 / 16, 15 / 16), lt, {}),
                 ((1 / 16, 3 / 16, 0, 5 / 16, 7 / 16, 1), lt, {}), ((11 / 16, 3 / 16, 0, 15 / 16, 7 / 16, 1), lt, {})]
