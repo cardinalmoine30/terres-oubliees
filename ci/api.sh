@@ -13,6 +13,14 @@ done < ci/api.txt
 for f in $(echo "$CP" | tr ':' '\n' | grep -E 'neoforge|minecraft' ); do
   unzip -l "$f" 2>/dev/null | grep -oE '[a-z/]+/(AxeItem|ShovelItem|HoeItem|PickaxeItem|DiggerItem|AbstractVillager|Merchant|MerchantOffer|ItemCost|DimensionDataStorage|MenuProvider|AbstractContainerMenu|AbstractContainerScreen|MenuType)\.class' ;
 done | sort -u > ci-out/classes_trouvees.txt
+# Horloges du monde (26.x : le temps du jour passe par les « world clocks »)
+for f in $(echo "$CP" | tr ':' '\n' | grep -E 'neoforge|minecraft' ); do
+  unzip -l "$f" 2>/dev/null | grep -oE 'net/minecraft/world/(clock|timeline|attribute)/[A-Za-z$]*\.class' ;
+done | sort -u > ci-out/classes_horloge.txt
+for c in $(sed 's/\.class$//; s#/#.#g' ci-out/classes_horloge.txt | grep -E 'clock\.' | grep -v '\$'); do
+  echo "=================== $c" >> ci-out/horloge.txt; javap -protected -cp "$CP" "$c" >> ci-out/horloge.txt 2>&1
+done
+javap -c -p -cp "$CP" net.minecraft.world.entity.ai.village.VillageSiege 2>/dev/null | grep -iE 'clock|time|invoke' | head -40 > ci-out/siege.txt || true
 ls -la "$OUT"
 # Classes d'objets et de capacités d'outils (26.3 a retiré AxeItem, ShovelItem, HoeItem)
 for f in $(echo "$CP" | tr ':' '\n' | grep -E 'neoforge|minecraft' ); do

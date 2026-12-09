@@ -251,8 +251,8 @@ public class EntiteFondation extends BlockEntity {
                 || serveur.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) {
             return;
         }
-        long heure = serveur.getDayTime() % 24000L;
-        long jour = serveur.getDayTime() / 24000L;
+        long heure = fr.terresoubliees.world.Temps.heure(serveur);
+        long jour = fr.terresoubliees.world.Temps.jour(serveur);
         if (heure < 13000L || heure >= 13100L || jour - f.dernierRaid < fr.terresoubliees.config.Configuration.RAIDS_INTERVALLE.get()) {
             return;
         }
@@ -267,7 +267,7 @@ public class EntiteFondation extends BlockEntity {
             return 0;
         }
         raid = Raid.lancer(niveau, this);
-        dernierRaid = niveau.getDayTime() / 24000L;
+        dernierRaid = fr.terresoubliees.world.Temps.jour(niveau);
         setChanged();
         return raid == null ? 0 : raid.total();
     }

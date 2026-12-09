@@ -50,6 +50,8 @@ public class Raid {
     private final ServerBossEvent barre;
     private final int total;
     private int age;
+    /** Raid lancé de nuit : les pillards fuient au lever du jour. Lancé de jour (commande) : seule la durée compte. */
+    private boolean deNuit;
 
     private Raid(int total, Component titre) {
         this.total = total;
@@ -66,6 +68,7 @@ public class Raid {
         int population = f.habitants(niveau).size();
         int nombre = Math.min(8, 2 + population / 2);
         Raid raid = new Raid(nombre, Component.translatable("raid.terresoubliees.titre", f.nom()));
+        raid.deNuit = fr.terresoubliees.world.Temps.nuit(niveau);
         double angle = niveau.getRandom().nextDouble() * Math.PI * 2;
         for (int i = 0; i < nombre; i++) {
             double a = angle + (niveau.getRandom().nextDouble() - 0.5) * 0.6;
@@ -133,8 +136,7 @@ public class Raid {
             victoire(niveau, f);
             return false;
         }
-        long heure = niveau.getDayTime() % 24000L;
-        if (age >= DUREE_MAX || (age > 1200 && heure < 12000L)) {
+        if (age >= DUREE_MAX || (deNuit && age > 1200 && !fr.terresoubliees.world.Temps.nuit(niveau))) {
             fuite(niveau, f);
             return false;
         }
