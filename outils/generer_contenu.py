@@ -196,9 +196,23 @@ def lame_du_roi():
     return image(*superposer((rgb, a), (r4, a4)))
 
 
+def marteau():
+    """Marteau de forgeron : tête de fer trapue, manche de frêne bagué de cuir."""
+    manche = _masque(lambda d: d.line([(5, 28), (19, 14)], fill=1, width=3))
+    tete = _masque(lambda d: d.polygon([(13, 8), (20, 1), (30, 11), (23, 18)], fill=1))
+    rgb, a = icone(manche, "#8a6238", graine=71)
+    cuir = _masque(lambda d: d.line([(6, 27), (10, 23)], fill=1, width=3))
+    rgb[cuir & (a > 0)] = rampe("#4a2e1c")[2]
+    r2, a2 = icone(tete, "#8e939a", relief=np.full((32, 32), 0.6), graine=72, grain=0.25)
+    face = _masque(lambda d: d.line([(20, 1), (30, 11)], fill=1, width=2))
+    r2[face & (a2 > 0)] = rampe("#c8ccd2")[4]
+    return image(*superposer((rgb, a), (r2, a2)))
+
+
 OUTILS_METIERS = {"pelle_a_pain": (pelle_a_pain, "Pelle à enfourner", "Baker's Peel", "boulanger"),
                   "scie": (scie, "Scie de charpentier", "Carpenter's Saw", "scieur"),
-                  "balance": (balance, "Balance de marchand", "Merchant's Scales", "marchand")}
+                  "balance": (balance, "Balance de marchand", "Merchant's Scales", "marchand"),
+                  "marteau": (marteau, "Marteau de forgeron", "Blacksmith's Hammer", "forgeron")}
 
 
 def plan(dessin_):
@@ -247,6 +261,13 @@ DESSINS_PLANS = {
     + _ligne([(14, 12), (23, 12)]) + _ligne([(14, 20), (23, 20)])
     + _ligne([(17, 16), (18, 14), (20, 14), (21, 16), (20, 18), (18, 18), (17, 16)]) + _ligne([(19, 16), (19, 16)]),
     # étal : auvent rayé, poteaux, comptoir
+    # chevalement de mine : deux jambes, chapeau, poulie et chaîne, puits
+    "mine": _ligne([(24, 9), (10, 12)]) + _ligne([(24, 23), (10, 20)]) + _ligne([(9, 10), (9, 22)])
+    + _ligne([(10, 16), (21, 16)]) + _ligne([(11, 15), (12, 14), (13, 15), (12, 16)]) + _ligne([(21, 13), (24, 13), (24, 19), (21, 19), (21, 13)]),
+    # cabane de rondins et son toit, cible ronde à côté
+    "cabane_chasseur": _ligne([(23, 9), (15, 9), (10, 15), (15, 21), (23, 21), (23, 9)]) + _ligne([(17, 9), (17, 21)])
+    + _ligne([(19, 9), (19, 21)]) + _ligne([(21, 9), (21, 21)]) + _ligne([(23, 14), (19, 14), (19, 16), (23, 16)])
+    + _ligne([(15, 24), (13, 26), (15, 28), (17, 26), (15, 24)]) + _ligne([(15, 26), (15, 26)]),
     "etal": _ligne([(12, 8), (9, 11), (9, 21), (12, 24), (12, 8)]) + _ligne([(9, 13), (12, 13)]) + _ligne([(9, 17), (12, 17)])
     + _ligne([(9, 21), (12, 21)]) + _ligne([(12, 10), (23, 10)]) + _ligne([(12, 22), (23, 22)])
     + _ligne([(18, 10), (18, 22)]) + _ligne([(16, 13), (17, 14)]) + _ligne([(16, 18), (17, 19)]),
@@ -312,7 +333,8 @@ def generer(racine: Path):
         lang_en[f"plan.{MODID}.{nom}"] = p["titre"]["en"]
     cles = {"chaumiere": q("torchis"), "grenier": "minecraft:wheat", "tour_de_guet": q("moellons"),
             "puits": "minecraft:bucket", "forge": "minecraft:iron_ingot", "boulangerie": "minecraft:brick",
-            "scierie": "minecraft:iron_axe", "etal": "minecraft:emerald"}
+            "scierie": "minecraft:iron_axe", "etal": "minecraft:emerald", "mine": "minecraft:iron_pickaxe",
+            "cabane_chasseur": "minecraft:bow"}
     for nom, cle in cles.items():
         ecrire(data / "recipe" / f"plan_{nom}.json", {
             "type": "minecraft:crafting_shapeless", "category": "misc",
@@ -328,6 +350,8 @@ def generer(racine: Path):
         "balance": {"type": "minecraft:crafting_shaped", "category": "equipment",
                     "pattern": [" G ", "III", " S "], "key": {"G": "minecraft:gold_ingot", "I": "minecraft:iron_ingot",
                                                              "S": "minecraft:stick"}},
+        "marteau": {"type": "minecraft:crafting_shaped", "category": "equipment",
+                    "pattern": ["II ", "IS ", "  S"], "key": {"I": "minecraft:iron_ingot", "S": "minecraft:stick"}},
     }
     for nom, (dessin, fr, en, _) in OUTILS_METIERS.items():
         objet_simple(assets, nom, dessin())
@@ -337,7 +361,8 @@ def generer(racine: Path):
         r["result"] = {"id": q(nom), "count": 1}
         ecrire(data / "recipe" / f"{nom}.json", r)
     for metier, fr, en in (("boulanger", "Boulanger", "Baker"), ("scieur", "Scieur", "Sawyer"),
-                           ("marchand", "Marchand", "Merchant")):
+                           ("marchand", "Marchand", "Merchant"), ("mineur", "Mineur", "Miner"),
+                           ("forgeron", "Forgeron", "Blacksmith"), ("chasseur", "Chasseur", "Hunter")):
         lang_fr[f"metier.{MODID}.{metier}"] = fr
         lang_en[f"metier.{MODID}.{metier}"] = en
     lang_fr[f"message.{MODID}.marchand.occupe"] = "%s est déjà en affaires avec quelqu'un."
@@ -556,9 +581,11 @@ TRADUCTIONS = {
     "message.%m.habitant.rassasie": ("rassasié", "well fed"),
     "message.%m.habitant.metier": ("%s devient %s.", "%s becomes a %s."),
     "message.%m.habitant.outils": ("Donnez-lui une hache (bûcheron), une houe (fermier), une épée (garde), une pelle (maçon), "
-                                   "une pelle à enfourner (boulanger), une scie (scieur) ou une balance (marchand).",
+                                   "une pelle à enfourner (boulanger), une scie (scieur), une balance (marchand), une pioche "
+                                   "(mineur), un marteau de forgeron (forgeron) ou un arc (chasseur).",
                                    "Give them an axe (woodcutter), hoe (farmer), sword (guard), shovel (mason), baker's peel "
-                                   "(baker), saw (sawyer) or scales (merchant)."),
+                                   "(baker), saw (sawyer), scales (merchant), pickaxe (miner), blacksmith's hammer (blacksmith) "
+                                   "or bow (hunter)."),
     "message.%m.habitant.etranger": ("%s appartient à un autre village.", "%s belongs to another village."),
     # village
     "message.%m.village.aide": ("Posez un coffre contre la pierre (stockage) ; clic droit avec %s pains pour recruter un habitant.",
@@ -598,6 +625,93 @@ TRADUCTIONS = {
     "message.%m.competences.ligne": ("%s — niveau %s (%s / %s) : %s", "%s — level %s (%s / %s): %s"),
     "message.%m.competences.max": ("%s — niveau %s (maximum) : %s", "%s — level %s (max): %s"),
     "message.%m.competences.niveau": ("✦ %s passe au niveau %s !", "✦ %s reaches level %s!"),
+    # recherches, conseil du village (0.4)
+    "recherche.%m.recensement": ('Recensement', 'Census'),
+    "recherche.%m.recensement.effet": ('Compter les habitants et les biens. Exigé pour devenir un village (niveau 3).', 'Count people and goods. Required to become a village (level 3).'),
+    "recherche.%m.organisation": ('Organisation des métiers', 'Guild Organisation'),
+    "recherche.%m.organisation.effet": ('Les bâtiments peuvent passer au niveau 2 (effet doublé).', 'Buildings can be upgraded to level 2 (double effect).'),
+    "recherche.%m.gestion": ('Gestion du territoire', 'Land Management'),
+    "recherche.%m.gestion.effet": ('Les bâtiments peuvent passer au niveau 3. Exigée pour devenir une cité.', 'Buildings can be upgraded to level 3. Required to become a city.'),
+    "recherche.%m.rotation": ('Rotation des cultures', 'Crop Rotation'),
+    "recherche.%m.rotation.effet": ('Le fermier récolte une part de plus par plant.', 'The farmer harvests one extra crop per plant.'),
+    "recherche.%m.conservation": ('Conservation des vivres', 'Food Preservation'),
+    "recherche.%m.conservation.effet": ('Les habitants mangent moitié moins souvent.', 'Villagers eat half as often.'),
+    "recherche.%m.extraction": ('Extraction profonde', 'Deep Mining'),
+    "recherche.%m.extraction.effet": ('Le mineur rapporte deux fois plus de charbon et de minerai.', 'The miner brings back twice as much coal and ore.'),
+    "recherche.%m.metallurgie": ('Métallurgie', 'Metallurgy'),
+    "recherche.%m.metallurgie.effet": ('Le forgeron fond 8 minerais par charbon au lieu de 4.', 'The blacksmith smelts 8 ores per coal instead of 4.'),
+    "recherche.%m.forge_specialisee": ('Forge spécialisée', 'Specialised Smithing'),
+    "recherche.%m.forge_specialisee.effet": ("Le forgeron équipe les gardes d'une cotte de mailles et d'un casque de fer (10 lingots de fer chacun).", 'The blacksmith equips guards with chainmail and an iron helmet (10 iron ingots each).'),
+    "recherche.%m.palissades": ('Palissades', 'Palisades'),
+    "recherche.%m.palissades.effet": ("Les gardes gagnent 4 points d'armure. Exigées pour devenir un bourg fortifié.", 'Guards gain 4 armour points. Required to become a fortified town.'),
+    "recherche.%m.entrainement": ('Entraînement militaire', 'Military Training'),
+    "recherche.%m.entrainement.effet": ('Les gardes frappent plus fort (+3) et ont 10 points de vie de plus.', 'Guards hit harder (+3) and have 10 more health.'),
+    "recherche.%m.tours": ('Tours renforcées', 'Reinforced Towers'),
+    "recherche.%m.tours.effet": ('Pendant un raid, la tour de guet donne Force II et Résistance II aux gardes.', 'During a raid, the watchtower gives guards Strength II and Resistance II.'),
+    "recherche.%m.logements": ('Logements améliorés', 'Better Housing'),
+    "recherche.%m.logements.effet": ("Trois places d'habitants de plus.", 'Room for three more villagers.'),
+    "recherche.%m.medecine": ('Médecine', 'Medicine'),
+    "recherche.%m.medecine.effet": ('Les habitants blessés se soignent peu à peu, même sans puits.', 'Wounded villagers slowly heal, even without a well.'),
+    "recherche.%m.moral": ('Moral', 'Morale'),
+    "recherche.%m.moral.effet": ('Les artisans font leur tournée deux fois plus souvent.', 'Craftsmen do their rounds twice as often.'),
+    "recherche.%m.marches": ('Marchés', 'Markets'),
+    "recherche.%m.marches.effet": ('Le marchand achète minerai et charbon, vend pioches et arcs ; recruter coûte un pain de moins.', 'The merchant buys ore and coal, sells pickaxes and bows; recruiting costs one less bread.'),
+    "recherche.%m.comptoirs": ('Comptoirs', 'Trading Posts'),
+    "recherche.%m.comptoirs.effet": ("Le marchand rachète les lingots d'étain, d'argent, de bronze et de mithril.", 'The merchant buys tin, silver, bronze and mithril ingots.'),
+    "branche.%m.agriculture": ('Agriculture', 'Agriculture'),
+    "branche.%m.agriculture.court": ('Agric.', 'Farming'),
+    "branche.%m.industrie": ('Industrie', 'Industry'),
+    "branche.%m.industrie.court": ('Industrie', 'Industry'),
+    "branche.%m.defense": ('Défense', 'Defence'),
+    "branche.%m.defense.court": ('Défense', 'Defence'),
+    "branche.%m.societe": ('Société', 'Society'),
+    "branche.%m.societe.court": ('Société', 'Society'),
+    "branche.%m.economie": ('Économie', 'Economy'),
+    "branche.%m.economie.court": ('Économie', 'Economy'),
+    "branche.%m.administration": ('Administration', 'Administration'),
+    "branche.%m.administration.court": ('Admin.', 'Admin.'),
+    'recherche.%m.minutes': ('%s min', '%s min'),
+    'recherche.%m.secondes': ('%s s', '%s s'),
+    'recherche.%m.planches': ('Planches (toutes)', 'Planks (any)'),
+    'recherche.%m.charbon': ('Charbon (ou de bois)', 'Coal (or charcoal)'),
+    'message.%m.recherche.lancee': ('📜 %s : recherche « %s » lancée (%s).', '📜 %s: research “%s” started (%s).'),
+    'message.%m.recherche.terminee': ('📜 %s : recherche « %s » terminée !', '📜 %s: research “%s” complete!'),
+    'message.%m.recherche.manque': ('Il manque au stockage : %s × %s', 'Missing from storage: %s × %s'),
+    'message.%m.recherche.prerequis': ("Il faut d'abord la recherche « %s ».", 'Research “%s” is needed first.'),
+    'message.%m.recherche.occupe': ('Une recherche est déjà en cours : %s.', 'A research is already in progress: %s.'),
+    'message.%m.recherche.deja': ('« %s » est déjà connue.', '“%s” is already known.'),
+    'message.%m.recherche.niveau': ("Le village doit d'abord devenir : %s.", 'The village must first become a %s.'),
+    'message.%m.amelioration.faite': ('⚒ %s : %s passe au niveau %s !', '⚒ %s: the %s reaches level %s!'),
+    'message.%m.amelioration.recherche': ('Il faut la recherche « %s ».', 'Research “%s” is required.'),
+    'message.%m.amelioration.max': ('%s est déjà au niveau maximal.', 'The %s is already at maximum level.'),
+    'message.%m.village.prochain_recherche': ('…et la recherche « %s » (%s recherches en tout).', '…and the “%s” research (%s researches in all).'),
+    'message.%m.village.recherche': ('Recherche en cours : %s — %s %%', 'Research in progress: %s — %s%%'),
+    'message.%m.village.conseil': ('Clic droit sur la pierre : conseil du village (recherches, bâtiments). Accroupi : cette fiche.', 'Right-click the stone: village council (research, buildings). Sneaking: this summary.'),
+    'container.%m.conseil': ('Conseil de %s', 'Council of %s'),
+    'conseil.%m.entete': ('%s · %s / %s habitants · %s bâtiments · %s recherches', '%s · %s / %s villagers · %s buildings · %s researches'),
+    'conseil.%m.prochain': ('Pour devenir %s : %s bâtiments, %s habitants', 'To become a %s: %s buildings, %s villagers'),
+    'conseil.%m.prochain_recherche': (', %s (%s recherches)', ', %s (%s researches)'),
+    'conseil.%m.niveau_max': ('Le village est à son plus haut niveau.', 'The village has reached its highest level.'),
+    'conseil.%m.recherches': ('Recherches', 'Research'),
+    'conseil.%m.batiments': ('Bâtiments', 'Buildings'),
+    'conseil.%m.aucune': ('Aucune recherche en cours : cliquez sur une recherche disponible.', 'No research in progress: click an available one.'),
+    'conseil.%m.en_cours': ('En cours : %s — %s %%', 'In progress: %s — %s%%'),
+    'conseil.%m.cout': ('Coût : %s', 'Cost: %s'),
+    'conseil.%m.duree': ('Durée : %s', 'Duration: %s'),
+    'conseil.%m.prerequis': ('Prérequis : %s', 'Requires: %s'),
+    'conseil.%m.niveau_requis': ('Niveau du village : %s', 'Village level: %s'),
+    'conseil.%m.terminee': ('Terminée', 'Complete'),
+    'conseil.%m.en_cours_court': ('En cours : %s %%', 'In progress: %s%%'),
+    'conseil.%m.cliquer': ('Cliquer pour lancer (le coût est pris dans le coffre du village)', 'Click to start (cost is taken from the village chest)'),
+    'conseil.%m.sans_ressources': ("Le coffre du village n'a pas de quoi payer", 'The village chest cannot pay for it'),
+    'conseil.%m.en_attente': ('Une autre recherche est en cours', 'Another research is in progress'),
+    'conseil.%m.verrouillee': ('Verrouillée', 'Locked'),
+    'conseil.%m.aucun_batiment': ('Aucun bâtiment terminé. Utilisez un plan près de la pierre ; le maçon le construira.', 'No finished building yet. Use a plan near the stone; the mason will build it.'),
+    'conseil.%m.ameliorer': ('Améliorer : %s → niveau %s', 'Upgrade: %s → level %s'),
+    'conseil.%m.effet_niveau': ("L'effet du bâtiment est multiplié par son niveau (logements, production de l'atelier…).", "The building's effect is multiplied by its level (housing, workshop output…)."),
+    'conseil.%m.cliquer_ameliorer': ('Cliquer pour améliorer', 'Click to upgrade'),
+    'conseil.%m.recherche_manquante': ('Recherche nécessaire', 'Research needed'),
+    'conseil.%m.aide_batiments': ('Losanges : niveau du bâtiment. ▲ : améliorer (survol pour le coût).', 'Diamonds: building level. ▲: upgrade (hover for the cost).'),
 }
 
 

@@ -18,6 +18,7 @@ public final class ObjetsVillage {
     public static DeferredItem<Item> PELLE_A_PAIN;
     public static DeferredItem<Item> SCIE;
     public static DeferredItem<Item> BALANCE;
+    public static DeferredItem<Item> MARTEAU;
     /** 0.3 « Aventure » : parchemin de rumeur (vers la crypte) et arme du Roi Revenant. */
     public static DeferredItem<ParcheminRumeur> PARCHEMIN_RUMEUR;
     public static DeferredItem<Item> LAME_DU_ROI;
@@ -39,9 +40,11 @@ public final class ObjetsVillage {
         PELLE_A_PAIN = ModObjets.OBJETS.registerSimpleItem("pelle_a_pain", p -> p.stacksTo(1));
         SCIE = ModObjets.OBJETS.registerSimpleItem("scie", p -> p.stacksTo(1));
         BALANCE = ModObjets.OBJETS.registerSimpleItem("balance", p -> p.stacksTo(1));
+        MARTEAU = ModObjets.OBJETS.registerSimpleItem("marteau", p -> p.stacksTo(1));
         TOUS.add(PELLE_A_PAIN);
         TOUS.add(SCIE);
         TOUS.add(BALANCE);
+        TOUS.add(MARTEAU);
         PARCHEMIN_RUMEUR = ModObjets.OBJETS.registerItem("parchemin_rumeur", ParcheminRumeur::new, p -> p.stacksTo(16));
         LAME_DU_ROI = ModObjets.OBJETS.registerItem("lame_du_roi", Item::new,
                 p -> p.sword(net.minecraft.world.item.ToolMaterial.NETHERITE, 5.0F, -2.6F)

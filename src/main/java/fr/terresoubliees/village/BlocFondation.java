@@ -102,7 +102,13 @@ public class BlocFondation extends Block implements EntityBlock {
         if (niveau instanceof ServerLevel serveur && joueur instanceof ServerPlayer sp
                 && niveau.getBlockEntity(pos) instanceof EntiteFondation f) {
             f.fonderSiBesoin(serveur);
-            fiche(serveur, pos, f, sp);
+            if (sp.isShiftKeyDown()) {
+                fiche(serveur, pos, f, sp);
+            } else {
+                f.mettreAJourNiveau(serveur);
+                sp.openMenu(new net.minecraft.world.SimpleMenuProvider((id, inventaire, j) -> new MenuConseil(id, inventaire, f),
+                        Component.translatable("container.terresoubliees.conseil", f.nom())));
+            }
         }
         return InteractionResult.SUCCESS;
     }
@@ -120,6 +126,9 @@ public class BlocFondation extends Block implements EntityBlock {
         int cout = ModCompetences.coutRecrutement(joueur);
         if (f.effet("marche") > 0) {
             cout = Math.max(1, cout - 1); // le marché attire les voyageurs : un pain de moins
+        }
+        if (f.aRecherche(fr.terresoubliees.technology.Recherche.MARCHES)) {
+            cout = Math.max(1, cout - 1);
         }
         if (pain.getCount() < cout && !joueur.getAbilities().instabuild) {
             joueur.sendSystemMessage(Component.translatable("message.terresoubliees.village.prix", cout)
@@ -194,8 +203,20 @@ public class BlocFondation extends Block implements EntityBlock {
         if (seuil != null) {
             joueur.sendSystemMessage(Component.translatable("message.terresoubliees.village.prochain", seuil[0], seuil[1])
                     .withStyle(ChatFormatting.GRAY));
+            String[] exige = EntiteFondation.exigence(f.niveauVillage() + 1);
+            if (exige != null && !f.exigencesRemplies(f.niveauVillage() + 1)) {
+                var r = fr.terresoubliees.technology.Recherche.depuis(exige[0]);
+                joueur.sendSystemMessage(Component.translatable("message.terresoubliees.village.prochain_recherche",
+                        r == null ? Component.literal(exige[0]) : r.nom(), exige[1]).withStyle(ChatFormatting.GRAY));
+            }
+        }
+        var enCours = f.rechercheEnCours();
+        if (enCours != null) {
+            joueur.sendSystemMessage(Component.translatable("message.terresoubliees.village.recherche", enCours.nom(), f.progresRecherche())
+                    .withStyle(ChatFormatting.AQUA));
         }
         joueur.sendSystemMessage(Component.translatable("message.terresoubliees.village.aide", ModCompetences.coutRecrutement(joueur))
                 .withStyle(ChatFormatting.GRAY));
+        joueur.sendSystemMessage(Component.translatable("message.terresoubliees.village.conseil").withStyle(ChatFormatting.GRAY));
     }
 }

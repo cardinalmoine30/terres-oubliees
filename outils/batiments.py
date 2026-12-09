@@ -711,8 +711,138 @@ def etal():
     return g.plan((2, 1, Z1 + 1), "Étal de marché", "Market Stall", {"marche": 1})
 
 
+# ============================================================================================ puits de mine
+
+def mine():
+    """Puits de mine : chevalement de charpente au-dessus d'un puits de 2 × 2 cuvelé de moellons (échelle jusqu'à
+    6 blocs sous terre, filons de charbon et de fer visibles), poulie et chaîne, rails et wagonnet de minerai,
+    tas de déblais, tonneaux et lanternes."""
+    g = Grille("mine")
+    X0, X1, Z0, Z1 = 0, 6, 0, 6
+    for x in range(X0, X1 + 1):
+        for z in range(Z0, Z1 + 1):
+            g.pose(x, 0, z, "minecraft:gravel" if (x * 3 + z) % 4 == 0 else "minecraft:coarse_dirt")
+    # Cuvelage du puits (x 1..4, z 1..4) et puits vide au centre (x 2..3, z 2..3)
+    FOND = -6
+    for y in range(FOND, 1):
+        for x in range(1, 5):
+            for z in range(1, 5):
+                bord = x in (1, 4) or z in (1, 4)
+                if bord:
+                    g.pose(x, y, z, MOELLONS if y < 0 else "minecraft:stone_bricks")
+                else:
+                    g.pose(x, y, z, VIDE)
+    for x in range(2, 4):
+        for z in range(2, 4):
+            g.pose(x, FOND - 1, z, "minecraft:cobblestone")
+    # Filons visibles dans la paroi
+    g.pose(4, -4, 2, "minecraft:coal_ore")
+    g.pose(1, -5, 3, "minecraft:iron_ore")
+    g.pose(4, -2, 3, "minecraft:coal_ore")
+    # Échelle contre la paroi nord
+    for y in range(FOND, 1):
+        g.pose(2, y, 2, etat("ladder", facing="south", waterlogged="false"))
+    g.pose(3, FOND, 3, lanterne(False))
+    # Chevalement : quatre poteaux de rondin en jambes de force, chapeau et petit toit de bardeaux, poulie
+    for x, z in ((1, 1), (4, 1), (1, 4), (4, 4)):
+        for y in range(1, 5):
+            g.pose(x, y, z, etat("spruce_fence", north="false", south="false", east="false", west="false",
+                                 waterlogged="false"))
+    for x in range(1, 5):
+        g.pose(x, 5, 1, poutre("x"))
+        g.pose(x, 5, 4, poutre("x"))
+    for z in range(2, 4):
+        g.pose(1, 5, z, poutre("z"))
+        g.pose(4, 5, z, poutre("z"))
+    g.pose(2, 5, 3, poutre("x"))
+    g.pose(3, 5, 3, poutre("x"))
+    for x in range(1, 5):
+        g.pose(x, 6, 1, bardeau("north"))
+        g.pose(x, 6, 4, bardeau("south"))
+        g.pose(x, 6, 2, dalle(M + "bardeaux_dalle"))
+        g.pose(x, 6, 3, dalle(M + "bardeaux_dalle"))
+    for y in range(2, 5):
+        g.pose(3, y, 3, etat("iron_chain", axis="y", waterlogged="false"))
+    g.pose(3, 1, 3, etat("barrel", facing="up", open="false"))
+    # Garde-corps autour de l'ouverture (côté sud ouvert pour le wagonnet)
+    for x in (2, 3):
+        g.pose(x, 1, 1, barriere(east="true", west="true"))
+    g.pose(1, 1, 2, barriere(north="true", south="true"))
+    g.pose(1, 1, 3, barriere(north="true", south="true"))
+    g.pose(4, 1, 2, barriere(north="true", south="true"))
+    g.pose(4, 1, 3, barriere(north="true", south="true"))
+    # Rails vers le tas de minerai
+    for z in (5, 6):
+        g.pose(3, 1, z, etat("rail", shape="north_south", waterlogged="false"))
+    g.pose(5, 1, 5, "minecraft:coal_block")
+    g.pose(5, 1, 6, "minecraft:cobblestone")
+    g.pose(6, 1, 6, "minecraft:cobblestone")
+    g.pose(6, 1, 5, "minecraft:iron_ore")
+    g.pose(5, 2, 6, dalle("cobblestone_slab"))
+    g.pose(0, 1, 5, etat("barrel", facing="up", open="false"))
+    g.pose(0, 1, 6, etat("barrel", facing="up", open="false"))
+    g.pose(0, 2, 5, "minecraft:crafting_table")
+    g.pose(4, 2, 4, torche_murale("south"))
+    g.pose(1, 2, 4, torche_murale("south"))
+    return g.plan((3, 1, Z1), "Puits de mine", "Mine Shaft", {"mine": 1})
+
+
+# ============================================================================================ cabane de chasseur
+
+def cabane_chasseur():
+    """Cabane de chasseur : rondins de sapin, toit de bardeaux, porte et fenêtres à volets ; dehors, séchoir à
+    peaux (barrières et tapis bruns), cible d'entraînement sur une botte de paille, feu de camp et billot."""
+    g = Grille("cabane_chasseur")
+    X0, X1, Z0, Z1 = 0, 5, 0, 5
+    g.boite(X0, 0, Z0, X1, 0, Z1, PLANCHER)
+    g.vider(X0 + 1, 1, Z0 + 1, X1 - 1, 4, Z1 - 1)
+    for y in range(1, 4):
+        for x in range(X0, X1 + 1):
+            g.pose(x, y, Z0, etat("spruce_log", axis="x"))
+            g.pose(x, y, Z1, etat("spruce_log", axis="x"))
+        for z in range(Z0 + 1, Z1):
+            g.pose(X0, y, z, etat("spruce_log", axis="z"))
+            g.pose(X1, y, z, etat("spruce_log", axis="z"))
+    for x, z in ((X0, Z0), (X1, Z0), (X0, Z1), (X1, Z1)):
+        for y in range(1, 4):
+            g.pose(x, y, z, poutre())
+    porte(g, 2, 1, Z1, "south")
+    g.pose(4, 2, Z1, vitre("x"))
+    g.pose(X0, 2, 2, vitre("z"))
+    g.pose(X1, 2, 3, vitre("z"))
+    g.pose(4, 2, Z1 + 1, trappe("south", True, "top"))
+
+    def pignon(x, e):
+        return etat("spruce_log", axis="x") if e == 0 else "minecraft:spruce_planks"
+    toit_pignon(g, X0, X1, Z0, Z1, 4, pignon)
+    # Intérieur : lit, table, tonneaux, râtelier
+    lit(g, 1, 1, 1, "west", "brown")
+    g.pose(4, 1, 1, "minecraft:crafting_table")
+    g.pose(4, 1, 2, etat("barrel", facing="up", open="false"))
+    g.pose(1, 1, 4, etat("smoker", facing="east", lit="false"))
+    g.pose(3, 3, 2, lanterne())
+    # Séchoir à peaux sur le côté est
+    for z in (1, 4):
+        for y in (1, 2):
+            g.pose(X1 + 2, y, z, barriere(north="true", south="true") if y == 2 else barriere())
+    for z in (2, 3):
+        g.pose(X1 + 2, 2, z, barriere(north="true", south="true"))
+    for z in range(1, 5):
+        g.pose(X1 + 2, 3, z, "minecraft:brown_carpet")
+        g.pose(X1 + 2, 0, z, "minecraft:coarse_dirt")
+    # Cible d'entraînement et feu de camp à l'ouest
+    g.pose(X0 - 2, 0, 3, "minecraft:coarse_dirt")
+    g.pose(X0 - 2, 1, 3, "minecraft:hay_block")
+    g.pose(X0 - 2, 2, 3, "minecraft:target")
+    g.pose(X0 - 2, 0, Z1 + 2, "minecraft:coarse_dirt")
+    g.pose(X0 - 2, 1, Z1 + 2, etat("campfire", facing="north", lit="true", signal_fire="false", waterlogged="false"))
+    g.pose(X0 - 1, 1, Z1 + 2, etat("oak_log", axis="y"))
+    return g.plan((2, 1, Z1), "Cabane de chasseur", "Hunter's Lodge", {"chasse": 1})
+
+
 PLANS = {"chaumiere": maison, "grenier": grange, "tour_de_guet": tour, "puits": puits, "forge": forge,
-         "boulangerie": boulangerie, "scierie": scierie, "etal": etal}
+         "boulangerie": boulangerie, "scierie": scierie, "etal": etal,
+         "mine": mine, "cabane_chasseur": cabane_chasseur}
 
 
 # ============================================================================================ structures

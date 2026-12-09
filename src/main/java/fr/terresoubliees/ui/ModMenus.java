@@ -15,6 +15,8 @@ public final class ModMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<MenuFonderie>> FONDERIE =
             MENUS.register("fonderie", () -> new MenuType<>(MenuFonderie::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<fr.terresoubliees.village.MenuConseil>> CONSEIL =
+            MENUS.register("conseil", () -> new MenuType<>(fr.terresoubliees.village.MenuConseil::new, FeatureFlags.DEFAULT_FLAGS));
 
     private ModMenus() {}
 

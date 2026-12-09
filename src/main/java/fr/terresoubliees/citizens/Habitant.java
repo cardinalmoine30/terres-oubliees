@@ -259,7 +259,14 @@ public class Habitant extends PathfinderMob implements GeoEntity, Merchant {
         if (f != null && faim % 600 == 0 && getHealth() < getMaxHealth() && f.effet("puits") > 0) {
             heal(1.0F); // l'eau fraîche du puits soigne peu à peu les habitants blessés
         }
+        if (f != null && getHealth() < getMaxHealth() && f.aRecherche(fr.terresoubliees.technology.Recherche.MEDECINE)) {
+            heal(1.0F); // médecine : un point de vie toutes les 10 secondes
+        }
+        appliquerRecherches(f);
         int intervalle = f != null && f.effet("grenier") > 0 ? JOUR * 2 : JOUR;
+        if (f != null && f.aRecherche(fr.terresoubliees.technology.Recherche.CONSERVATION)) {
+            intervalle *= 2; // conservation des vivres : on mange moitié moins souvent
+        }
         if (faim >= intervalle) {
             if (manger(niveau)) {
                 faim = 0;
@@ -268,6 +275,33 @@ public class Habitant extends PathfinderMob implements GeoEntity, Merchant {
                 affame = true;
                 faim = intervalle - 1200; // nouvel essai dans une minute
             }
+        }
+    }
+
+    /** Bonus des recherches de défense pour les gardes (palissades : armure ; entraînement : dégâts et vie). */
+    private void appliquerRecherches(EntiteFondation f) {
+        boolean garde = metier == Metier.GARDE && f != null;
+        bonus(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR, "palissades",
+                garde && f.aRecherche(fr.terresoubliees.technology.Recherche.PALISSADES) ? 4.0 : 0.0);
+        bonus(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, "entrainement",
+                garde && f.aRecherche(fr.terresoubliees.technology.Recherche.ENTRAINEMENT) ? 3.0 : 0.0);
+        bonus(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, "entrainement_vie",
+                garde && f.aRecherche(fr.terresoubliees.technology.Recherche.ENTRAINEMENT) ? 10.0 : 0.0);
+    }
+
+    private void bonus(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attribut, String nomBonus, double valeur) {
+        var a = getAttribute(attribut);
+        if (a == null) {
+            return;
+        }
+        var id = net.minecraft.resources.Identifier.fromNamespaceAndPath("terresoubliees", "recherche_" + nomBonus);
+        if (valeur <= 0) {
+            if (a.hasModifier(id)) {
+                a.removeModifier(id);
+            }
+        } else if (!a.hasModifier(id)) {
+            a.addOrUpdateTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(id, valeur,
+                    net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
         }
     }
 

@@ -52,6 +52,20 @@ public final class Commerce {
                 offres.add(new MerchantOffer(new ItemCost(o, 2), new ItemStack(Items.EMERALD), 6, 3, 0.05F)));
         objet("venaison_crue").ifPresent(o ->
                 offres.add(new MerchantOffer(new ItemCost(o, 4), new ItemStack(Items.EMERALD), 6, 2, 0.05F)));
+        // Marchés : le marchand achète le minerai et vend des outils
+        if (f != null && f.aRecherche(fr.terresoubliees.technology.Recherche.MARCHES)) {
+            offres.add(new MerchantOffer(new ItemCost(Items.RAW_IRON, 6), new ItemStack(Items.EMERALD), 8, 3, 0.05F));
+            offres.add(new MerchantOffer(new ItemCost(Items.COAL, 16), new ItemStack(Items.EMERALD), 8, 2, 0.05F));
+            offres.add(new MerchantOffer(new ItemCost(Items.EMERALD, 3), new ItemStack(Items.IRON_PICKAXE), 2, 5, 0.05F));
+            offres.add(new MerchantOffer(new ItemCost(Items.EMERALD, 2), new ItemStack(Items.BOW), 2, 5, 0.05F));
+        }
+        // Comptoirs : rachat des lingots
+        if (f != null && f.aRecherche(fr.terresoubliees.technology.Recherche.COMPTOIRS)) {
+            for (String lingot : new String[] {"lingot_etain", "lingot_argent", "lingot_bronze"}) {
+                objet(lingot).ifPresent(o -> offres.add(new MerchantOffer(new ItemCost(o, 4), new ItemStack(Items.EMERALD), 8, 4, 0.05F)));
+            }
+            objet("lingot_mithril").ifPresent(o -> offres.add(new MerchantOffer(new ItemCost(o, 1), new ItemStack(Items.EMERALD, 6), 4, 10, 0.05F)));
+        }
         // Rumeurs : direction de la crypte du Roi Oublié la plus proche
         objet("parchemin_rumeur").ifPresent(o ->
                 offres.add(new MerchantOffer(new ItemCost(Items.EMERALD, 2), new ItemStack(o), 4, 5, 0.05F)));

@@ -11,7 +11,7 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Travail des artisans (boulanger, scieur) : aller à son atelier, y travailler quelques secondes (gestes, fumée du four
+ * Travail des artisans (boulanger, scieur, mineur, forgeron, chasseur) : aller à son atelier, y travailler quelques secondes (gestes, fumée du four
  * ou sciure), puis rapporter la fournée au coffre du village, où {@link Production#artisan} transforme le blé en pain
  * ou les bûches en planches, avec un meilleur rendement que l'atelier seul. Pause de 30 secondes entre deux tournées.
  * Sans l'atelier de son métier, l'artisan flâne au village.
@@ -39,6 +39,9 @@ public class TravailAtelier extends Goal {
         return switch (m) {
             case BOULANGER -> "boulangerie";
             case SCIEUR -> "scierie";
+            case MINEUR -> "mine";
+            case FORGERON -> "forge";
+            case CHASSEUR -> "cabane_chasseur";
             default -> null;
         };
     }
@@ -131,7 +134,12 @@ public class TravailAtelier extends Goal {
         compteur++;
         if (compteur % 20 == 1) {
             habitant.triggerAnim("Travail", "coupe");
-            SimpleParticleType particule = habitant.metier() == Metier.BOULANGER ? ParticleTypes.SMOKE : ParticleTypes.CRIT;
+            SimpleParticleType particule = switch (habitant.metier()) {
+                case BOULANGER -> ParticleTypes.SMOKE;
+                case FORGERON -> ParticleTypes.FLAME;
+                case MINEUR -> ParticleTypes.POOF;
+                default -> ParticleTypes.CRIT;
+            };
             niveau.sendParticles(particule, habitant.getX(), habitant.getY() + 1.2, habitant.getZ(), 6, 0.3, 0.3, 0.3, 0.02);
         }
         if (compteur >= DUREE_TRAVAIL) {
@@ -150,7 +158,8 @@ public class TravailAtelier extends Goal {
                 niveau.sendParticles(ParticleTypes.HAPPY_VILLAGER, habitant.getX(), habitant.getY() + 1.8, habitant.getZ(),
                         4, 0.3, 0.2, 0.3, 0.0);
             }
-            pause = PAUSE;
+            EntiteFondation f = habitant.fondation();
+            pause = f != null && f.aRecherche(fr.terresoubliees.technology.Recherche.MORAL) ? PAUSE / 2 : PAUSE;
             changer(Etape.ATTENDRE);
             return;
         }

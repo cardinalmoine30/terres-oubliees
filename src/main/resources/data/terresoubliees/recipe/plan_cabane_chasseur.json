@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:paper",
+  "minecraft:paper",
+  "#minecraft:coals",
+  "minecraft:bow"
+ ],
+ "result": {
+  "id": "terresoubliees:plan_cabane_chasseur",
+  "count": 1
+ }
+}

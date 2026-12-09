@@ -384,6 +384,87 @@ execute store success score #trone test at @e[type=terresoubliees:roi_revenant,l
 execute if score #trone test matches 1 run say Salle du trone OK
 terresoubliees rumeur 0 80 0
 locate structure terresoubliees:crypte_du_roi
+
+# ----- Version 0.4 « Progression » -----
+# Village d'essai neuf (pierre en 270 230 220), coffre bien garni pour payer les recherches.
+fill 250 229 200 290 229 240 minecraft:stone
+fill 250 230 200 290 245 240 minecraft:air
+setblock 270 230 220 terresoubliees:pierre_de_fondation
+setblock 271 230 220 minecraft:chest
+item replace block 271 230 220 container.0 with minecraft:paper 64
+item replace block 271 230 220 container.1 with minecraft:bread 64
+item replace block 271 230 220 container.2 with minecraft:emerald 64
+item replace block 271 230 220 container.3 with minecraft:iron_ingot 64
+item replace block 271 230 220 container.4 with minecraft:oak_planks 64
+item replace block 271 230 220 container.5 with minecraft:stick 32
+item replace block 271 230 220 container.6 with minecraft:cobblestone 64
+item replace block 271 230 220 container.7 with minecraft:coal 32
+item replace block 271 230 220 container.8 with terresoubliees:moellons 64
+item replace block 271 230 220 container.9 with terresoubliees:lingot_bronze 16
+item replace block 271 230 220 container.10 with minecraft:stone_bricks 64
+item replace block 271 230 220 container.11 with minecraft:glass 16
+item replace block 271 230 220 container.12 with minecraft:book 8
+item replace block 271 230 220 container.13 with minecraft:wheat 64
+item replace block 271 230 220 container.14 with minecraft:wheat_seeds 32
+item replace block 271 230 220 container.15 with minecraft:apple 16
+item replace block 271 230 220 container.16 with terresoubliees:lingot_etain 8
+# Recherches : lancement, refus pendant une autre recherche, fin, prérequis et niveau de village.
+village rechercher 270 230 220 recensement
+village rechercher 270 230 220 palissades
+village achever 270 230 220
+village rechercher 270 230 220 organisation
+village achever 270 230 220
+execute store result score #papier test if items block 271 230 220 container.* minecraft:paper
+execute if score #papier test matches 40 run say Cout recherche OK
+village rechercher 270 230 220 palissades
+village achever 270 230 220
+village rechercher 270 230 220 logements
+village achever 270 230 220
+village rechercher 270 230 220 metallurgie
+village achever 270 230 220
+village rechercher 270 230 220 extraction
+village achever 270 230 220
+village rechercher 270 230 220 marches
+village achever 270 230 220
+village rechercher 270 230 220 gestion
+village rechercher 270 230 220 rotation
+village info 270 230 220
+# Nouveaux bâtiments : puits de mine (échelle sous terre) et cabane de chasseur (cible).
+village chantier 270 230 220 mine 262 230 212 north
+village terminer 270 230 220
+execute if block 261 226 208 minecraft:ladder run say Mine OK
+village chantier 270 230 220 cabane_chasseur 280 230 212 north
+village terminer 270 230 220
+execute if block 276 231 210 minecraft:target run say Cabane OK
+village chantier 270 230 220 forge 262 230 234 north
+village terminer 270 230 220
+# Niveaux de bâtiments : niveau 2 avec l'organisation, niveau 3 refusé sans la gestion.
+village ameliorer 270 230 220 mine
+village ameliorer 270 230 220 mine
+# Artisans : mineur (mine niveau 2 + extraction), forgeron (métallurgie), chasseur.
+execute store result score #pierre0 test if items block 271 230 220 container.* minecraft:cobblestone
+village artisan 270 230 220 mineur
+execute store result score #pierre1 test if items block 271 230 220 container.* minecraft:cobblestone
+scoreboard players operation #pierre1 test -= #pierre0 test
+execute if score #pierre1 test matches 16 run say Mineur OK
+item replace block 271 230 220 container.24 with minecraft:raw_iron 8
+execute store result score #fer0 test if items block 271 230 220 container.* minecraft:iron_ingot
+village artisan 270 230 220 forgeron
+execute store result score #fer1 test if items block 271 230 220 container.* minecraft:iron_ingot
+scoreboard players operation #fer1 test -= #fer0 test
+execute if score #fer1 test matches 1.. run say Forgeron OK
+scoreboard players get #fer1 test
+village artisan 270 230 220 chasseur
+execute if items block 271 230 220 container.* terresoubliees:venaison_crue run say Chasseur OK
+village offres 270 230 220
+# Métiers donnés par l'outil, garde renforcé par les palissades.
+summon terresoubliees:habitant 266.5 230 224.5 {Nom:"Hugo",Metier:"mineur",Village:[I;270,230,220],Tags:["t_mineur"]}
+summon terresoubliees:habitant 274.5 230 224.5 {Nom:"Robert",Metier:"garde",Village:[I;270,230,220],Tags:["t_garde2"]}
+execute if entity @e[tag=t_mineur,nbt={Metier:"mineur"}] run say Metier mineur OK
+attendre 12
+execute store result score #armure test run attribute @e[tag=t_garde2,limit=1] minecraft:armor get
+execute if score #armure test matches 4.. run say Palissades OK
+scoreboard players get #armure test
 help competences
 help village
 

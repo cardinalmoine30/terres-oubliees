@@ -28,6 +28,7 @@ public final class ClientTerres {
     @SubscribeEvent
     static void ecrans(RegisterMenuScreensEvent evenement) {
         evenement.register(ModMenus.FONDERIE.get(), EcranFonderie::new);
+        evenement.register(ModMenus.CONSEIL.get(), EcranConseil::new);
     }
 
     /** Rendu GeckoLib des habitants : modèle, texture et animations dans assets/terresoubliees/geckolib et textures/entity. */

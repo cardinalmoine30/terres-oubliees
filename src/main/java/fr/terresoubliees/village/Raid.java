@@ -93,10 +93,11 @@ public class Raid {
                 .withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
         niveau.playSound(null, centre, SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 2.0F, 0.8F);
         if (f.effet("defense") > 0) {
+            int force = f.aRecherche(fr.terresoubliees.technology.Recherche.TOURS) ? 1 : 0; // tours renforcées : niveau II
             for (Habitant h : f.habitants(niveau)) {
                 if (h.metier() == Metier.GARDE) {
-                    h.addEffect(new MobEffectInstance(MobEffects.STRENGTH, DUREE_MAX, 0));
-                    h.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, DUREE_MAX, 0));
+                    h.addEffect(new MobEffectInstance(MobEffects.STRENGTH, DUREE_MAX, force));
+                    h.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, DUREE_MAX, force));
                 }
             }
             f.annoncer(niveau, Component.translatable("raid.terresoubliees.tour").withStyle(ChatFormatting.GOLD));

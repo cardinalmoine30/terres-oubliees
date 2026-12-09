@@ -66,6 +66,17 @@ def _substitut(nom):
         return t
     if nom == "chaudron":
         return _uni((0.25, 0.26, 0.28), 16, 0.08, 10)
+    if nom in ("raw_iron_block",):
+        t = _uni((0.62, 0.5, 0.42), 16, 0.16, 21)
+        return t
+    if nom.startswith("target"):
+        t = _uni((0.86, 0.8, 0.62), 16, 0.05, 22)
+        for r, c in ((7, (0.75, 0.15, 0.12)), (5, (0.92, 0.9, 0.85)), (3, (0.75, 0.15, 0.12))):
+            t[8 - r:8 + r, 8 - r:8 + r, :3] = c
+        return t
+    if nom.endswith("_carpet"):
+        c = {"brown": (0.45, 0.3, 0.18), "red": (0.62, 0.16, 0.14)}.get(nom.split("_")[0], (0.45, 0.3, 0.18))
+        return _uni(c, 16, 0.08, 23)
     if nom == "coal_block":
         return _uni((0.11, 0.11, 0.12), 16, 0.18, 11)
     if nom == "composter":

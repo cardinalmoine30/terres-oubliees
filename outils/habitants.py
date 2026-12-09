@@ -8,7 +8,8 @@ import numpy as np
 import creatures as C
 from creatures import PX, Fourrure, Modele, Uni, avec, hexa, rampe
 
-METIERS = ["sans_metier", "bucheron", "fermier", "garde", "macon", "boulanger", "scieur", "marchand"]
+METIERS = ["sans_metier", "bucheron", "fermier", "garde", "macon", "boulanger", "scieur", "marchand",
+           "mineur", "forgeron", "chasseur"]
 
 # Apparences : (peau, cheveux, barbe)
 APPARENCES = [
@@ -29,6 +30,9 @@ TENUES = {
     "scieur": {"tunique": "#5e6a44", "chausses": "#4a4234", "tablier": "#6a4a2c", "col": "#c8b890", "sciure": True,
                "bretelles": "#3a2a1c"},
     "marchand": {"tunique": "#6e2440", "chausses": "#2a2a3a", "col": "#e8d8b0", "galon": "#d8b04a"},
+    "mineur": {"tunique": "#5a5048", "chausses": "#3a342e", "col": "#4a4038", "bretelles": "#2a2018", "suie": True},
+    "forgeron": {"tunique": "#7a4a2a", "chausses": "#2e2a26", "tablier": "#3a2c22", "col": "#5a3a22", "suie": True},
+    "chasseur": {"tunique": "#4a5a32", "chausses": "#5a4630", "col": "#3a4a28", "carreaux": "#3e4c2a"},
 }
 
 
@@ -259,13 +263,15 @@ def modele(metier, apparence):
     if "bretelles" in t:
         deco_corps.append(bretelles(t["bretelles"]))
     if "tablier" in t:
-        deco_corps.append(tablier(t["tablier"], {"macon": 0.2, "boulanger": 0.3, "scieur": 0.45}.get(metier, 0.5)))
+        deco_corps.append(tablier(t["tablier"], {"macon": 0.2, "boulanger": 0.3, "scieur": 0.45, "forgeron": 0.15}.get(metier, 0.5)))
     if "galon" in t:
         deco_corps.append(galon(t["galon"]))
     if t.get("farine"):
         deco_corps.append(poudre("#fbf8f0", 0.10, 41))
     if t.get("sciure"):
         deco_corps.append(poudre("#d8b878", 0.12, 43))
+    if t.get("suie"):
+        deco_corps.append(poudre("#2a2622", 0.09, 49))
     if "tabard" in t:
         tunique = Fourrure(t["tunique"], meches=0.02, contraste=0.4)
         deco_corps = [mailles(t["tunique"]), tabard(t["tabard"], t["embleme"]), ceinture(0.62)]
@@ -281,6 +287,8 @@ def modele(metier, apparence):
         jupe_deco.append(poudre("#fbf8f0", 0.14, 45))
     if t.get("sciure"):
         jupe_deco.append(poudre("#d8b878", 0.16, 47))
+    if t.get("suie"):
+        jupe_deco.append(poudre("#2a2622", 0.12, 51))
     jupe = avec(tunique, toutes=jupe_deco)
     manche = avec(tunique, toutes=([carreaux(t["carreaux"])] if "carreaux" in t else [])
                   + ([mailles(t["tunique"])] if metier == "garde" else []) + [main(peau)])
@@ -337,6 +345,23 @@ def modele(metier, apparence):
         M.cube("coiffe", (-5.5, 30, -5), (11, 2, 11), velours)             # béret de velours
         M.cube("coiffe", (3.5, 31, -1), (1, 5, 2), avec(Fourrure("#b83a2a", meches=0.4, sens="v", contraste=0.5)))
         M.cube("body", (1.5, 10.5, -2.9), (2, 2, 1), avec(Uni("#7a5230")))   # bourse à la ceinture
+    elif metier == "mineur":
+        cuir = avec(Fourrure("#4a3a2a", meches=0.1, sens="h", contraste=0.4))
+        M.cube("coiffe", (-4.5, 29.5, -4.5), (9, 3, 9), cuir)             # calotte de cuir
+        M.cube("coiffe", (-1.5, 30, -5.5), (3, 2, 1), avec(Uni("#3a3430")))  # lampe à huile
+        M.cube("coiffe", (-1, 30.5, -6), (2, 1, 1), avec(Uni("#ffd060")))    # sa flamme
+    elif metier == "forgeron":
+        M.cube("coiffe", (-4.5, 30.5, -4.5), (9, 1, 9), avec(Fourrure("#3a2c22", meches=0.1, sens="h", contraste=0.4)))
+        M.cube("right_arm", (-8.4, 16, -2.4), (3.8, 3, 4.8), avec(Uni("#4a3626")))   # brassards de cuir
+        M.cube("left_arm", (4.6, 16, -2.4), (3.8, 3, 4.8), avec(Uni("#4a3626")))
+    elif metier == "chasseur":
+        feutre = avec(Fourrure("#3a4a28", meches=0.12, sens="h", contraste=0.4))
+        M.cube("coiffe", (-5, 29.5, -5), (10, 2, 10), feutre)              # chapeau pointu de forestier
+        M.cube("coiffe", (-3.5, 31.5, -3.5), (7, 2, 7), feutre)
+        M.cube("coiffe", (-1.5, 33.5, -1.5), (3, 1, 3), feutre)
+        M.cube("coiffe", (3.5, 31, 0), (1, 5, 1), avec(Fourrure("#c8402a", meches=0.4, sens="v", contraste=0.5)))  # plume
+        M.cube("body", (-3, 13, 2.2), (3, 10, 1.5), avec(Uni("#6a4a2a")))   # carquois dans le dos
+        M.cube("body", (-2.5, 23, 2.4), (2, 2, 1), avec(Uni("#d8d0c0")))    # empennes
     else:
         capuche = avec(Fourrure("#8a7a5a", meches=0.1, contraste=0.5))
         M.cube("body", (-4.5, 21, 2), (9, 4, 1), capuche)               # capuche rabattue dans le dos

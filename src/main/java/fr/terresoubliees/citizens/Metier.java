@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemStack;
 /**
  * Métiers des habitants (GDD, section 8). On donne un métier à un habitant en lui tendant l'outil du métier
  * (clic droit) : hache → bûcheron, houe → fermier, épée → garde, pelle → maçon, pelle à enfourner → boulanger,
- * scie → scieur, balance → marchand.
+ * scie → scieur, balance → marchand, pioche → mineur, marteau de forgeron → forgeron, arc → chasseur.
  */
 public enum Metier {
     SANS_METIER("sans_metier"),
@@ -18,7 +18,10 @@ public enum Metier {
     MACON("macon"),
     BOULANGER("boulanger"),
     SCIEUR("scieur"),
-    MARCHAND("marchand");
+    MARCHAND("marchand"),
+    MINEUR("mineur"),
+    FORGERON("forgeron"),
+    CHASSEUR("chasseur");
 
     private final String id;
 
@@ -66,6 +69,15 @@ public enum Metier {
         }
         if (outil.is(ObjetsVillage.BALANCE.get())) {
             return MARCHAND;
+        }
+        if (outil.is(ItemTags.PICKAXES)) {
+            return MINEUR;
+        }
+        if (outil.is(ObjetsVillage.MARTEAU.get())) {
+            return FORGERON;
+        }
+        if (outil.is(net.minecraft.world.item.Items.BOW) || outil.is(net.minecraft.world.item.Items.CROSSBOW)) {
+            return CHASSEUR;
         }
         return null;
     }

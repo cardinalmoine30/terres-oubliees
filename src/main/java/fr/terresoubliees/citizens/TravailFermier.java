@@ -181,6 +181,14 @@ public class TravailFermier extends Goal {
                     habitant.ramasser(p);
                 }
             }
+            var f = habitant.fondation();
+            if (f != null && f.aRecherche(fr.terresoubliees.technology.Recherche.ROTATION) && !recolte.isEmpty()) {
+                // Rotation des cultures : une part de plus de la récolte principale
+                ItemStack bonus = recolte.get(0).copyWithCount(1);
+                if (!bonus.isEmpty()) {
+                    habitant.ramasser(bonus);
+                }
+            }
             if (!replante) {
                 replante = !prendreDuSac(graine).isEmpty();
             }

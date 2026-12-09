@@ -171,3 +171,6 @@ net.minecraft.world.clock.WorldClock
 net.minecraft.world.clock.WorldClocks
 net.minecraft.world.level.LevelReader
 net.minecraft.world.level.LevelAccessor
+net.minecraft.client.input.MouseButtonEvent
+net.minecraft.client.multiplayer.MultiPlayerGameMode
+net.minecraft.world.SimpleMenuProvider
