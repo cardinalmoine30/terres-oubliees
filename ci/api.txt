@@ -151,3 +151,16 @@ net.minecraft.world.inventory.MerchantMenu
 net.minecraft.world.entity.npc.villager.AbstractVillager
 net.minecraft.world.entity.ai.goal.Goal
 net.minecraft.core.particles.ParticleTypes
+net.minecraft.server.level.ServerBossEvent
+net.minecraft.world.BossEvent
+net.minecraft.world.BossEvent$BossBarColor
+net.minecraft.world.BossEvent$BossBarOverlay
+net.minecraft.world.entity.monster.RangedAttackMob
+net.minecraft.world.entity.ai.goal.RangedAttackGoal
+net.minecraft.world.entity.ai.goal.MeleeAttackGoal
+net.minecraft.world.entity.monster.Monster
+net.minecraft.world.entity.projectile.arrow.Arrow
+net.minecraft.world.entity.projectile.arrow.AbstractArrow
+net.minecraft.world.entity.projectile.Arrow
+net.minecraft.world.entity.projectile.AbstractArrow
+net.minecraft.world.entity.projectile.ProjectileUtil

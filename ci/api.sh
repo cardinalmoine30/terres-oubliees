@@ -116,3 +116,14 @@ done
 for f in $(echo "$CP" | tr ':' '\n' | grep -i geckolib); do
   unzip -l "$f" 2>/dev/null | grep -oE 'com/geckolib/[A-Za-z/]*(Layer|DataTicket|RenderState|GeoModel)[A-Za-z$]*\.class' ;
 done | sort -u > ci-out/classes_geckolib.txt
+# Version 0.3 : ennemis, boss, flèches ; structures enterrées et entités dans les gabarits
+for f in $(echo "$CP" | tr ':' '\n' | grep -E 'neoforge|minecraft' ); do
+  unzip -l "$f" 2>/dev/null | grep -oE '[A-Za-z/]+/(Arrow|AbstractArrow|ProjectileUtil|ServerBossEvent|BossEvent|RangedAttackMob|RangedAttackGoal|RangedBowAttackGoal|AbstractSkeleton|Projectile)\.class' ;
+done | sort -u > ci-out/classes_v03.txt
+for f in $(echo "$CP" | tr ':' '\n'); do
+  if unzip -l "$f" 2>/dev/null | grep -q 'data/minecraft/worldgen/structure/trail_ruins.json'; then
+    unzip -p "$f" data/minecraft/worldgen/structure/trail_ruins.json > ci-out/structure_trail_ruins.json
+    unzip -p "$f" data/minecraft/structure/village/plains/villagers/nitwit.nbt > ci-out/villageois_nitwit.nbt 2>/dev/null
+    break
+  fi
+done
