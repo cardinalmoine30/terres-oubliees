@@ -1,4 +1,4 @@
-# Guide de la version d'essai 0.3.0
+# Guide de la version d'essai 0.4.0
 
 Ce guide permet de tout essayer en une heure environ. Les tests automatiques passent sur un serveur, mais l'affichage
 (textures, animations, écrans) ne se vérifie qu'en jouant : notez ce qui vous gêne au fil du guide.
@@ -6,7 +6,7 @@ Ce guide permet de tout essayer en une heure environ. Les tests automatiques pas
 ## 1. Installer
 
 1. Installer **Minecraft Java 26.3** et **NeoForge 26.3** (installateur sur neoforged.net, profil « NeoForge »).
-2. Copier `terresoubliees-0.3.0.jar` dans le dossier `mods` du jeu
+2. Copier `terresoubliees-0.4.0.jar` dans le dossier `mods` du jeu
    (Windows : `%appdata%\.minecraft\mods`).
    Ou bien : importer `TerresOubliees.mrpack` dans **Modrinth App** ou **Prism Launcher**, qui installent tout seuls.
 3. Lancer le jeu. Le pack **« Terres Oubliées — Rustique »** s'active au premier lancement : il habille aussi
@@ -108,6 +108,25 @@ Le village passe **hameau** avec 2 bâtiments et 5 habitants.
 5. Les **pillards** rôdent aussi la nuit dans les Hautes Terres et la Sylve des Anciens.
 
 Œufs de pillard, de revenant et du Roi Revenant dans l'onglet « Village et nature ».
+
+## 5 ter. Parcours de la 0.4.0 « Progression » (environ 30 minutes)
+
+1. **Ouvrir le conseil** : clic droit sur la pierre de fondation (accroupi : la fiche dans le chat). L'en-tête dit
+   ce qu'il faut pour le prochain niveau du village.
+2. **Première recherche** : mettre 8 papiers et 4 pains dans le coffre du village, puis cliquer sur **Recensement**
+   (colonne Administration). Elle dure une minute ; la barre se remplit. Le survol de chaque recherche montre son
+   effet et son coût ; une tuile rouge veut dire que le coffre n'a pas de quoi payer.
+3. **Mine et forge** : construire le **puits de mine** (plan vendu… ou fabriqué : 2 papiers, 1 charbon, 1 pioche en
+   fer) et donner une **pioche** à un habitant : il devient mineur. Avec une forge et un **marteau de forgeron**
+   (2 lingots de fer en haut à gauche, 1 lingot et 1 bâton au milieu, 1 bâton en bas à droite), un autre habitant
+   fond le minerai en lingots.
+4. **Chasseur** : plan de la cabane (papier ×2, charbon, arc) et un **arc** à un habitant.
+5. **Améliorer un bâtiment** : après la recherche Organisation des métiers, onglet **Bâtiments**, bouton ▲
+   (24 moellons, 16 planches, 4 lingots de fer). Une chaumière niveau 2 loge deux fois plus d'habitants.
+6. **Défense** : Palissades puis Entraînement militaire et Tours renforcées : lancer ensuite `/village raid` pour voir
+   la différence.
+
+Pour aller plus vite en test : `/village rechercher <pierre> <recherche>` puis `/village achever <pierre>`.
 
 ## 6. Compétences
 

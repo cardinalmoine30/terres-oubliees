@@ -385,3 +385,25 @@ avec le taux d'avancement (docs/ROADMAP.md : 40 % avant cette version, 44 % apr�
 **Tests** : ennemis, morts-vivants, butins, tir de l'archer, raid jusqu'à la victoire, génération de la crypte
 (boss, 4 revenants, salle du trône), rumeur ; tous les tests précédents.
 
+---
+
+## 0.4.0 « Progression » — recherches du village, niveaux de bâtiments, trois métiers
+
+**Travail effectué**
+- `technology/Recherche` : 16 recherches en 6 branches (GDD, section 13), avec coût pris au coffre du village,
+  durée, prérequis et niveau de village. L'état (terminées, en cours, avancement) est gardé dans la pierre de
+  fondation, qui fait avancer la recherche chaque seconde.
+- Niveaux du village liés aux recherches (GDD, section 11 : « pas uniquement par des ressources »).
+- Bâtiments à niveaux (1 à 3) : champ `niveau` dans la sauvegarde (les anciens mondes passent au niveau 1),
+  effets multipliés par le niveau, amélioration contre matériaux après Organisation / Gestion.
+- Conseil du village : `MenuConseil` sans emplacements, données synchronisées par `ContainerData` et actions par
+  les boutons de menu (comme la table d'enchantement), donc rien à ajouter au protocole réseau ; `EcranConseil`
+  dessine l'arbre, les infobulles et la liste des bâtiments.
+- Mineur, forgeron, chasseur (outil : pioche, marteau de forgeron, arc), puits de mine et cabane de chasseur,
+  tenues dans `outils/habitants.py`. Effets des recherches branchés dans le fermier, la faim, les soins, les gardes
+  (modificateurs d'attributs), les raids et le marchand.
+- Commandes d'essai : `/village rechercher`, `achever`, `ameliorer`, `artisan`.
+
+**Tests** : lancement, refus et fin des recherches, coût prélevé, niveau requis, capacité, nouveaux bâtiments,
+améliorations, production des trois métiers, offres des marchés, armure des gardes.
+
